@@ -24,7 +24,7 @@ Codex 在 JetBrains Air 里如何配合这样的网关工作，我在文章[在 
 
 通过 Agent Network，在我的实验室里不只 OpenCode 能用，[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 也能用。我没有找到对这种组合的单独公开说明，这是在我这里实际可用的情况。
 
-这个集成是我自己提出的。2026 年 7 月 29 日，在 agentgateway 社区会议上，我提议把 agentgateway 作为提供方接入 NetBird Agent Network，与 LiteLLM 并列或取代它。之后有人创建了 [issue #6970](https://github.com/netbirdio/netbird/issues/6970)，现在这已经是平台的一部分。在 NetBird 中，agentgateway 在 [v0.78.0](https://github.com/netbirdio/netbird/releases/tag/v0.78.0) 进入提供方目录（[PR #7274](https://github.com/netbirdio/netbird/pull/7274)），并有一份[集成指南](https://docs.netbird.io/agent-network/integrations/agentgateway)。在 agentgateway 中现在有了[文档](https://agentgateway.dev/docs/standalone/latest/integrations/netbird/)和示例（[PR #3111](https://github.com/agentgateway/agentgateway/pull/3111)，包含在 [v1.6.0](https://github.com/agentgateway/agentgateway/releases/tag/v1.6.0) 版本中）。很高兴看到社区这么快接住了这件事，并在 agentgateway 和 NetBird 两边都实现了。
+我加入了 agentgateway 社区，在其中一次会议上，也就是 2026 年 7 月 29 日，我想到该讲一讲自己使用 NetBird 的案例。我看到那里已经加入了 LiteLLM 这类网关，就觉得里面一定还需要 agentgateway。我提出了这个建议，随后就实现了。之后有人创建了 [issue #6970](https://github.com/netbirdio/netbird/issues/6970)，现在这已经是平台的一部分。在 NetBird 中，agentgateway 在 [v0.78.0](https://github.com/netbirdio/netbird/releases/tag/v0.78.0) 进入提供方目录（[PR #7274](https://github.com/netbirdio/netbird/pull/7274)），并有一份[集成指南](https://docs.netbird.io/agent-network/integrations/agentgateway)。在 agentgateway 中现在有了[文档](https://agentgateway.dev/docs/standalone/latest/integrations/netbird/)和示例（[PR #3111](https://github.com/agentgateway/agentgateway/pull/3111)，包含在 [v1.6.0](https://github.com/agentgateway/agentgateway/releases/tag/v1.6.0) 版本中）。很高兴看到社区这么快接住了这件事，并在 agentgateway 和 NetBird 两边都实现了。我甚至有一点点为自己感到得意。
 
 ## 中心 agentgateway 负责入口、密钥和日志
 
@@ -47,7 +47,7 @@ Codex 在 JetBrains Air 里如何配合这样的网关工作，我在文章[在 
 
 ## 两个模型我都用 128K 上下文运行
 
-两个模型的启动参数相同：`-c 131072`、`--parallel 1`、`cache-type-k` 和 `cache-type-v` 为 q8_0、flash-attn 开启、`n-gpu-layers 99`。这是我自己的设置，模型本身的规格不同：Inkling 最高 1M token（[模型卡](https://thinkingmachines.ai/model-card/inkling-2-mini/)），Qwen3.8-27B 原生 262 144，经扩展最高 1 000 000。在完整的 1M 下，Inkling 在我这里的 llama.cpp 中会崩溃，所以上下文限制在 128K。
+两个模型的启动参数相同：`-c 131072`、`--parallel 1`、`cache-type-k` 和 `cache-type-v` 为 q8_0、flash-attn 开启、`n-gpu-layers 99`。这是我自己的设置：两个模型我都用 128K 上下文运行。模型本身的规格不同：Inkling 最高 1M token（[模型卡](https://thinkingmachines.ai/model-card/inkling-2-mini/)），Qwen3.8-27B 原生 262 144，经扩展最高 1 000 000。
 
 12 月 2 日在这张 4090 上的实测：Inkling 2 Mini 在 128K 且 KV 为 q8_0 时，占用约 20.6 GiB 显存，输出约每秒 95 个 token。工具、视觉和 reasoning_effort 我都验证过。对于原始检查点（NVFP4 和 MXFP8 下约 20 GB），作者[建议 32 GB 或更多显存](https://thinkingmachines.ai/model-card/inkling-2-mini/)。17.6 GB 的量化 GGUF 连同 KV 缓存可以放进 24 GB，同样的 20.6 GiB 说明了这一点。
 
@@ -69,7 +69,7 @@ Inkling 2 Mini 在我这里也能在 [DeepSeek Harness](https://github.com/deeps
 
 ## 每个人都应该有自己的实验室
 
-如今每个人都应该有自己的实验室，因为可扩展的项目后来都是从实验室里长出来的。我呼吁大家都来建自己的实验室。
+如今每个人都应该有自己的实验室，因为可扩展的项目后来都是从实验室里长出来的。我呼吁大家建这样的实验室：它们重复项目的整体轮廓，也就是带上全套企业配套：SSO、日志、追踪、备份，以及诸如此类的一切。
 
 ## 目前就这样
 

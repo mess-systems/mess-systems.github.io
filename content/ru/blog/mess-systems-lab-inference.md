@@ -26,7 +26,7 @@ Agent Network это продукт NetBird. В [документации от 1
 
 Через Agent Network у меня в лаборатории работает не только OpenCode, но и [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). Отдельного публичного описания этой связки я не нашёл, это то, что работает у меня.
 
-Эту интеграцию я сам предлагал. 29 июля 2026 на встрече community agentgateway я предложил подключить agentgateway к NetBird Agent Network как провайдера рядом с LiteLLM или вместо него. После этого завели [issue #6970](https://github.com/netbirdio/netbird/issues/6970), и сейчас это часть платформы. В NetBird agentgateway появился в каталоге провайдеров в [v0.78.0](https://github.com/netbirdio/netbird/releases/tag/v0.78.0) ([PR #7274](https://github.com/netbirdio/netbird/pull/7274)), для него есть [руководство по интеграции](https://docs.netbird.io/agent-network/integrations/agentgateway). В agentgateway появились [документация](https://agentgateway.dev/docs/standalone/latest/integrations/netbird/) и примеры ([PR #3111](https://github.com/agentgateway/agentgateway/pull/3111), в релизе [v1.6.0](https://github.com/agentgateway/agentgateway/releases/tag/v1.6.0)). Приятно видеть, как быстро community подхватило это и реализовало и в agentgateway, и в NetBird.
+Я подписался на community agentgateway, и на одной из встреч, 29 июля 2026, мне пришла мысль рассказать о своём кейсе использования NetBird. Я видел, что туда уже добавили такие шлюзы, как LiteLLM, и подумал, что там точно нужен agentgateway. Предложил это, и это реализовали. После этого завели [issue #6970](https://github.com/netbirdio/netbird/issues/6970), и сейчас это часть платформы. В NetBird agentgateway появился в каталоге провайдеров в [v0.78.0](https://github.com/netbirdio/netbird/releases/tag/v0.78.0) ([PR #7274](https://github.com/netbirdio/netbird/pull/7274)), для него есть [руководство по интеграции](https://docs.netbird.io/agent-network/integrations/agentgateway). В agentgateway появились [документация](https://agentgateway.dev/docs/standalone/latest/integrations/netbird/) и примеры ([PR #3111](https://github.com/agentgateway/agentgateway/pull/3111), в релизе [v1.6.0](https://github.com/agentgateway/agentgateway/releases/tag/v1.6.0)). Приятно видеть, как быстро community подхватило это и реализовало и в agentgateway, и в NetBird. Немного даже горжусь собой.
 
 ## Центральный agentgateway отвечает за вход, ключи и журнал
 
@@ -49,7 +49,7 @@ Agent Network это продукт NetBird. В [документации от 1
 
 ## Обе модели я запускаю с контекстом 128K
 
-Параметры запуска у обеих моделей одинаковые: `-c 131072`, `--parallel 1`, `cache-type-k` и `cache-type-v` в q8_0, flash-attn включён, `n-gpu-layers 99`. Это моя настройка, паспорт у моделей другой: у Inkling до 1M токенов ([карточка модели](https://thinkingmachines.ai/model-card/inkling-2-mini/)), у Qwen3.8-27B 262 144 нативно и до 1 000 000 с масштабированием. На полном 1M Inkling в llama.cpp у меня падает, поэтому контекст ограничен 128K.
+Параметры запуска у обеих моделей одинаковые: `-c 131072`, `--parallel 1`, `cache-type-k` и `cache-type-v` в q8_0, flash-attn включён, `n-gpu-layers 99`. Это моя настройка: я запускаю обе модели с контекстом 128K. Паспорт у моделей другой: у Inkling до 1M токенов ([карточка модели](https://thinkingmachines.ai/model-card/inkling-2-mini/)), у Qwen3.8-27B 262 144 нативно и до 1 000 000 с масштабированием.
 
 Замеры на этой 4090 за 2 декабря: Inkling 2 Mini при 128K и q8_0 для KV занимает около 20.6 ГиБ VRAM и выдаёт около 95 токенов в секунду. Инструменты, vision и reasoning_effort я проверил. Для исходного чекпойнта (около 20 GB в NVFP4 и MXFP8) авторы [рекомендуют 32 GB VRAM и больше](https://thinkingmachines.ai/model-card/inkling-2-mini/). Квантованный GGUF на 17.6 GB вместе с KV-кэшем на 24 ГБ помещается, это видно по тем же 20.6 ГиБ.
 
@@ -71,7 +71,7 @@ Day-0 образ vLLM для Inkling 2 Mini, `vllm/vllm-openai:inkling-2-mini` �
 
 ## У каждого должна быть своя лаборатория
 
-В наше время у каждого должна быть своя лаборатория, потому что из лабораторий потом вырастают масштабируемые проекты. Всех призываю строить свои лаборатории.
+В наше время у каждого должна быть своя лаборатория, потому что из лабораторий потом вырастают масштабируемые проекты. Всех призываю строить лаборатории, которые повторяют контур проектов, то есть со всей корпоративной обвязкой: SSO, логирование, трейсы, бэкапы и всё остальное.
 
 ## Пока так
 

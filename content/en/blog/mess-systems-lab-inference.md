@@ -24,7 +24,7 @@ I published the central gateway in NetBird as a provider. In the provider catalo
 
 Through Agent Network, in my lab not only OpenCode works but also [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). I did not find a separate public description of this combination, it is what works for me.
 
-I proposed this integration myself. On July 29, 2026, at the agentgateway community meeting, I proposed connecting agentgateway to NetBird Agent Network as a provider alongside LiteLLM or instead of it. After that, [issue #6970](https://github.com/netbirdio/netbird/issues/6970) was opened, and now this is part of the platform. In NetBird, agentgateway appeared in the provider catalog in [v0.78.0](https://github.com/netbirdio/netbird/releases/tag/v0.78.0) ([PR #7274](https://github.com/netbirdio/netbird/pull/7274)), and there is an [integration guide](https://docs.netbird.io/agent-network/integrations/agentgateway) for it. In agentgateway there are now [documentation](https://agentgateway.dev/docs/standalone/latest/integrations/netbird/) and examples ([PR #3111](https://github.com/agentgateway/agentgateway/pull/3111), in release [v1.6.0](https://github.com/agentgateway/agentgateway/releases/tag/v1.6.0)). It is good to see how quickly the community picked this up and implemented it in both agentgateway and NetBird.
+I signed up for the agentgateway community, and at one of the meetings, on July 29, 2026, I had the idea to talk about my NetBird use case. I saw that they had already added gateways such as LiteLLM, and I thought agentgateway definitely needed to be there too. I proposed it, and it was implemented. After that, [issue #6970](https://github.com/netbirdio/netbird/issues/6970) was opened, and now this is part of the platform. In NetBird, agentgateway appeared in the provider catalog in [v0.78.0](https://github.com/netbirdio/netbird/releases/tag/v0.78.0) ([PR #7274](https://github.com/netbirdio/netbird/pull/7274)), and there is an [integration guide](https://docs.netbird.io/agent-network/integrations/agentgateway) for it. In agentgateway there are now [documentation](https://agentgateway.dev/docs/standalone/latest/integrations/netbird/) and examples ([PR #3111](https://github.com/agentgateway/agentgateway/pull/3111), in release [v1.6.0](https://github.com/agentgateway/agentgateway/releases/tag/v1.6.0)). It is good to see how quickly the community picked this up and implemented it in both agentgateway and NetBird. I am even a little proud of myself.
 
 ## The central agentgateway handles entry, keys and the log
 
@@ -47,7 +47,7 @@ The llama.cpp images differ between the models. I run Qwen3.8-27B in the image `
 
 ## I run both models with a 128K context
 
-The launch parameters are the same for both models: `-c 131072`, `--parallel 1`, `cache-type-k` and `cache-type-v` set to q8_0, flash-attn on, `n-gpu-layers 99`. This is my setting, and the models' specs are different: Inkling supports up to 1M tokens ([model card](https://thinkingmachines.ai/model-card/inkling-2-mini/)), Qwen3.8-27B has 262,144 natively and up to 1,000,000 with scaling. At the full 1M, Inkling crashes in llama.cpp for me, so the context is limited to 128K.
+The launch parameters are the same for both models: `-c 131072`, `--parallel 1`, `cache-type-k` and `cache-type-v` set to q8_0, flash-attn on, `n-gpu-layers 99`. This is my setting: I run both models with a 128K context. The models' specs are different: Inkling supports up to 1M tokens ([model card](https://thinkingmachines.ai/model-card/inkling-2-mini/)), Qwen3.8-27B has 262,144 natively and up to 1,000,000 with scaling.
 
 Measurements on this 4090 from December 2: Inkling 2 Mini at 128K with q8_0 for KV takes about 20.6 GiB of VRAM and gives about 95 tokens per second. I checked tools, vision and reasoning_effort. For the original checkpoint (about 20 GB in NVFP4 and MXFP8) the authors [recommend 32 GB of VRAM or more](https://thinkingmachines.ai/model-card/inkling-2-mini/). The quantized 17.6 GB GGUF fits on 24 GB together with the KV cache, which the same 20.6 GiB shows.
 
@@ -69,7 +69,7 @@ The day-0 vLLM image for Inkling 2 Mini, `vllm/vllm-openai:inkling-2-mini` from 
 
 ## Everyone should have their own lab
 
-These days everyone should have their own lab, because scalable projects later grow out of labs. I call on everyone to build their own labs.
+These days everyone should have their own lab, because scalable projects later grow out of labs. I call on everyone to build labs that follow the same outline as the projects, that is, with the full corporate wrapper: SSO, logging, traces, backups and all the rest.
 
 ## For now
 
