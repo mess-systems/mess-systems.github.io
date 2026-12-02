@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" id="mess-systems-lab-inference-scheme" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="mess.systems lab inference as of 2 Dec 2026: agents and clients such as OpenCode reach the central agentgateway through NetBird Agent Network; the central agentgateway provides Keycloak SSO, API keys by role, OpenAI-compatible providers and Langfuse traces, and keeps the node key in Vault; it calls a second agentgateway on a node with one RTX 4090 over HTTPS with a private CA (step-ca); that node runs llama.cpp with Qwen3.8-27B or Inkling 2 Mini, switched by presets, one checkpoint at a time; a separate branch goes to cloud GPU inference with hourly billing and to cloud models through an OpenAI-compatible API." preserveAspectRatio="xMidYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" id="mess-systems-lab-inference-scheme" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="mess.systems lab inference as of 2 Dec 2026: agents and clients such as OpenCode reach the central agentgateway through NetBird Agent Network; the central agentgateway provides Keycloak SSO, API keys by role, OpenAI-compatible providers and Langfuse traces, and keeps the node key in OpenBao; it calls a second agentgateway on a node with one RTX 4090 over HTTPS with a private CA (step-ca); that node runs llama.cpp with Qwen3.8-27B or Inkling 2 Mini, switched by presets, one checkpoint at a time; a separate branch goes to cloud GPU inference with hourly billing and to cloud models through an OpenAI-compatible API." preserveAspectRatio="xMidYMid meet">
 <title>mess.systems lab inference as of 2 Dec 2026: agents reach the central agentgateway through NetBird Agent Network; from there HTTPS with a private CA leads to a second agentgateway and llama.cpp on one RTX 4090, and a branch leads to cloud inference.</title>
 <style>
 #mess-systems-lab-inference-scheme { font-family: Inter, system-ui, sans-serif; }
@@ -84,10 +84,10 @@
 <rect class="node-stroke" x="436" y="196" width="196" height="30" rx="5"/>
 <text class="label" x="534" y="211" text-anchor="middle" dominant-baseline="middle">OpenAI-compatible providers</text>
 
-<!-- Vault and Langfuse -->
+<!-- OpenBao and Langfuse -->
 <rect class="node-fill" x="424" y="284" width="100" height="48" rx="6"/>
 <rect class="node-stroke" x="424" y="284" width="100" height="48" rx="6"/>
-<text class="label" x="474" y="301" text-anchor="middle" dominant-baseline="middle">Vault</text>
+<text class="label" x="474" y="301" text-anchor="middle" dominant-baseline="middle">OpenBao</text>
 <text class="muted" x="474" y="318" text-anchor="middle" dominant-baseline="middle">node key</text>
 <rect class="node-fill" x="544" y="284" width="100" height="48" rx="6"/>
 <rect class="node-stroke" x="544" y="284" width="100" height="48" rx="6"/>

@@ -1,23 +1,32 @@
 ---
 title: "Инференс в mess.systems lab на 2 декабря 2026: два шлюза и одна RTX 4090"
 date: 2026-12-02T22:30:00+03:00
+lastmod: 2026-12-02T23:02:00+03:00
 weight: 10
 description: "Как у меня устроен инференс в mess.systems lab на 2 декабря 2026: NetBird Agent Network, центральный agentgateway, второй шлюз с llama.cpp на одной RTX 4090 и облако за тем же шлюзом."
 ---
 
-**Лид:** Это технический обзор того, как у меня устроен инференс в mess.systems lab на 2 декабря 2026. mess.systems lab это общая лаборатория mess.systems, собранная из нескольких площадок. Агенты приходят через NetBird Agent Network в центральный agentgateway. Дальше запрос идёт на второй шлюз с одной RTX 4090, где llama.cpp держит Qwen3.8-27B или Inkling 2 Mini, либо в облако. Цифры в тексте это замеры на моих машинах за 2 декабря, а всё сказанное о моделях и программах я подкрепил ссылками на первоисточники.
+**Лид:** Это технический обзор того, как у меня устроен инференс в mess.systems lab на 2 декабря 2026. mess.systems lab это общая лаборатория mess.systems, собранная из нескольких площадок. Всё описанное ниже так устроено у меня в лаборатории, у вас контур может выглядеть иначе. Агенты приходят через NetBird Agent Network в центральный agentgateway. Дальше запрос идёт на второй шлюз с одной RTX 4090, где llama.cpp держит Qwen3.8-27B или Inkling 2 Mini, либо в облако. Цифры в тексте это замеры на моих машинах за 2 декабря, а всё сказанное о моделях и программах я подкрепил ссылками на первоисточники.
 
-Контур небольшой, поэтому его удобно показать целиком. Слева агенты, например OpenCode. Они ходят через NetBird Agent Network в центральный agentgateway. Из него запросы расходятся на второй шлюз с llama.cpp на одной карте и в облако. Журнал запросов собирает Langfuse, а ключ для обращения к узлу с картой лежит в Vault.
+*Обновлено 2 декабря 2026.*
 
-![Схема инференса в mess.systems lab на 2 декабря 2026: агенты, например OpenCode, через NetBird Agent Network попадают в центральный agentgateway; в нём Keycloak SSO, ключи API по ролям и OpenAI-совместимые провайдеры; ключ для узла хранится в Vault, трейсы уходят в Langfuse по OpenTelemetry; по HTTPS с собственным корневым CA (step-ca) центральный шлюз обращается ко второму agentgateway на узле с одной RTX 4090, где llama.cpp в контейнере держит Qwen3.8-27B или Inkling 2 Mini, переключение пресетами, один чекпойнт за раз; отдельная ветка ведёт к облачному GPU-инференсу с почасовой оплатой и к облачным моделям через OpenAI-совместимый API](/blog/mess-systems-lab-inference-scheme.svg)
+Контур небольшой, поэтому его удобно показать целиком. Слева агенты, например OpenCode. Они ходят через NetBird Agent Network в центральный agentgateway. Из него запросы расходятся на второй шлюз с llama.cpp на одной карте и в облако. Журнал запросов собирает Langfuse, а ключ для обращения к узлу с картой лежит в OpenBao.
+
+![Схема инференса в mess.systems lab на 2 декабря 2026: агенты, например OpenCode, через NetBird Agent Network попадают в центральный agentgateway; в нём Keycloak SSO, ключи API по ролям и OpenAI-совместимые провайдеры; ключ для узла хранится в OpenBao, трейсы уходят в Langfuse по OpenTelemetry; по HTTPS с собственным корневым CA (step-ca) центральный шлюз обращается ко второму agentgateway на узле с одной RTX 4090, где llama.cpp в контейнере держит Qwen3.8-27B или Inkling 2 Mini, переключение пресетами, один чекпойнт за раз; отдельная ветка ведёт к облачному GPU-инференсу с почасовой оплатой и к облачным моделям через OpenAI-совместимый API](/blog/mess-systems-lab-inference-scheme.svg)
 
 *Схема на 2 декабря 2026. Подписи на схеме английские, она одна для всех языков.*
+
+Как с таким шлюзом работает Codex в JetBrains Air, я описывал в посте [«Codex в JetBrains Air без подписки OpenAI»](https://mess.systems/ru/blog/codex-in-air/). Общую картину того, как дать людям и агентам доступ к моделям, инструментам MCP и друг к другу, я веду в черновике типовой архитектуры [ai-enablement](https://github.com/mess-systems/blueprints/tree/main/ai-enablement) (пока только на русском).
 
 ## Агенты приходят на один адрес через NetBird Agent Network
 
 Agent Network это продукт NetBird. В [документации от 19 ноября 2026](https://docs.netbird.io/agent-network/quickstart) он назван бетой, открытым и доступным в NetBird Cloud или на своём сервере. По [документации провайдеров](https://docs.netbird.io/agent-network/providers) ключ провайдера хранится на стороне NetBird, адрес доступен только по оверлею, и на устройстве агента ключа нет.
 
 Центральный шлюз я опубликовал в NetBird как провайдера. В каталоге провайдеров agentgateway назван среди [AI Gateways](https://docs.netbird.io/agent-network/providers). Модели я добавляю вручную: в документации это [ввод идентификатора модели в поле Model](https://docs.netbird.io/agent-network/providers). На 2 декабря в этом провайдере 31 модель. Цены в NetBird задаются за 1k токенов на вход и на выход и [нужны для оценки стоимости в Usage и Logs](https://docs.netbird.io/agent-network/providers). У локальных моделей цены 0/0, потому что они ничего не стоят. Облачным моделям я ставлю реальную цену.
+
+Через Agent Network у меня в лаборатории работает не только OpenCode, но и [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). Отдельного публичного описания этой связки я не нашёл, это то, что работает у меня.
+
+Эту интеграцию я сам предлагал. 29 июля 2026 на встрече community agentgateway я предложил подключить agentgateway к NetBird Agent Network как провайдера рядом с LiteLLM или вместо него. После этого завели [issue #6970](https://github.com/netbirdio/netbird/issues/6970), и сейчас это часть платформы. В NetBird agentgateway появился в каталоге провайдеров в [v0.78.0](https://github.com/netbirdio/netbird/releases/tag/v0.78.0) ([PR #7274](https://github.com/netbirdio/netbird/pull/7274)), для него есть [руководство по интеграции](https://docs.netbird.io/agent-network/integrations/agentgateway). В agentgateway появились [документация](https://agentgateway.dev/docs/standalone/latest/integrations/netbird/) и примеры ([PR #3111](https://github.com/agentgateway/agentgateway/pull/3111), в релизе [v1.6.0](https://github.com/agentgateway/agentgateway/releases/tag/v1.6.0)). Приятно видеть, как быстро community подхватило это и реализовало и в agentgateway, и в NetBird.
 
 ## Центральный agentgateway отвечает за вход, ключи и журнал
 
@@ -48,7 +57,7 @@ Inkling 2 Mini у меня также работает в [DeepSeek Harness](htt
 
 ## Шлюзы разговаривают по HTTPS с собственным корневым CA
 
-Центральный шлюз ходит ко второму по HTTPS. Сертификаты выпускает внутренний CA на [step-ca](https://smallstep.com/docs/step-ca/). В настройках модели на центральном шлюзе указан свой корневой CA. В agentgateway такой корневой сертификат [заменяет системный набор только для этого backend](https://agentgateway.dev/docs/standalone/latest/configuration/security/backend-tls/), поэтому системное хранилище доверия я не трогаю. Ключ для узла лежит в Vault.
+Центральный шлюз ходит ко второму по HTTPS. Сертификаты выпускает внутренний CA на [step-ca](https://smallstep.com/docs/step-ca/). В настройках модели на центральном шлюзе указан свой корневой CA. В agentgateway такой корневой сертификат [заменяет системный набор только для этого backend](https://agentgateway.dev/docs/standalone/latest/configuration/security/backend-tls/), поэтому системное хранилище доверия я не трогаю. Ключ для узла лежит в OpenBao.
 
 ## Облако подключено за тем же центральным шлюзом
 
@@ -59,6 +68,10 @@ Inkling 2 Mini у меня также работает в [DeepSeek Harness](htt
 Inkling 2 Mini на 4090 я запускаю через llama.cpp. vLLM на этой карте я не пробовал: карта занята llama.cpp.
 
 Day-0 образ vLLM для Inkling 2 Mini, `vllm/vllm-openai:inkling-2-mini` от 20 ноября, по [блогу vLLM](https://vllm.ai/blog/2026-11-20-inkling2-mini) рассчитан на Blackwell, Hopper и DGX Spark. 27 ноября в main влит [PR #69165](https://github.com/vllm-project/vllm/pull/69165): он добавляет Inkling 2 на Ampere и Ada. В образ от 20 ноября и в релиз это не вошло. Последний релиз vLLM на момент проверки это [v0.34.0 от 16 ноября](https://github.com/vllm-project/vllm/releases), поэтому эту поддержку можно взять в nightly после 27 ноября. Я её не проверял.
+
+## У каждого должна быть своя лаборатория
+
+В наше время у каждого должна быть своя лаборатория, потому что из лабораторий потом вырастают масштабируемые проекты. Всех призываю строить свои лаборатории.
 
 ## Пока так
 
