@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="mess-systems-lab-inference-scheme" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="mess.systems lab inference as of 2 Dec 2026: agents and clients such as OpenCode reach the central agentgateway through NetBird Agent Network; the central agentgateway provides Keycloak SSO, API keys by role, OpenAI-compatible providers and Langfuse traces, and keeps the node key in Vault; it calls a second agentgateway on a node with one RTX 4090 over HTTPS with a private CA (step-ca); that node runs llama.cpp with Qwen3.8-27B or Inkling 2 Mini, switched by presets, one checkpoint at a time; a separate branch goes to cloud GPU inference with hourly billing and to cloud models through an OpenAI-compatible API." preserveAspectRatio="xMidYMid meet">
+<title>mess.systems lab inference as of 2 Dec 2026: agents reach the central agentgateway through NetBird Agent Network; from there HTTPS with a private CA leads to a second agentgateway and llama.cpp on one RTX 4090, and a branch leads to cloud inference.</title>
+<style>
+#mess-systems-lab-inference-scheme { font-family: Inter, system-ui, sans-serif; }
+#mess-systems-lab-inference-scheme .bg { fill: #f5f7f9; }
+#mess-systems-lab-inference-scheme .container-fill { fill: #e7f5f2; }
+#mess-systems-lab-inference-scheme .container-stroke { fill: none; stroke: #dce3ea; stroke-width: 1.5; }
+#mess-systems-lab-inference-scheme .container-stroke.strong { stroke: #008577; }
+#mess-systems-lab-inference-scheme .node-fill { fill: #ffffff; }
+#mess-systems-lab-inference-scheme .node-stroke { fill: none; stroke: #dce3ea; stroke-width: 1.25; }
+#mess-systems-lab-inference-scheme .node-stroke.key { stroke: #17b5a6; stroke-width: 2; }
+#mess-systems-lab-inference-scheme .title { fill: #0b1523; font-size: 12px; font-weight: 600; }
+#mess-systems-lab-inference-scheme .heading { fill: #0b1523; font-size: 14px; font-weight: 600; }
+#mess-systems-lab-inference-scheme .label { fill: #0b1523; font-size: 12px; font-weight: 500; }
+#mess-systems-lab-inference-scheme .muted { fill: #637386; font-size: 11px; font-weight: 400; }
+#mess-systems-lab-inference-scheme .edge { fill: none; stroke: #008577; stroke-width: 1.75; }
+#mess-systems-lab-inference-scheme .edge.dotted { stroke: #637386; stroke-width: 1.25; stroke-dasharray: 3 3; }
+#mess-systems-lab-inference-scheme .marker { fill: #008577; }
+#mess-systems-lab-inference-scheme .marker-muted { fill: #637386; }
+@media (prefers-color-scheme: dark) {
+  #mess-systems-lab-inference-scheme .bg { fill: #0b1523; }
+  #mess-systems-lab-inference-scheme .container-fill { fill: #10262b; }
+  #mess-systems-lab-inference-scheme .container-stroke { stroke: #2a3a4d; }
+  #mess-systems-lab-inference-scheme .container-stroke.strong { stroke: #17b5a6; }
+  #mess-systems-lab-inference-scheme .node-fill { fill: #14202f; }
+  #mess-systems-lab-inference-scheme .node-stroke { stroke: #2a3a4d; }
+  #mess-systems-lab-inference-scheme .title,
+  #mess-systems-lab-inference-scheme .heading,
+  #mess-systems-lab-inference-scheme .label { fill: #f5f7f9; }
+  #mess-systems-lab-inference-scheme .muted { fill: #9aa8b8; }
+  #mess-systems-lab-inference-scheme .edge { stroke: #17b5a6; }
+  #mess-systems-lab-inference-scheme .marker { fill: #17b5a6; }
+}
+</style>
+<defs>
+  <marker id="arrow" class="marker" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1.2 L 10 5 L 0 8.8 z"/>
+  </marker>
+  <marker id="arrow-muted" class="marker-muted" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 1.2 L 10 5 L 0 8.8 z"/>
+  </marker>
+</defs>
+
+<rect class="bg" x="0" y="0" width="960" height="470"/>
+<text class="heading" x="24" y="32">mess.systems lab inference, as of 2 Dec 2026</text>
+
+<!-- Agents and clients -->
+<rect class="container-fill" x="24" y="96" width="150" height="132" rx="8"/>
+<rect class="container-stroke" x="24" y="96" width="150" height="132" rx="8"/>
+<text class="title" x="99" y="116" text-anchor="middle" dominant-baseline="middle">Agents and clients</text>
+<rect class="node-fill" x="36" y="132" width="126" height="36" rx="6"/>
+<rect class="node-stroke" x="36" y="132" width="126" height="36" rx="6"/>
+<text class="label" x="99" y="150" text-anchor="middle" dominant-baseline="middle">OpenCode</text>
+<rect class="node-fill" x="36" y="180" width="126" height="36" rx="6"/>
+<rect class="node-stroke" x="36" y="180" width="126" height="36" rx="6"/>
+<text class="label" x="99" y="198" text-anchor="middle" dominant-baseline="middle">Other agents</text>
+
+<!-- NetBird Agent Network -->
+<rect class="container-fill" x="214" y="76" width="170" height="156" rx="8"/>
+<rect class="container-stroke" x="214" y="76" width="170" height="156" rx="8"/>
+<text class="title" x="299" y="96" text-anchor="middle" dominant-baseline="middle">NetBird Agent Network</text>
+<rect class="node-fill" x="226" y="112" width="146" height="46" rx="6"/>
+<rect class="node-stroke" x="226" y="112" width="146" height="46" rx="6"/>
+<text class="label" x="299" y="129" text-anchor="middle" dominant-baseline="middle">Keyless endpoint</text>
+<text class="muted" x="299" y="145" text-anchor="middle" dominant-baseline="middle">reachable over overlay only</text>
+<rect class="node-fill" x="226" y="170" width="146" height="46" rx="6"/>
+<rect class="node-stroke" x="226" y="170" width="146" height="46" rx="6"/>
+<text class="label" x="299" y="187" text-anchor="middle" dominant-baseline="middle">Gateway as a provider</text>
+<text class="muted" x="299" y="203" text-anchor="middle" dominant-baseline="middle">31 models, added by hand</text>
+
+<!-- Central agentgateway -->
+<rect class="container-fill" x="424" y="76" width="220" height="166" rx="8"/>
+<rect class="container-stroke strong" x="424" y="76" width="220" height="166" rx="8"/>
+<text class="title" x="534" y="94" text-anchor="middle" dominant-baseline="middle">agentgateway v1.7.0</text>
+<text class="muted" x="534" y="109" text-anchor="middle" dominant-baseline="middle">central, mess.systems lab</text>
+<rect class="node-fill" x="436" y="124" width="196" height="30" rx="5"/>
+<rect class="node-stroke" x="436" y="124" width="196" height="30" rx="5"/>
+<text class="label" x="534" y="139" text-anchor="middle" dominant-baseline="middle">Keycloak SSO</text>
+<rect class="node-fill" x="436" y="160" width="196" height="30" rx="5"/>
+<rect class="node-stroke" x="436" y="160" width="196" height="30" rx="5"/>
+<text class="label" x="534" y="175" text-anchor="middle" dominant-baseline="middle">API keys by role</text>
+<rect class="node-fill" x="436" y="196" width="196" height="30" rx="5"/>
+<rect class="node-stroke" x="436" y="196" width="196" height="30" rx="5"/>
+<text class="label" x="534" y="211" text-anchor="middle" dominant-baseline="middle">OpenAI-compatible providers</text>
+
+<!-- Vault and Langfuse -->
+<rect class="node-fill" x="424" y="284" width="100" height="48" rx="6"/>
+<rect class="node-stroke" x="424" y="284" width="100" height="48" rx="6"/>
+<text class="label" x="474" y="301" text-anchor="middle" dominant-baseline="middle">Vault</text>
+<text class="muted" x="474" y="318" text-anchor="middle" dominant-baseline="middle">node key</text>
+<rect class="node-fill" x="544" y="284" width="100" height="48" rx="6"/>
+<rect class="node-stroke" x="544" y="284" width="100" height="48" rx="6"/>
+<text class="label" x="594" y="301" text-anchor="middle" dominant-baseline="middle">Langfuse</text>
+<text class="muted" x="594" y="318" text-anchor="middle" dominant-baseline="middle">traces</text>
+
+<!-- RTX 4090 node -->
+<rect class="container-fill" x="744" y="60" width="192" height="200" rx="8"/>
+<rect class="container-stroke strong" x="744" y="60" width="192" height="200" rx="8"/>
+<text class="title" x="840" y="78" text-anchor="middle" dominant-baseline="middle">One RTX 4090, 24 GB</text>
+<rect class="node-fill" x="756" y="96" width="168" height="34" rx="6"/>
+<rect class="node-stroke key" x="756" y="96" width="168" height="34" rx="6"/>
+<text class="label" x="840" y="113" text-anchor="middle" dominant-baseline="middle">agentgateway</text>
+<rect class="node-fill" x="756" y="146" width="168" height="98" rx="6"/>
+<rect class="node-stroke key" x="756" y="146" width="168" height="98" rx="6"/>
+<text class="label" x="840" y="163" text-anchor="middle" dominant-baseline="middle">llama.cpp (container)</text>
+<text class="label" x="840" y="183" text-anchor="middle" dominant-baseline="middle">Qwen3.8-27B</text>
+<text class="label" x="840" y="199" text-anchor="middle" dominant-baseline="middle">Inkling 2 Mini</text>
+<text class="muted" x="840" y="219" text-anchor="middle" dominant-baseline="middle">presets, one checkpoint</text>
+<text class="muted" x="840" y="232" text-anchor="middle" dominant-baseline="middle">at a time</text>
+
+<!-- Cloud -->
+<rect class="container-fill" x="744" y="300" width="192" height="130" rx="8"/>
+<rect class="container-stroke" x="744" y="300" width="192" height="130" rx="8"/>
+<text class="title" x="840" y="318" text-anchor="middle" dominant-baseline="middle">Cloud, same gateway</text>
+<rect class="node-fill" x="756" y="332" width="168" height="40" rx="6"/>
+<rect class="node-stroke" x="756" y="332" width="168" height="40" rx="6"/>
+<text class="label" x="840" y="347" text-anchor="middle" dominant-baseline="middle">Cloud GPU inference</text>
+<text class="muted" x="840" y="362" text-anchor="middle" dominant-baseline="middle">hourly billing</text>
+<rect class="node-fill" x="756" y="380" width="168" height="40" rx="6"/>
+<rect class="node-stroke" x="756" y="380" width="168" height="40" rx="6"/>
+<text class="label" x="840" y="395" text-anchor="middle" dominant-baseline="middle">Cloud models</text>
+<text class="muted" x="840" y="410" text-anchor="middle" dominant-baseline="middle">OpenAI-compatible API</text>
+
+<!-- Edges -->
+<path class="edge" d="M 174 160 L 213 160" marker-end="url(#arrow)"/>
+<path class="edge" d="M 384 160 L 423 160" marker-end="url(#arrow)"/>
+<path class="edge" d="M 644 113 L 755 113" marker-end="url(#arrow)"/>
+<text class="muted" x="700" y="88" text-anchor="middle" dominant-baseline="middle">HTTPS</text>
+<text class="muted" x="700" y="101" text-anchor="middle" dominant-baseline="middle">private CA</text>
+<text class="muted" x="700" y="128" text-anchor="middle" dominant-baseline="middle">step-ca</text>
+<path class="edge" d="M 840 130 L 840 145" marker-end="url(#arrow)"/>
+<path class="edge" d="M 644 226 L 694 226 L 694 365 L 743 365" marker-end="url(#arrow)"/>
+<path class="edge" d="M 474 283 L 474 243" marker-end="url(#arrow)"/>
+<path class="edge dotted" d="M 594 243 L 594 283" marker-end="url(#arrow-muted)"/>
+<text class="muted" x="604" y="263" dominant-baseline="middle">OTel</text>
+
+<!-- Footnote -->
+<text class="muted" x="24" y="404" dominant-baseline="middle">Solid arrows: requests. Dotted arrow: telemetry.</text>
+<text class="muted" x="24" y="422" dominant-baseline="middle">Numbers in the article are measurements on the author's machines, 2 Dec 2026.</text>
+</svg>
