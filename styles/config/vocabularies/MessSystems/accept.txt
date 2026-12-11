@@ -1,0 +1,24 @@
+GGUF
+KV cache
+KV-кэш
+MTP
+Mixture of Experts
+MoE
+key-value cache
+lazy loading
+lazy mode
+lazy-loading
+memory map
+memory-mapped file
+mmap
+multi-token prediction
+quant
+quantization
+sparse MoE
+speculative decoding
+квант
+квантизация
+квантование
+предсказание нескольких токенов
+смесь экспертов
+спекулятивное декодирование
