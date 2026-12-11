@@ -1,0 +1,14 @@
+# mess.systems
+
+> An open organization used as a worked example of how work, companies, people and systems change in the move to the AI era. Blog posts are in English, Russian and Simplified Chinese.
+
+## Glossary
+
+- [Glossary (Markdown, Russian)](https://mess.systems/ru/glossary/glossary.md): all terms with definitions and sources in one file
+- [Glossary (JSON, Russian)](https://mess.systems/ru/glossary/glossary.json): machine-readable terms, aliases, avoided wordings and sources
+- [Glossary (HTML, Russian)](https://mess.systems/ru/glossary/): term pages with schema.org DefinedTerm markup
+
+## Site
+
+- [Home (English)](https://mess.systems/)
+- [Блог (Russian)](https://mess.systems/ru/blog/)

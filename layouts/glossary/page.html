@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article class="prose glossary-term-page">
+  <p class="meta"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+  <h1>{{ .Title }}</h1>
+  {{ $alts := slice }}
+  {{ if ne .Params.term_ru .Title }}{{ $alts = $alts | append .Params.term_ru }}{{ end }}
+  {{ range .Params.aliases }}{{ $alts = $alts | append . }}{{ end }}
+  {{ with $alts }}<p class="meta">{{ i18n "glossary_aliases" }}: {{ delimit . ", " }}</p>{{ end }}
+  {{ .Content }}
+  {{ with .Params.avoid }}<p><strong>{{ i18n "glossary_avoid" }}:</strong> {{ range $i, $a := . }}{{ if $i }}, {{ end }}«{{ $a }}»{{ end }}</p>{{ end }}
+  {{ $rel := slice }}
+  {{ range (union (or .Params.broader slice) (or .Params.related slice)) }}{{ with site.GetPage (printf "/glossary/%s" .) }}{{ $rel = $rel | append . }}{{ end }}{{ end }}
+  {{ with $rel }}<p><strong>{{ i18n "glossary_related" }}:</strong> {{ range $i, $r := . }}{{ if $i }}, {{ end }}<a href="{{ $r.RelPermalink }}">{{ $r.Title }}</a>{{ end }}</p>{{ end }}
+  {{ with .Params.sources }}
+  <h2>{{ i18n "glossary_sources" }}</h2>
+  <ul>{{ range . }}<li><a href="{{ . }}">{{ . }}</a></li>{{ end }}</ul>
+  {{ end }}
+  {{ $ld := merge (dict "@context" "https://schema.org") (partial "glossary/defined-term.html" .) }}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+</article>
+{{ end }}

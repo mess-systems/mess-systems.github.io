@@ -1,0 +1,17 @@
+{{- $p := . -}}
+{{- $names := slice -}}
+{{- range (or $p.Params.aliases slice) }}{{ $names = $names | append . }}{{ end -}}
+{{- if ne $p.Params.term_ru $p.Title }}{{ $names = $names | append $p.Params.term_ru }}{{ end -}}
+{{- $set := site.GetPage "/glossary" -}}
+{{- $ld := dict
+  "@type" "DefinedTerm"
+  "@id" $p.Permalink
+  "name" $p.Title
+  "termCode" $p.Params.glossary_id
+  "description" $p.Description
+  "url" $p.Permalink
+  "inLanguage" site.Language.Locale
+-}}
+{{- with $names }}{{ $ld = merge $ld (dict "alternateName" .) }}{{ end -}}
+{{- with $set }}{{ $ld = merge $ld (dict "inDefinedTermSet" .Permalink) }}{{ end -}}
+{{- return $ld -}}

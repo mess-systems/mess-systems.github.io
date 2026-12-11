@@ -1,7 +1,7 @@
 id: kv-cache
 term: KV cache
 term_ru: KV-кэш
-aliases: [KV-кэш, key-value cache]
+aliases: [key-value cache]
 definition: >-
   Кэш векторов ключей и значений (key-value) из слоёв внимания для уже обработанных
   токенов. Авторегрессионная модель генерирует по одному токену, и без кэша она

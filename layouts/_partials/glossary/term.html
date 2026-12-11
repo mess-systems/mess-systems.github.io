@@ -1,0 +1,17 @@
+{{- /* Returns a dict for one term page, used by JSON and JSON-LD. */ -}}
+{{- $p := . -}}
+{{- $out := dict
+  "id" $p.Params.glossary_id
+  "term" $p.Title
+  "term_ru" $p.Params.term_ru
+  "aliases" (or $p.Params.aliases slice)
+  "definition" ($p.Description)
+  "avoid" (or $p.Params.avoid slice)
+  "prefer" (or $p.Params.prefer dict)
+  "broader" (or $p.Params.broader slice)
+  "related" (or $p.Params.related slice)
+  "sources" (or $p.Params.sources slice)
+  "topics" (or $p.Params.topics slice)
+  "url" $p.Permalink
+-}}
+{{- return $out -}}
