@@ -4,7 +4,7 @@
     <nav aria-label="{{ i18n "nav" }}">
       <ul class="nav">
         {{- $cur := . }}
-        {{- range slice "about" "projects" "blog" }}
+        {{- range slice "about" "projects" "blog" "glossary" }}
         {{- $p := site.GetPage (printf "/%s" .) }}
         {{- with $p }}
         <li><a href="{{ .RelPermalink }}"{{ if or (eq $cur .) ($cur.IsDescendant .) }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>

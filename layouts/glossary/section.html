@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="prose glossary">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ $terms := slice }}
+  <dl class="glossary-list">
+    {{ range .Pages.ByTitle }}
+    {{ $terms = $terms | append (partial "glossary/defined-term.html" .) }}
+    <dt id="{{ .Params.glossary_id }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if ne .Params.term_ru .Title }} <span class="meta">({{ .Params.term_ru }})</span>{{ end }}</dt>
+    <dd>{{ .Content }}</dd>
+    {{ end }}
+  </dl>
+  {{ $ld := dict "@context" "https://schema.org" "@type" "DefinedTermSet" "@id" .Permalink "name" (printf "%s · %s" .Title site.Title) "description" .Description "url" .Permalink "inLanguage" site.Language.Locale "hasDefinedTerm" $terms }}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+</section>
+{{ end }}

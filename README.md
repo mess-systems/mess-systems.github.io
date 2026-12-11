@@ -22,6 +22,7 @@ hugo --minify          # production build into public/
 | `content/ru/` | Russian translation, served at `/ru/` |
 | `content/zh/` | Simplified Chinese translation, served at `/zh/` |
 | `content/<lang>/blog/` | Blog posts |
+| `data/glossary/` | Glossary terms, one YAML file per term; see [docs/glossary.md](docs/glossary.md) |
 | `data/projects.toml` | Project list with names and descriptions in all three languages |
 | `i18n/` | Interface strings (navigation, footer) per language |
 | `layouts/` | Templates: `baseof.html`, `home.html`, `page.html`, `section.html`, partials and shortcodes |

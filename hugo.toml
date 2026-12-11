@@ -41,6 +41,18 @@ enableRobotsTXT = true
   unsafe = false
 
 
+[outputFormats]
+  [outputFormats.glossaryjson]
+    mediaType = "application/json"
+    baseName = "glossary"
+    isPlainText = true
+    notAlternative = true
+  [outputFormats.glossarymd]
+    mediaType = "text/markdown"
+    baseName = "glossary"
+    isPlainText = true
+    notAlternative = true
+
 [outputs]
   home = ["html", "rss"]
   section = ["html", "rss"]

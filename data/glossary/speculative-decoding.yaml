@@ -1,0 +1,17 @@
+id: speculative-decoding
+term: speculative decoding
+term_ru: спекулятивное декодирование
+aliases: []
+definition: >-
+  Способ ускорить генерацию текста: быстрый черновой механизм предлагает несколько
+  следующих токенов, а основная модель проверяет их одним пакетом. Выходы основной модели
+  при этом остаются такими же. Черновиком может быть маленькая модель, головы MTP самой
+  модели или поиск по n-граммам.
+avoid: []
+prefer: {}
+broader: []
+related: [multi-token-prediction, kv-cache]
+sources:
+  - https://arxiv.org/abs/2211.17192
+  - https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md
+topics: [inference]

@@ -1,0 +1,11 @@
+{{- $terms := slice -}}
+{{- range .Pages.ByTitle }}{{ $terms = $terms | append (partial "glossary/term.html" .) }}{{ end -}}
+{{- $out := dict
+  "name" (printf "%s · %s" .Title site.Title)
+  "url" .Permalink
+  "language" site.Language.Locale
+  "schema_version" 1
+  "count" (len $terms)
+  "terms" $terms
+-}}
+{{- $out | jsonify (dict "indent" "  ") -}}

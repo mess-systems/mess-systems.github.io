@@ -81,3 +81,8 @@ a:hover { text-decoration-thickness: 2px; }
   .brand { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+.glossary-list dt { font-weight: 600; margin-top: 1.25rem; }
+.glossary-list dd { margin: 0.25rem 0 0; }
+.glossary-list dd p { margin: 0.25rem 0; }
+.glossary-term { text-decoration-style: dotted; text-underline-offset: 0.2em; }
