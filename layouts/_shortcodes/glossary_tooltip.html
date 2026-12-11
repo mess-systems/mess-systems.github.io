@@ -1,0 +1,10 @@
+{{- /* Link a glossary term with its definition as a tooltip. Usage: {{< glossary_tooltip text="lazy loading" term_id="lazy-loading" >}} */ -}}
+{{- $id := .Get "term_id" -}}
+{{- $t := index hugo.Data.glossary $id -}}
+{{- if not $t }}{{ errorf "glossary_tooltip: unknown term_id %q in %s" $id .Page.File.Path }}{{ end -}}
+{{- $text := or (.Get "text") $t.term -}}
+{{- $p := site.GetPage (printf "/glossary/%s" $id) -}}
+{{- $href := printf "/ru/glossary/%s/" $id -}}
+{{- with $p }}{{ $href = .RelPermalink }}{{ end -}}
+<a class="glossary-term" href="{{ $href }}" title="{{ $t.definition | markdownify | plainify | truncate 240 }}">{{ $text }}</a>
+{{- /* no trailing newline */ -}}
