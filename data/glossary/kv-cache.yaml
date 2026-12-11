@@ -1,0 +1,15 @@
+id: kv-cache
+term: KV cache
+term_ru: KV-кэш
+aliases: [KV-кэш, key-value cache]
+definition: >-
+  Кэш векторов ключей и значений (key-value) из слоёв внимания для уже обработанных
+  токенов. Авторегрессионная модель генерирует по одному токену, и без кэша она
+  пересчитывала бы эти векторы на каждом шаге. Кэш хранит их и переиспользует.
+avoid: []
+prefer: {}
+broader: []
+related: [speculative-decoding]
+sources:
+  - https://huggingface.co/docs/transformers/en/kv_cache
+topics: [inference]

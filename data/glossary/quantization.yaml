@@ -1,0 +1,17 @@
+id: quantization
+term: quantization
+term_ru: квантизация
+aliases: [квантование, quant, квант]
+definition: >-
+  Способ уменьшить память и вычисления при инференсе: веса, а иногда и активации модели
+  хранятся в типах данных с меньшим числом бит, например в 8-битных целых вместо 32-битных
+  чисел с плавающей точкой. Квантом обычно называют конкретный вариант такой модели,
+  например Q4_K_M или Q8_0 в формате GGUF.
+avoid: []
+prefer: {}
+broader: []
+related: [gguf]
+sources:
+  - https://huggingface.co/docs/optimum/en/concept_guides/quantization
+  - https://huggingface.co/docs/hub/en/gguf
+topics: [models, inference]

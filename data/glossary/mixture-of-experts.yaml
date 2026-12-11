@@ -1,0 +1,18 @@
+id: mixture-of-experts
+term: Mixture of Experts
+term_ru: смесь экспертов
+aliases: [MoE, sparse MoE]
+definition: >-
+  Архитектура нейросети, в которой слой состоит из нескольких сетей-экспертов и
+  маршрутизатора (router). Маршрутизатор решает, к каким экспертам отправить каждый
+  токен, поэтому на один токен работает только часть параметров модели. В языковых
+  моделях такие слои обычно стоят на месте плотных слоёв FFN.
+avoid: []
+prefer: {}
+broader: []
+related: [quantization]
+sources:
+  - https://huggingface.co/blog/moe
+  - https://arxiv.org/abs/1701.06538
+  - https://en.wikipedia.org/wiki/Mixture_of_experts
+topics: [models]

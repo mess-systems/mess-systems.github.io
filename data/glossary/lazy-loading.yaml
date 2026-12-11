@@ -1,0 +1,21 @@
+id: lazy-loading
+term: lazy loading
+term_ru: lazy loading
+aliases: [lazy-loading, lazy mode]
+definition: >-
+  Приём, при котором данные или ресурс загружаются только тогда, когда они понадобились.
+  В llama.cpp режим `--lazy-mode on` читает строки отдельных больших тензоров, например
+  per-layer embeddings, с диска по требованию и не держит их в памяти постоянно. Для этого
+  режима нужен mmap.
+avoid: [читается лениво, ленивое чтение, ленивая загрузка]
+prefer:
+  читается лениво: lazy loading
+  ленивое чтение: lazy loading
+  ленивая загрузка: lazy loading
+broader: []
+related: [mmap]
+sources:
+  - https://en.wikipedia.org/wiki/Lazy_loading
+  - https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+topics: [inference, llama.cpp]

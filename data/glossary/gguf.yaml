@@ -1,0 +1,17 @@
+id: gguf
+term: GGUF
+term_ru: GGUF
+aliases: []
+definition: >-
+  Бинарный формат файлов для хранения моделей для инференса в GGML и программах на его
+  основе, например llama.cpp. Формат рассчитан на быструю загрузку и хранит в одном файле
+  тензоры и стандартный набор метаданных, всё нужное для загрузки модели. Модели из
+  PyTorch и других фреймворков конвертируют в GGUF.
+avoid: []
+prefer: {}
+broader: []
+related: [quantization, mmap]
+sources:
+  - https://github.com/ggml-org/ggml/blob/master/docs/gguf.md
+  - https://huggingface.co/docs/hub/en/gguf
+topics: [models, llama.cpp]

@@ -1,0 +1,16 @@
+id: mmap
+term: mmap
+term_ru: mmap
+aliases: [memory-mapped file, memory map]
+definition: >-
+  Системный вызов, который создаёт отображение файла в виртуальное адресное пространство
+  процесса, так что с содержимым файла можно работать как с обычной памятью. В llama.cpp
+  режим загрузки модели через mmap задаётся параметром `--load-mode mmap`.
+avoid: []
+prefer: {}
+broader: []
+related: [lazy-loading, gguf]
+sources:
+  - https://man7.org/linux/man-pages/man2/mmap.2.html
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+topics: [inference, llama.cpp]
