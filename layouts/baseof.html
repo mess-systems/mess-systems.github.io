@@ -10,5 +10,38 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
+<script>
+(function () {
+  var d = document.documentElement;
+  var btn = document.querySelector(".theme-toggle");
+  if (!btn) return;
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function current() {
+    var t = d.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return mq.matches ? "dark" : "light";
+  }
+  function label() {
+    var to = current() === "dark" ? "light" : "dark";
+    var text = to === "dark" ? btn.getAttribute("data-label-to-dark") : btn.getAttribute("data-label-to-light");
+    btn.setAttribute("aria-label", text);
+    btn.setAttribute("title", text);
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    d.setAttribute("data-theme", next);
+    try { localStorage.setItem("mess-theme", next); } catch (e) {}
+    label();
+  });
+  if (mq.addEventListener) mq.addEventListener("change", label);
+  window.addEventListener("storage", function (e) {
+    if (e.key !== "mess-theme") return;
+    if (e.newValue === "light" || e.newValue === "dark") d.setAttribute("data-theme", e.newValue);
+    else d.removeAttribute("data-theme");
+    label();
+  });
+  label();
+})();
+</script>
 </body>
 </html>

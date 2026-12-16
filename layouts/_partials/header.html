@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="{{ "/" | relLangURL }}" aria-label="mess.systems"><img class="lockup" src="{{ "brand/lockup-light.svg" | relURL }}" alt="mess.systems" width="143" height="24"></a>
+    <a class="brand" href="{{ "/" | relLangURL }}" aria-label="mess.systems"><img class="lockup lockup-light" src="{{ "brand/lockup-light.svg" | relURL }}" alt="mess.systems" width="143" height="24"><img class="lockup lockup-dark" src="{{ "brand/lockup-dark.svg" | relURL }}" alt="" aria-hidden="true" width="143" height="24"></a>
     <nav aria-label="{{ i18n "nav" }}">
       <ul class="nav">
         {{- $cur := . }}
@@ -29,5 +29,9 @@
         {{- end }}
       </ul>
     </nav>
+    <button type="button" class="theme-toggle" data-label-to-dark="{{ i18n "theme_to_dark" }}" data-label-to-light="{{ i18n "theme_to_light" }}" aria-label="{{ i18n "theme_to_dark" }}" title="{{ i18n "theme_to_dark" }}">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
   </div>
 </header>

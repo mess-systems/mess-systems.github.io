@@ -1,11 +1,18 @@
 {{- if in .Destination "v100-measurement-setup" -}}
 <figure class="diagram">
-  <picture>
+  <picture class="diagram-light">
     <source media="(max-width: 48rem)" srcset="{{ "/blog/v100-measurement-setup-brand-phone.svg" | relURL }}">
     <img src="{{ "/blog/v100-measurement-setup-brand.svg" | relURL }}" alt="{{ .Text }}" width="1100" height="600" loading="lazy" decoding="async">
   </picture>
+  <picture class="diagram-dark" aria-hidden="true">
+    <source media="(max-width: 48rem)" srcset="{{ "/blog/v100-measurement-setup-brand-dark-phone.svg" | relURL }}">
+    <img src="{{ "/blog/v100-measurement-setup-brand-dark.svg" | relURL }}" alt="" width="1100" height="600" loading="lazy" decoding="async">
+  </picture>
   {{- with .Text }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>
+{{- else if in .Destination "brand/lockup.svg" -}}
+<img class="lockup-light" src="{{ "/brand/lockup-light.svg" | relURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+<img class="lockup-dark" src="{{ "/brand/lockup-dark.svg" | relURL }}" alt="" aria-hidden="true"{{ with .Title }} title="{{ . }}"{{ end }}>
 {{- else -}}
 <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
 {{- end -}}
