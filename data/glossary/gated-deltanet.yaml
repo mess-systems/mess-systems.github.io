@@ -1,0 +1,18 @@
+id: gated-deltanet
+term: Gated DeltaNet
+term_ru: Gated DeltaNet
+aliases: [GDN, gated delta rule]
+definition: >-
+  Архитектура слоя линейного внимания (linear attention), которая сочетает
+  гейтирование для быстрого стирания памяти слоя и дельта-правило для точечного
+  обновления этой памяти. Такой слой хранит состояние фиксированного размера, поэтому
+  его память не растёт с длиной контекста, как KV-кэш обычного внимания. В Qwen4-35B-A3B
+  слои Gated DeltaNet чередуются со слоями Qwen Sparse Attention.
+avoid: []
+prefer: {}
+broader: []
+related: [kv-cache]
+sources:
+  - https://arxiv.org/abs/2412.06464
+  - https://huggingface.co/Qwen/Qwen4-35B-A3B
+topics: [models]

@@ -1,0 +1,16 @@
+id: open-weights
+term: open weights
+term_ru: открытые веса
+aliases: [open-weights models, модели с открытыми весами]
+definition: >-
+  Модель, разработчики которой опубликовали итоговые параметры обученной модели, так
+  что её можно скачать и запустить у себя. Открытые веса дают возможность запустить
+  модель локально, но сами по себе не означают, что открыты данные и код обучения.
+avoid: []
+prefer: {}
+broader: []
+related: [gguf]
+sources:
+  - https://opensource.org/ai/open-weights
+  - https://www.anthropic.com/news/position-open-weights-models
+topics: [models]

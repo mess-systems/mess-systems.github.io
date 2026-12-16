@@ -10,7 +10,7 @@ definition: >-
 avoid: []
 prefer: {}
 broader: []
-related: [quantization]
+related: [quantization, dense-model, expert-offloading]
 sources:
   - https://huggingface.co/blog/moe
   - https://arxiv.org/abs/1701.06538

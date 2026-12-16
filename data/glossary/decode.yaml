@@ -1,0 +1,17 @@
+id: decode
+term: decode
+term_ru: decode
+aliases: [token generation, text generation, генерация токенов]
+definition: >-
+  Фаза генерации ответа языковой моделью после prefill: модель выдаёт ответ по одному
+  токену, и каждый следующий токен зависит от предыдущих. В llama-bench скорость этой
+  фазы обозначается tg и измеряется в токенах в секунду. В заметках о V100 «скорость
+  генерации» означает скорость decode.
+avoid: []
+prefer: {}
+broader: []
+related: [prefill, kv-cache, speculative-decoding]
+sources:
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md
+  - https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md
+topics: [inference]

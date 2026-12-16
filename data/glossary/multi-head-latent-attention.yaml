@@ -1,0 +1,14 @@
+id: multi-head-latent-attention
+term: Multi-head Latent Attention
+term_ru: Multi-head Latent Attention
+aliases: [MLA]
+definition: >-
+  Механизм внимания, представленный в модели DeepSeek-V2, который сжимает KV-кэш в
+  латентный вектор и за счёт этого уменьшает память под кэш при инференсе.
+avoid: []
+prefer: {}
+broader: []
+related: [kv-cache]
+sources:
+  - https://arxiv.org/abs/2405.04434
+topics: [models]

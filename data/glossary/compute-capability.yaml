@@ -1,0 +1,18 @@
+id: compute-capability
+term: compute capability
+term_ru: compute capability
+aliases: [CC, sm_70, SM version]
+definition: >-
+  Номер версии NVIDIA GPU в виде X.Y, который показывает, какие возможности CUDA
+  поддерживает этот GPU, и задаёт некоторые его аппаратные параметры. По compute
+  capability компилятор CUDA выбирает, под какую архитектуру собирать код: например,
+  sm_70 означает compute capability 7.0, архитектуру Volta, к которой относится V100,
+  а sm_89 архитектуру Ada.
+avoid: []
+prefer: {}
+broader: []
+related: [tensor-cores]
+sources:
+  - https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html
+  - https://developer.nvidia.com/cuda-gpus
+topics: [hardware, llama.cpp]

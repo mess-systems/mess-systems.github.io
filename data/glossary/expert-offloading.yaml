@@ -1,0 +1,19 @@
+id: expert-offloading
+term: expert offloading
+term_ru: выгрузка экспертов
+aliases: [offload, offloading, выгрузка экспертов в RAM, n-cpu-moe, ncmoe]
+definition: >-
+  Размещение весов экспертов MoE-модели в оперативной памяти процессора, когда модель
+  целиком не помещается в видеопамять. Эксперты, которые выбрал маршрутизатор,
+  считаются на процессоре или передаются на видеокарту по мере надобности, поэтому
+  модель работает, но обычно медленнее, чем целиком на видеокарте. В llama.cpp веса
+  экспертов первых N слоёв переносит в память процессора параметр
+  `-ncmoe` (`--n-cpu-moe`), а все эксперты сразу параметр `-cmoe` (`--cpu-moe`).
+avoid: []
+prefer: {}
+broader: []
+related: [mixture-of-experts, moe-cache]
+sources:
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+  - https://huggingface.co/blog/moe
+topics: [inference, llama.cpp]

@@ -1,0 +1,18 @@
+id: prefill
+term: prefill
+term_ru: prefill
+aliases: [prompt processing, обработка запроса, обработка промпта]
+definition: >-
+  Первая фаза генерации ответа языковой моделью: модель обрабатывает входной запрос
+  (промпт) целиком, все его токены параллельно, и заполняет KV-кэш. После prefill
+  начинается decode, генерация ответа по одному токену. В llama-bench скорость этой
+  фазы обозначается pp и измеряется в токенах в секунду.
+avoid: []
+prefer: {}
+broader: []
+related: [decode, kv-cache, time-to-first-token]
+sources:
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md
+  - https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md
+  - https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html
+topics: [inference]

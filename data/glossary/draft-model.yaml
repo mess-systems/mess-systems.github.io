@@ -1,0 +1,18 @@
+id: draft-model
+term: draft model
+term_ru: черновая модель
+aliases: [drafter, draft, черновик]
+definition: >-
+  Вспомогательный механизм в speculative decoding, который быстро предлагает
+  несколько следующих токенов, после чего основная модель проверяет их одним пакетом.
+  Черновиком может быть отдельная маленькая модель, дополнительные головы основной
+  модели, например MTP, или поиск по n-граммам в уже написанном тексте. Чем чаще
+  основная модель принимает предложенные токены, тем больше ускорение.
+avoid: []
+prefer: {}
+broader: [speculative-decoding]
+related: [multi-token-prediction]
+sources:
+  - https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md
+  - https://arxiv.org/abs/2211.17192
+topics: [inference]

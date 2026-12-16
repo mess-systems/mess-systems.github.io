@@ -1,0 +1,18 @@
+id: flash-attention
+term: FlashAttention
+term_ru: FlashAttention
+aliases: [Flash Attention, flash-attn]
+definition: >-
+  Алгоритм точного вычисления внимания (attention) в трансформере, который учитывает
+  обмены между уровнями памяти видеокарты. Он разбивает вычисление на блоки (tiling)
+  и сокращает число чтений и записей между HBM и быстрой памятью на кристалле, поэтому
+  работает быстрее и тратит меньше памяти на длинных последовательностях. В llama.cpp
+  использование Flash Attention задаёт параметр `-fa`.
+avoid: []
+prefer: {}
+broader: []
+related: [kv-cache]
+sources:
+  - https://arxiv.org/abs/2205.14135
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+topics: [inference]

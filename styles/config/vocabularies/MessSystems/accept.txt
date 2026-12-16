@@ -1,24 +1,99 @@
+-sm layer
+CC
+Flash Attention
+FlashAttention
+GDN
 GGUF
+Gated DeltaNet
 KV cache
 KV-кэш
+MLA
 MTP
+MXFP4
 Mixture of Experts
 MoE
+MoE cache
+Multi-head Latent Attention
+NUMA
+NVFP4
+PLE
+RPC
+RPC backend
+RPC-бэкенд
+SM version
+TTFT
+Tensor Cores
+UD
+Unsloth Dynamic
+Unsloth Dynamic GGUFs
+compute capability
+decode
+dense
+dense model
+draft
+draft model
+drafter
+dynamic quants
+engram
+expert cache
+expert offloading
+flash-attn
+gated delta rule
+ggml-rpc-server
 key-value cache
+layer split
 lazy loading
 lazy mode
 lazy-loading
 memory map
 memory-mapped file
+microscaling FP4
 mmap
+moe-cache-mib
 multi-token prediction
+n-cpu-moe
+n-gram embedding
+n-gram embeddings
+ncmoe
+non-uniform memory access
+offload
+offloading
+open weights
+open-weights models
+per-layer embeddings
+pipeline parallelism
+prefill
+prompt processing
 quant
 quantization
+sm_70
 sparse MoE
 speculative decoding
+split-mode layer
+tensor core
+text generation
+time to first token
+token generation
+время до первого токена
+выгрузка экспертов
+выгрузка экспертов в RAM
+генерация токенов
+динамические кванты Unsloth
 квант
 квантизация
 квантование
+кэш экспертов
+модели с открытыми весами
+обработка запроса
+обработка промпта
+открытые веса
+плотная модель
 предсказание нескольких токенов
+разбиение по слоям
 смесь экспертов
 спекулятивное декодирование
+тензорные ядра
+узел NUMA
+узел памяти
+черновая модель
+черновик

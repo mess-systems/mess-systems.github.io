@@ -10,7 +10,7 @@ definition: >-
 avoid: []
 prefer: {}
 broader: []
-related: [gguf]
+related: [gguf, nvfp4, mxfp4, unsloth-dynamic-quants]
 sources:
   - https://huggingface.co/docs/optimum/en/concept_guides/quantization
   - https://huggingface.co/docs/hub/en/gguf

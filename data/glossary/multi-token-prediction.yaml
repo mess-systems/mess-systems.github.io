@@ -10,7 +10,7 @@ definition: >-
 avoid: []
 prefer: {}
 broader: []
-related: [speculative-decoding]
+related: [speculative-decoding, draft-model]
 sources:
   - https://arxiv.org/abs/2404.19737
   - https://arxiv.org/abs/2412.19437

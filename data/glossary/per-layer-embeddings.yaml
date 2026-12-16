@@ -1,0 +1,20 @@
+id: per-layer-embeddings
+term: per-layer embeddings
+term_ru: per-layer embeddings
+aliases: [PLE, engram, n-gram embedding, n-gram embeddings]
+definition: >-
+  Дополнительная таблица эмбеддингов, строки которой выбираются по токену или по
+  n-грамме токенов и добавляются к представлению внутри модели. У Qwen4-35B-A3B такая
+  таблица n-gram embeddings занимает 20 млрд параметров, в карточке модели она
+  записана как N-gram Embedding, а в руководстве Unsloth называется engram. Таблицу
+  можно держать вне видеопамяти, в RAM или на SSD, и читать её строки по требованию
+  через lazy loading. В llama.cpp тензор этой таблицы называется per_layer_token_embd.
+avoid: []
+prefer: {}
+broader: []
+related: [lazy-loading, mmap]
+sources:
+  - https://huggingface.co/Qwen/Qwen4-35B-A3B
+  - https://unsloth.ai/docs/models/qwen4
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+topics: [models]

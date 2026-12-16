@@ -1,0 +1,16 @@
+id: mxfp4
+term: MXFP4
+term_ru: MXFP4
+aliases: [microscaling FP4]
+definition: >-
+  4-битный формат из семейства Microscaling (MX): узкие числа, у которых общий
+  масштаб задаётся на блок элементов. У MXFP4 блок состоит из 32 значений, поэтому
+  масштабирование грубее, чем у NVFP4 с блоками по 16.
+avoid: []
+prefer: {}
+broader: [quantization]
+related: [nvfp4]
+sources:
+  - https://arxiv.org/abs/2310.10537
+  - https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/
+topics: [models, hardware]

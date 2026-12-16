@@ -1,0 +1,20 @@
+id: numa
+term: NUMA
+term_ru: NUMA
+aliases: [non-uniform memory access, узел NUMA, узел памяти]
+definition: >-
+  Устройство памяти в многопроцессорной системе, при котором время доступа к памяти
+  зависит от того, где память находится относительно процессора: к своей локальной
+  памяти процессор обращается быстрее, чем к памяти другого процессора. Процессоры со
+  своей локальной памятью образуют узлы NUMA. На сервере с двумя узлами скорость
+  инференса может зависеть от того, на каком узле лежат выгруженные веса и на каких
+  ядрах работают потоки. В llama.cpp для таких систем есть параметр `--numa`.
+avoid: []
+prefer: {}
+broader: []
+related: [expert-offloading]
+sources:
+  - https://en.wikipedia.org/wiki/Non-uniform_memory_access
+  - https://docs.kernel.org/mm/numa.html
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+topics: [hardware, inference]

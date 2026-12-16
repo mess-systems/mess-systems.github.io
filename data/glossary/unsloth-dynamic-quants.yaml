@@ -1,0 +1,16 @@
+id: unsloth-dynamic-quants
+term: Unsloth Dynamic GGUFs
+term_ru: динамические кванты Unsloth
+aliases: [UD, Unsloth Dynamic, dynamic quants]
+definition: >-
+  Кванты GGUF от Unsloth, в имени которых есть приставка UD, например UD-IQ4_XS или
+  UD-Q4_K_XL. В динамических квантах Unsloth тип квантизации подбирается по слоям, а не
+  задаётся одинаковым для всей модели.
+avoid: []
+prefer: {}
+broader: [quantization]
+related: [gguf]
+sources:
+  - https://unsloth.ai/docs/basics/dynamic-3.0-ggufs
+  - https://unsloth.ai/docs/models/qwen4
+topics: [models]

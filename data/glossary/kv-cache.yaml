@@ -9,7 +9,7 @@ definition: >-
 avoid: []
 prefer: {}
 broader: []
-related: [speculative-decoding]
+related: [speculative-decoding, prefill, flash-attention, multi-head-latent-attention]
 sources:
   - https://huggingface.co/docs/transformers/en/kv_cache
 topics: [inference]

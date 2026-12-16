@@ -10,7 +10,7 @@ definition: >-
 avoid: []
 prefer: {}
 broader: []
-related: [multi-token-prediction, kv-cache]
+related: [multi-token-prediction, kv-cache, draft-model]
 sources:
   - https://arxiv.org/abs/2211.17192
   - https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md

@@ -1,0 +1,18 @@
+id: tensor-cores
+term: Tensor Cores
+term_ru: тензорные ядра
+aliases: [tensor core]
+definition: >-
+  Специализированные блоки в видеокартах NVIDIA, которые ускоряют умножение матриц,
+  основную операцию в нейросетях. Впервые они появились в архитектуре Volta, к которой
+  относится Tesla V100, и работали там с FP16. Поддержку форматов FP4 тензорные ядра
+  получили начиная с Blackwell.
+avoid: []
+prefer: {}
+broader: []
+related: [nvfp4]
+sources:
+  - https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html
+  - https://en.wikipedia.org/wiki/Volta_(microarchitecture)
+  - https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/
+topics: [hardware]

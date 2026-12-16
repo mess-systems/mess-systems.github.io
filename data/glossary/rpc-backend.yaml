@@ -1,0 +1,18 @@
+id: rpc-backend
+term: RPC backend
+term_ru: RPC-бэкенд
+aliases: [RPC, ggml-rpc-server]
+definition: >-
+  Механизм llama.cpp, который позволяет использовать вычислительные устройства на
+  другом компьютере по сети. На удалённой машине запускается `ggml-rpc-server`, а
+  RPC-бэкенд связывается с ним по TCP и передаёт ему вычисления, так что видеокарты
+  разных машин работают над одной моделью. Проект llama.cpp называет RPC-бэкенд
+  proof of concept и предупреждает, что его нельзя запускать в открытой сети.
+avoid: []
+prefer: {}
+broader: []
+related: [layer-split]
+sources:
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md
+  - https://en.wikipedia.org/wiki/Remote_procedure_call
+topics: [inference, llama.cpp]

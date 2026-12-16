@@ -1,0 +1,16 @@
+id: dense-model
+term: dense model
+term_ru: плотная модель
+aliases: [dense]
+definition: >-
+  Модель, в которой на каждом токене работают все параметры, в отличие от MoE, где
+  маршрутизатор выбирает для каждого токена только часть экспертов. При одинаковом
+  общем числе параметров плотная модель на инференсе медленнее MoE, потому что MoE
+  использует на токен лишь часть своих параметров.
+avoid: []
+prefer: {}
+broader: []
+related: [mixture-of-experts]
+sources:
+  - https://huggingface.co/blog/moe
+topics: [models]

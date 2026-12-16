@@ -1,0 +1,19 @@
+id: layer-split
+term: layer split
+term_ru: разбиение по слоям
+aliases: [pipeline parallelism, split-mode layer, "-sm layer"]
+definition: >-
+  Способ разместить модель на нескольких видеокартах: каждая карта получает свой
+  непрерывный отрезок слоёв модели, и KV-кэш слоя хранится на той карте, которой этот
+  слой принадлежит. Документация llama.cpp описывает этот режим как pipeline
+  parallelism: данные между картами передаются мало, карты считают по очереди. Это
+  режим по умолчанию для нескольких видеокарт в llama.cpp, он задаётся параметром
+  `-sm layer`.
+avoid: []
+prefer: {}
+broader: []
+related: [kv-cache, rpc-backend]
+sources:
+  - https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+topics: [inference, llama.cpp, hardware]

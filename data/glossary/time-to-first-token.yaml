@@ -1,0 +1,15 @@
+id: time-to-first-token
+term: time to first token
+term_ru: время до первого токена
+aliases: [TTFT]
+definition: >-
+  Время от отправки запроса модели до получения первого токена ответа. Обычно включает
+  ожидание запроса в очереди, prefill и сетевую задержку. Длинный запрос увеличивает
+  TTFT, потому что до начала генерации модель обрабатывает весь вход и заполняет KV-кэш.
+avoid: []
+prefer: {}
+broader: []
+related: [prefill, kv-cache]
+sources:
+  - https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html
+topics: [inference]

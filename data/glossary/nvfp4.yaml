@@ -1,0 +1,16 @@
+id: nvfp4
+term: NVFP4
+term_ru: NVFP4
+aliases: []
+definition: >-
+  4-битный формат чисел с плавающей точкой (E2M1: знак, 2 бита экспоненты, 1 бит
+  мантиссы), представленный NVIDIA вместе с архитектурой Blackwell. Значения хранятся
+  блоками по 16, у каждого блока общий масштаб FP8 (E4M3), а у тензора есть ещё общий
+  масштаб FP32. Аппаратно NVFP4 поддерживают тензорные ядра Blackwell.
+avoid: []
+prefer: {}
+broader: [quantization]
+related: [mxfp4, tensor-cores]
+sources:
+  - https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/
+topics: [models, hardware]

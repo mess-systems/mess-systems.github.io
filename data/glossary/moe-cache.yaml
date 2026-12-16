@@ -1,0 +1,16 @@
+id: moe-cache
+term: MoE cache
+term_ru: кэш экспертов
+aliases: [expert cache, moe-cache-mib]
+definition: >-
+  Кэш в памяти видеокарты для экспертов MoE-модели, которые выгружены в оперативную
+  память процессора. Часто используемые эксперты остаются в этом кэше, и их не нужно
+  каждый раз передавать с процессора. В llama.cpp размер кэша в МиБ задаёт параметр
+  `--moe-cache-mib`, значение 0 отключает кэш.
+avoid: []
+prefer: {}
+broader: []
+related: [expert-offloading, mixture-of-experts]
+sources:
+  - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+topics: [inference, llama.cpp]

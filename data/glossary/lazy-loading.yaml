@@ -13,7 +13,7 @@ prefer:
   ленивое чтение: lazy loading
   ленивая загрузка: lazy loading
 broader: []
-related: [mmap]
+related: [mmap, per-layer-embeddings]
 sources:
   - https://en.wikipedia.org/wiki/Lazy_loading
   - https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading
