@@ -157,3 +157,40 @@ These measurements were a first pass. They showed which models and engines work 
 What is needed next is a real quality evaluation method: take existing formal evaluation methods or build my own. For that, it makes sense to look at real everyday tasks and pick those that can be turned into a benchmark with a clear sign of a correct result, assemble a repeatable set from them and run the models that did well on speed through it. There is already a start: the local model evaluation lab, set up on November 22 with the same goal.
 
 Technical questions stay secondary, after the method: disk space, long context on two cards, Inkling over the network with a different split, the Colibri and Avalon engines.
+
+## Sources and projects
+
+**Engines**
+
+- [llama.cpp](https://github.com/ggml-org/llama.cpp), the main engine, build [6b6061a68](https://github.com/ggml-org/llama.cpp/commit/6b6061a68). Speed was measured with [llama-bench](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md) from the same project, and the two cards were connected through the llama.cpp [RPC backend](https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md). GigaChat4 ran on a build from [PR #32767](https://github.com/ggml-org/llama.cpp/pull/32767).
+- [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp), build [294604fa](https://github.com/ikawrakow/ik_llama.cpp/commit/294604fa5941a2512d2cde14d8374103b9104eea).
+- [JetBrains fork of llama.cpp](https://github.com/JetBrains-Hardware/llama.cpp), branch [inkling2-mini-500k](https://github.com/JetBrains-Hardware/llama.cpp/tree/inkling2-mini-500k), build [77ca8d5](https://github.com/JetBrains-Hardware/llama.cpp/commit/77ca8d537bdba8ef3216596e7c84bdebed858b76). How the two-tier cache works: [JetBrains article on running Inkling-2-Mini with 500k context on a 16 GB GPU](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/).
+- [Strata](https://github.com/Niko1221/Strata), build [16d6fc8](https://github.com/Niko1221/Strata/commit/16d6fc8).
+
+**Models**
+
+| Model in the note | Model card | File used |
+|---|---|---|
+| Inkling-2-Mini | [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF), UD-Q3_K_XL and UD-Q4_K_XL |
+| DSpark for Inkling | | DSpark Q8_0 drafter from [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) |
+| Qwen4-35B-A3B | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), UD-IQ4_XS |
+| Qwen4 Compact | | [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) |
+| Qwen3.8-3.6-27B blend | [JetBrains/Qwen3.8-3.6-27B-blend](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend) | [JetBrains/Qwen3.8-3.6-27B-blend-GGUF](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend-GGUF), IQ4_XS |
+| DFlash2 for blend | [JetBrains/Qwen3.8-3.6-27B-blend-DFlash2](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend-DFlash2) | |
+| Gemma 4 26B-A4B | [google/gemma-4-26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it) | [unsloth/gemma-4-26B-A4B-it-GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF), UD-IQ4_XS |
+| Nemotron-3.5-Lightning | [nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) | [bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF](https://huggingface.co/bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF), IQ4_XS |
+| Mellum2.1 Thinking | [JetBrains/Mellum2.1-12B-A2.5B-Thinking](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking) | [JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF), Q4_K_M |
+| Hy4-flash | [tencent/Hy4-flash](https://huggingface.co/tencent/Hy4-flash) | [bartowski/Hy4-flash-GGUF](https://huggingface.co/bartowski/Hy4-flash-GGUF), IQ2_XXS |
+| Sage-A1.5 | [InternScience/Sage-A1.5](https://huggingface.co/InternScience/Sage-A1.5) | [mradermacher/Sage-A1.5-i1-GGUF](https://huggingface.co/mradermacher/Sage-A1.5-i1-GGUF), IQ4_XS |
+| Nano (Nemotron-3-Nano-4B) | [nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) | [nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF), Q4_K_M |
+| Agents-A1 | [InternScience/Agents-A1-4B](https://huggingface.co/InternScience/Agents-A1-4B) | [InternScience/Agents-A1-4B-Q4_K_M-GGUF](https://huggingface.co/InternScience/Agents-A1-4B-Q4_K_M-GGUF) |
+| Qwen3.6-27B | [Qwen/Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | [unsloth/Qwen3.6-27B-MTP-GGUF](https://huggingface.co/unsloth/Qwen3.6-27B-MTP-GGUF), Q4_K_S |
+| GigaChat4 | [ai-sage/GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B) | [ai-sage/GigaChat4-37B-A4B-GGUF](https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF), Q4_K_M |
+| Bolt (Nemotron-3.5-Bolt-E4B) | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16) | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB), Q4_K_M |
+| DFlash for Bolt | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash) | |
+| Qwen3.8-Flash-Next (125B) | [Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | [unsloth/Qwen3.8-Flash-Next-GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF), UD-IQ3_XXS |
+| Qwen3.8-27B | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | [unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF), Q8_0 |
+
+**Reasoning effort comparison**
+
+The JetBrains figure "Qwen4 LOW 57.0% against XHIGH 49.0%" comes from the chart in [Nick Frolov's (JetBrains) LinkedIn post](https://www.linkedin.com/posts/nfrolov_qwen4-35b-a3b-is-the-best-local-model-weve-activity-7535302689199452160-4Kxq) about the 100-task internal Junie Local benchmark.

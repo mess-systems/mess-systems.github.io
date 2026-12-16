@@ -11,6 +11,8 @@ description: "Техническая заметка: скорость совре
 
 Замеры шли на домашнем сервере: два Xeon E5-2696 v3, 128 ГБ DDR4 ECC, два узла памяти (NUMA), Tesla V100 SXM2 16 ГБ на плате-переходнике PCIe 3.0 x16, подключённая к узлу 1. Ubuntu 24.04.5, драйвер NVIDIA 580.196.07, CUDA 12.9. Основной движок llama.cpp сборки 6b6061a68, собранный под sm_70. Кроме него проверялись ik_llama.cpp 294604fa, форк llama.cpp от JetBrains 77ca8d5 и Strata 16d6fc8, все в сборке под sm_70. Вторая карта в сетевых опытах: RTX 4080 16 ГБ на отдельной машине, около 2,9 ГиБ её памяти занимает рабочий стол.
 
+![Схема замеров](/blog/v100-measurement-setup.png)
+
 План замеров был расписан на девять этапов. Все этапы выполнены за три календарных дня, 14-16 декабря 2026 года.
 
 Скорость измерялась в основном программой llama-bench: pp означает обработку запроса (prompt processing), tg означает генерацию токенов. Ответ проверялся одной задачей: модель пишет на Python функцию, которая переводит длительность в формате ISO 8601 (например, «P3DT4H5M») в секунды, и код запускается на нескольких примерах. Это одна задача, поэтому её результат говорит о скорости и о прохождении этой задачи, а качество модели в целом по нему не оценивается.
@@ -157,3 +159,40 @@ Qwen4, одна и та же задача, лимит 24576, temperature 0:
 Дальше нужна настоящая методика оценки качества: взять готовые формальные методики оценки или собрать свою. Для этого стоит посмотреть на реальные повседневные задачи и выбрать те, которые можно превратить в бенчмарк с понятным признаком правильного результата, собрать из них повторяемый набор и прогнать на нём модели, которые показали себя хорошо по скорости. Начало уже есть: лаборатория оценки локальных моделей, заведённая 22 ноября с той же целью.
 
 Технические вопросы остаются вторым планом, после методики: место на диске, длинный контекст на двух картах, Inkling по сети с другим делением, движки Colibri и Avalon.
+
+## Источники и проекты
+
+**Движки**
+
+- [llama.cpp](https://github.com/ggml-org/llama.cpp), основной движок, сборка [6b6061a68](https://github.com/ggml-org/llama.cpp/commit/6b6061a68). Скорость измерялась программой [llama-bench](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md) из этого же проекта, две карты соединялись через [RPC-бэкенд](https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md) llama.cpp. GigaChat4 запускался на сборке из [PR #32767](https://github.com/ggml-org/llama.cpp/pull/32767).
+- [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp), сборка [294604fa](https://github.com/ikawrakow/ik_llama.cpp/commit/294604fa5941a2512d2cde14d8374103b9104eea).
+- [Форк llama.cpp от JetBrains](https://github.com/JetBrains-Hardware/llama.cpp), ветка [inkling2-mini-500k](https://github.com/JetBrains-Hardware/llama.cpp/tree/inkling2-mini-500k), сборка [77ca8d5](https://github.com/JetBrains-Hardware/llama.cpp/commit/77ca8d537bdba8ef3216596e7c84bdebed858b76). Описание двухуровневого кэша: [статья JetBrains о Inkling-2-Mini с контекстом 500k на видеокарте 16 ГБ](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/).
+- [Strata](https://github.com/Niko1221/Strata), сборка [16d6fc8](https://github.com/Niko1221/Strata/commit/16d6fc8).
+
+**Модели**
+
+| Модель в заметке | Карточка модели | Файл, который использовался |
+|---|---|---|
+| Inkling-2-Mini | [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF), UD-Q3_K_XL и UD-Q4_K_XL |
+| DSpark для Inkling | | черновик DSpark Q8_0 из [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) |
+| Qwen4-35B-A3B | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), UD-IQ4_XS |
+| Qwen4 Compact | | [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) |
+| Qwen3.8-3.6-27B blend | [JetBrains/Qwen3.8-3.6-27B-blend](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend) | [JetBrains/Qwen3.8-3.6-27B-blend-GGUF](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend-GGUF), IQ4_XS |
+| DFlash2 для blend | [JetBrains/Qwen3.8-3.6-27B-blend-DFlash2](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend-DFlash2) | |
+| Gemma 4 26B-A4B | [google/gemma-4-26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it) | [unsloth/gemma-4-26B-A4B-it-GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF), UD-IQ4_XS |
+| Nemotron-3.5-Lightning | [nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) | [bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF](https://huggingface.co/bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF), IQ4_XS |
+| Mellum2.1 Thinking | [JetBrains/Mellum2.1-12B-A2.5B-Thinking](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking) | [JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF), Q4_K_M |
+| Hy4-flash | [tencent/Hy4-flash](https://huggingface.co/tencent/Hy4-flash) | [bartowski/Hy4-flash-GGUF](https://huggingface.co/bartowski/Hy4-flash-GGUF), IQ2_XXS |
+| Sage-A1.5 | [InternScience/Sage-A1.5](https://huggingface.co/InternScience/Sage-A1.5) | [mradermacher/Sage-A1.5-i1-GGUF](https://huggingface.co/mradermacher/Sage-A1.5-i1-GGUF), IQ4_XS |
+| Nano (Nemotron-3-Nano-4B) | [nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) | [nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF), Q4_K_M |
+| Agents-A1 | [InternScience/Agents-A1-4B](https://huggingface.co/InternScience/Agents-A1-4B) | [InternScience/Agents-A1-4B-Q4_K_M-GGUF](https://huggingface.co/InternScience/Agents-A1-4B-Q4_K_M-GGUF) |
+| Qwen3.6-27B | [Qwen/Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | [unsloth/Qwen3.6-27B-MTP-GGUF](https://huggingface.co/unsloth/Qwen3.6-27B-MTP-GGUF), Q4_K_S |
+| GigaChat4 | [ai-sage/GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B) | [ai-sage/GigaChat4-37B-A4B-GGUF](https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF), Q4_K_M |
+| Bolt (Nemotron-3.5-Bolt-E4B) | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16) | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB), Q4_K_M |
+| DFlash для Bolt | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash) | |
+| Qwen3.8-Flash-Next (125B) | [Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | [unsloth/Qwen3.8-Flash-Next-GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF), UD-IQ3_XXS |
+| Qwen3.8-27B | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | [unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF), Q8_0 |
+
+**Сравнение уровня рассуждения**
+
+Число JetBrains «Qwen4 LOW 57,0% против XHIGH 49,0%» взято из графика в [посте Ника Фролова (JetBrains) в LinkedIn](https://www.linkedin.com/posts/nfrolov_qwen4-35b-a3b-is-the-best-local-model-weve-activity-7535302689199452160-4Kxq) о внутреннем бенчмарке Junie Local на 100 задачах.

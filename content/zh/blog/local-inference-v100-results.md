@@ -157,3 +157,40 @@ Qwen4，同一个任务，限制 24576，temperature 0：
 接下来需要一套真正的质量评估方法：采用现成的正式评估方法，或者自己构建一套。为此值得观察真实的日常任务，挑选那些能变成有明确正确结果判据的基准测试的任务，把它们组成可重复的集合，再用它测试在速度上表现好的模型。已经有了一个开端：11 月 22 日为同一目标建立的本地模型评估实验室。
 
 技术问题放在第二位，排在方法之后：磁盘空间、两张卡上的长上下文、以不同切分方式通过网络运行 Inkling、Colibri 和 Avalon 引擎。
+
+## 来源与项目
+
+**推理引擎**
+
+- [llama.cpp](https://github.com/ggml-org/llama.cpp)：主要引擎，构建版本 [6b6061a68](https://github.com/ggml-org/llama.cpp/commit/6b6061a68)。速度主要由同一项目中的 [llama-bench](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md) 测量，两张显卡通过 llama.cpp 的 [RPC 后端](https://github.com/ggml-org/llama.cpp/blob/master/tools/rpc/README.md) 连接。GigaChat4 使用来自 [PR #32767](https://github.com/ggml-org/llama.cpp/pull/32767) 的构建。
+- [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp)，构建版本 [294604fa](https://github.com/ikawrakow/ik_llama.cpp/commit/294604fa5941a2512d2cde14d8374103b9104eea)。
+- [JetBrains 的 llama.cpp 分支](https://github.com/JetBrains-Hardware/llama.cpp)，分支 [inkling2-mini-500k](https://github.com/JetBrains-Hardware/llama.cpp/tree/inkling2-mini-500k)，构建版本 [77ca8d5](https://github.com/JetBrains-Hardware/llama.cpp/commit/77ca8d537bdba8ef3216596e7c84bdebed858b76)。两级缓存的说明见 [JetBrains 关于在 16 GB 显卡上以 500k 上下文运行 Inkling-2-Mini 的文章](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/)。
+- [Strata](https://github.com/Niko1221/Strata)，构建版本 [16d6fc8](https://github.com/Niko1221/Strata/commit/16d6fc8)。
+
+**模型**
+
+| 笔记中的模型 | 模型卡片 | 使用的文件 |
+|---|---|---|
+| Inkling-2-Mini | [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF)，UD-Q3_K_XL 和 UD-Q4_K_XL |
+| Inkling 的 DSpark | | 来自 [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) 的 DSpark Q8_0 草稿模型 |
+| Qwen4-35B-A3B | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)，UD-IQ4_XS |
+| Qwen4 Compact | | [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) |
+| Qwen3.8-3.6-27B blend | [JetBrains/Qwen3.8-3.6-27B-blend](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend) | [JetBrains/Qwen3.8-3.6-27B-blend-GGUF](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend-GGUF)，IQ4_XS |
+| blend 的 DFlash2 | [JetBrains/Qwen3.8-3.6-27B-blend-DFlash2](https://huggingface.co/JetBrains/Qwen3.8-3.6-27B-blend-DFlash2) | |
+| Gemma 4 26B-A4B | [google/gemma-4-26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it) | [unsloth/gemma-4-26B-A4B-it-GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)，UD-IQ4_XS |
+| Nemotron-3.5-Lightning | [nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) | [bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF](https://huggingface.co/bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF)，IQ4_XS |
+| Mellum2.1 Thinking | [JetBrains/Mellum2.1-12B-A2.5B-Thinking](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking) | [JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF](https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF)，Q4_K_M |
+| Hy4-flash | [tencent/Hy4-flash](https://huggingface.co/tencent/Hy4-flash) | [bartowski/Hy4-flash-GGUF](https://huggingface.co/bartowski/Hy4-flash-GGUF)，IQ2_XXS |
+| Sage-A1.5 | [InternScience/Sage-A1.5](https://huggingface.co/InternScience/Sage-A1.5) | [mradermacher/Sage-A1.5-i1-GGUF](https://huggingface.co/mradermacher/Sage-A1.5-i1-GGUF)，IQ4_XS |
+| Nano（Nemotron-3-Nano-4B） | [nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16) | [nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF)，Q4_K_M |
+| Agents-A1 | [InternScience/Agents-A1-4B](https://huggingface.co/InternScience/Agents-A1-4B) | [InternScience/Agents-A1-4B-Q4_K_M-GGUF](https://huggingface.co/InternScience/Agents-A1-4B-Q4_K_M-GGUF) |
+| Qwen3.6-27B | [Qwen/Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) | [unsloth/Qwen3.6-27B-MTP-GGUF](https://huggingface.co/unsloth/Qwen3.6-27B-MTP-GGUF)，Q4_K_S |
+| GigaChat4 | [ai-sage/GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B) | [ai-sage/GigaChat4-37B-A4B-GGUF](https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF)，Q4_K_M |
+| Bolt（Nemotron-3.5-Bolt-E4B） | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16) | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB)，Q4_K_M |
+| Bolt 的 DFlash | [nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash) | |
+| Qwen3.8-Flash-Next（125B） | [Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | [unsloth/Qwen3.8-Flash-Next-GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF)，UD-IQ3_XXS |
+| Qwen3.8-27B | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | [unsloth/Qwen3.8-27B-GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)，Q8_0 |
+
+**推理强度对比**
+
+JetBrains 的数字“Qwen4 LOW 57.0% 对 XHIGH 49.0%”来自 [JetBrains 的 Nick Frolov 在 LinkedIn 上的帖子](https://www.linkedin.com/posts/nfrolov_qwen4-35b-a3b-is-the-best-local-model-weve-activity-7535302689199452160-4Kxq)中的图表，该帖介绍了 Junie Local 的 100 个任务内部基准测试。

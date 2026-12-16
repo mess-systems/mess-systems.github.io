@@ -1,0 +1,11 @@
+{{- if in .Destination "v100-measurement-setup" -}}
+<figure class="diagram">
+  <picture>
+    <source media="(max-width: 48rem)" srcset="{{ "/blog/v100-measurement-setup-brand-phone.svg" | relURL }}">
+    <img src="{{ "/blog/v100-measurement-setup-brand.svg" | relURL }}" alt="{{ .Text }}" width="1100" height="600" loading="lazy" decoding="async">
+  </picture>
+  {{- with .Text }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

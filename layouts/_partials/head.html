@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
 <title>{{ $title }}</title>
 {{- $desc := or .Description .Summary site.Params.description | plainify | truncate 180 }}
@@ -18,4 +18,6 @@
 {{- end }}
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<link rel="preload" href="{{ "fonts/ibm-plex-sans-var.woff" | relURL }}" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-plex-mono-medium.woff" | relURL }}" as="font" type="font/woff" crossorigin>
 <link rel="icon" href="{{ "favicon.svg" | absURL }}" type="image/svg+xml">
