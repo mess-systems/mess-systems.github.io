@@ -60,3 +60,9 @@ enableRobotsTXT = true
 
 [minify.tdewolff.html]
   keepWhitespace = false
+
+[markup.highlight]
+  noClasses = false
+  codeFences = true
+  guessSyntax = false
+  tabWidth = 2

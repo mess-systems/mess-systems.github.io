@@ -43,5 +43,23 @@
   label();
 })();
 </script>
+<script>
+(function () {
+  document.querySelectorAll(".codeblock-copy").forEach(function (b) {
+    var t;
+    b.addEventListener("click", function () {
+      var c = b.closest(".codeblock").querySelector("pre code");
+      if (!c || !navigator.clipboard) return;
+      var txt = c.innerText.replace(/\n$/, "");
+      navigator.clipboard.writeText(txt).then(function () {
+        b.textContent = b.getAttribute("data-done");
+        b.classList.add("is-done");
+        clearTimeout(t);
+        t = setTimeout(function () { b.textContent = b.getAttribute("data-label"); b.classList.remove("is-done"); }, 1800);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

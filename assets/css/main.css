@@ -315,3 +315,52 @@ a:hover { text-decoration-color: var(--fg); }
 @media (max-width: 48rem) {
   .bar { gap: 0.5rem 1rem; }
 }
+
+/* Code blocks: mess.systems brand style */
+:root {
+  --hl-fg: #1F2328; --hl-muted: #7A7F85; --hl-kw: #6B3F2A; --hl-str: #3D5A3E;
+  --hl-num: #8A4B1F; --hl-fn: #1F3A5F; --hl-var: #4A4F56; --hl-bar: #EAE6DC;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hl-fg: #E6E3DC; --hl-muted: #8C939A; --hl-kw: #D9B38C; --hl-str: #A8C3A0;
+    --hl-num: #E0A878; --hl-fn: #A9C1DC; --hl-var: #C9CDD2; --hl-bar: #262B31;
+  }
+}
+:root[data-theme="dark"] {
+  --hl-fg: #E6E3DC; --hl-muted: #8C939A; --hl-kw: #D9B38C; --hl-str: #A8C3A0;
+  --hl-num: #E0A878; --hl-fn: #A9C1DC; --hl-var: #C9CDD2; --hl-bar: #262B31;
+}
+.prose figure.codeblock, .article > figure.codeblock {
+  margin: 1.25rem 0 1.75rem; max-width: var(--measure);
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--code-bg);
+}
+.codeblock-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.35rem 0.6rem 0.35rem 1.25rem; background: var(--hl-bar); border-bottom: 1px solid var(--line);
+  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hl-muted);
+}
+.codeblock-copy {
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--hl-muted);
+  background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0.2rem 0.5rem; cursor: pointer;
+}
+.codeblock-copy:hover { color: var(--fg); border-color: var(--line); }
+.codeblock-copy.is-done { color: var(--signal); border-color: var(--signal); }
+.codeblock pre, .prose pre {
+  margin: 0; padding: 1rem 1.25rem; overflow-x: auto; background: var(--code-bg) !important;
+  color: var(--hl-fg); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.875rem; line-height: 1.6; tab-size: 2;
+}
+.prose > pre, .article > pre { border: 1px solid var(--line); border-radius: 8px; margin: 1.25rem 0 1.75rem; }
+.codeblock pre { border: 0; border-radius: 0; }
+.prose pre code, .codeblock pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; color: inherit; }
+.chroma { color: var(--hl-fg); }
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .ch, .chroma .cs, .chroma .cp, .chroma .cpf { color: var(--hl-muted); font-style: italic; }
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt, .chroma .ow { color: var(--hl-kw); font-weight: 500; }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .sd, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .ss, .chroma .dl { color: var(--hl-str); }
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo { color: var(--hl-num); }
+.chroma .nf, .chroma .fm, .chroma .nb, .chroma .bp, .chroma .nc, .chroma .nt { color: var(--hl-fn); }
+.chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .na, .chroma .nl { color: var(--hl-var); }
+.chroma .o, .chroma .p { color: var(--hl-muted); }
+.chroma .err { color: inherit; background: none; }
+.chroma .hl { background: rgba(229, 72, 45, 0.08); display: block; }
+.chroma .lnt, .chroma .ln { color: var(--hl-muted); margin-right: 0.75rem; user-select: none; }

@@ -1,0 +1,13 @@
+{{- $lang := .Type | default "" -}}
+{{- $isRu := eq site.Language.Lang "ru" -}}
+<figure class="codeblock">
+<div class="codeblock-bar">
+<span class="codeblock-lang">{{ with $lang }}{{ . }}{{ end }}</span>
+<button type="button" class="codeblock-copy" data-label="{{ cond $isRu "Копировать" "Copy" }}" data-done="{{ cond $isRu "Скопировано" "Copied" }}">{{ cond $isRu "Копировать" "Copy" }}</button>
+</div>
+{{- if $lang }}
+{{- transform.Highlight .Inner $lang .Options }}
+{{- else }}
+<pre class="codeblock-plain"><code>{{ .Inner }}</code></pre>
+{{- end }}
+</figure>

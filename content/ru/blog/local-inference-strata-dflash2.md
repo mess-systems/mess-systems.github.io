@@ -58,7 +58,7 @@ description: "Техническая заметка: запуск Qwen4-35B-A3B 
 
 ## Длинный контекст (needle-in-a-haystack)
 
-| Контекст | Токены | Prefill, tok/s | TTFT, с | Decode, tok/s | Acceptance | Пик VRAM, MiB | Игла |
+| Контекст | Токены | Prefill, tok/s | TTFT, с | Decode, tok/s | Acceptance | Пик VRAM, MiB | Поиск факта |
 |---|---|---|---|---|---|---|---|
 | 64K (cold) | 65528 | 6294.7 | 10.45 | 150.8 | 0.60 | 15563 | exact |
 | 128K | 111405 + 19659 cached | 5793.3 | 19.29 | 237.0 | 0.74 | 15632 | exact |
