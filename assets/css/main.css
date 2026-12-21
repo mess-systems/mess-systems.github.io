@@ -145,7 +145,6 @@ a:hover { text-decoration-color: var(--fg); }
   font-size: clamp(2.1rem, 1.2rem + 3.2vw, 3.6rem); line-height: 1.08; letter-spacing: -0.025em;
   font-weight: 600; margin: 0; max-width: 30ch;
 }
-.article > p:first-of-type,
 .article > .article-head + p {
   font-size: 1.3rem; line-height: 1.5; color: var(--fg); max-width: 46rem; margin-bottom: 0;
 }
@@ -364,3 +363,52 @@ a:hover { text-decoration-color: var(--fg); }
 .chroma .err { color: inherit; background: none; }
 .chroma .hl { background: rgba(229, 72, 45, 0.08); display: block; }
 .chroma .lnt, .chroma .ln { color: var(--hl-muted); margin-right: 0.75rem; user-select: none; }
+
+
+/* ===== article page: one centered reading column + sticky contents (Perplexity-style) ===== */
+html { scroll-padding-top: 1.5rem; }
+.article { position: relative; }
+.article > :not(.article-toc) { width: 100%; max-width: var(--measure); margin-left: auto; margin-right: auto; }
+.article .article-head h1 { max-width: none; }
+.article > .article-head + p { max-width: var(--measure); }
+.article h2 { max-width: var(--measure); }
+.article h2 + ul { max-width: var(--measure); }
+.article .article-head h1 { font-size: clamp(2rem, 1.3rem + 2vw, 2.6rem); line-height: 1.12; text-wrap: pretty; overflow-wrap: break-word; }
+.article h2, .article h3 { text-wrap: balance; }
+.article > figure.diagram, .article > figure.codeblock { margin-left: auto; margin-right: auto; }
+
+.article-toc { display: none; }
+@media (min-width: 72rem) {
+  .article-toc {
+    display: block; position: absolute; left: 0; top: 0; bottom: 0; width: 11rem;
+  }
+  .article-toc-inner {
+    position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto;
+    border: 1px solid var(--line); border-radius: 8px; background: transparent;
+    padding: 0.85rem 0 0; font-size: 0.76rem; line-height: 1.35;
+  }
+  .toc-title {
+    margin: 0 0 0.55rem; padding: 0 0.75rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 0.68rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .toc-list { list-style: none; margin: 0; padding: 0; }
+  .toc-list li { margin: 0; }
+  .toc-list a {
+    display: flex; gap: 0.45rem; align-items: baseline; padding: 0.42rem 0.6rem 0.42rem calc(0.75rem - 2px);
+    border-left: 2px solid transparent; color: var(--muted); text-decoration: none;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+  }
+  .toc-list a:visited { color: var(--muted); }
+  .toc-list a:hover { color: var(--fg); text-decoration: none; }
+  .toc-num { flex: none; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.04em; }
+  .toc-text { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+  .toc-list a.is-active { color: var(--fg); border-left-color: var(--signal); background: color-mix(in srgb, var(--signal) 8%, transparent); }
+  .toc-progress {
+    display: none; margin: 0.6rem 0 0; padding: 0.6rem 0.75rem 0.7rem; border-top: 1px solid var(--line);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 0.66rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .js .toc-progress { display: block; }
+  .toc-list:last-child { padding-bottom: 0.6rem; }
+}

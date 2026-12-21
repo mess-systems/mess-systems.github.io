@@ -1,13 +1,29 @@
 {{ define "main" }}
+{{- $content := .Content }}
 <article class="prose{{ if eq .Section "blog" }} article{{ end }}">
   {{ if eq .Section "blog" }}
   <header class="article-head">
     <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>{{ with .CurrentSection }}{{ .LinkTitle }}{{ end }}</span><span class="kicker-sep" aria-hidden="true">·</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ if .Draft }}<span class="kicker-sep" aria-hidden="true">·</span><strong>{{ i18n "draft" }}</strong>{{ end }}</p>
     <h1>{{ .Title }}</h1>
   </header>
+  {{- $h2 := slice }}
+  {{- range .Fragments.Headings }}{{ if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ end }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ end }}{{ end }}{{ end }}
+  {{- if ge (len $h2) 2 }}
+  <aside class="article-toc" aria-label="{{ i18n "toc_title" }}">
+    <div class="article-toc-inner">
+      <p class="toc-title">{{ i18n "toc_title" }}</p>
+      <ol class="toc-list">
+        {{- range $i, $h := $h2 }}
+        <li><a href="#{{ $h.ID }}"><span class="toc-num">{{ printf "%02d" (add $i 1) }}</span><span class="toc-text">{{ $h.Title | plainify }}</span></a></li>
+        {{- end }}
+      </ol>
+      <p class="toc-progress" data-tpl="{{ i18n "toc_progress" }}">{{ replace (i18n "toc_progress") "{n}" "0" }}</p>
+    </div>
+  </aside>
+  {{- end }}
   {{ else }}
   <h1>{{ .Title }}</h1>
   {{ end }}
-  {{ .Content }}
+  {{ $content }}
 </article>
 {{ end }}

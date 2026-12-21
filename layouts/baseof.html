@@ -61,5 +61,55 @@
   });
 })();
 </script>
+<script>
+(function () {
+  var toc = document.querySelector(".article-toc");
+  var article = document.querySelector(".article");
+  if (!toc || !article) return;
+  var inner = toc.querySelector(".article-toc-inner");
+  var links = [].slice.call(toc.querySelectorAll(".toc-list a"));
+  var heads = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); });
+  var prog = toc.querySelector(".toc-progress");
+  var tpl = prog ? prog.getAttribute("data-tpl") : "";
+  var lead = article.querySelector(".article-head");
+  var ticking = false, last = -1, shown = -1;
+  function place() {
+    if (!lead) return;
+    var h = lead.offsetTop + lead.offsetHeight;
+    toc.style.top = h + "px";
+  }
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    var cur = -1;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i] && heads[i].getBoundingClientRect().top <= window.innerHeight * 0.3) cur = i;
+    }
+    if (cur !== last) {
+      links.forEach(function (a, i) {
+        if (i === cur) { a.classList.add("is-active"); a.setAttribute("aria-current", "location"); }
+        else { a.classList.remove("is-active"); a.removeAttribute("aria-current"); }
+      });
+      var act = links[cur];
+      if (act && inner.scrollHeight > inner.clientHeight) {
+        var ar = act.getBoundingClientRect(), ir = inner.getBoundingClientRect();
+        if (ar.top < ir.top || ar.bottom > ir.bottom) inner.scrollTop += ar.top - ir.top - inner.clientHeight / 3;
+      }
+      last = cur;
+    }
+    if (prog) {
+      var top = article.getBoundingClientRect().top + y;
+      var span = article.offsetHeight - window.innerHeight;
+      var pct = span > 0 ? Math.round(Math.min(1, Math.max(0, (y - top) / span)) * 100) : 100;
+      if (pct !== shown) { prog.textContent = tpl.replace("{n}", pct); shown = pct; }
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { place(); onScroll(); });
+  if (window.ResizeObserver) new ResizeObserver(place).observe(article);
+  place(); update();
+})();
+</script>
 </body>
 </html>
