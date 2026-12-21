@@ -2,10 +2,6 @@
 {{- $content := .Content }}
 <article class="prose{{ if eq .Section "blog" }} article{{ end }}">
   {{ if eq .Section "blog" }}
-  <header class="article-head">
-    <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>{{ with .CurrentSection }}{{ .LinkTitle }}{{ end }}</span><span class="kicker-sep" aria-hidden="true">·</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ if .Draft }}<span class="kicker-sep" aria-hidden="true">·</span><strong>{{ i18n "draft" }}</strong>{{ end }}</p>
-    <h1>{{ .Title }}</h1>
-  </header>
   {{- $h2 := slice }}
   {{- range .Fragments.Headings }}{{ if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ end }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $h2 = $h2 | append . }}{{ end }}{{ end }}{{ end }}
   {{- if ge (len $h2) 2 }}
@@ -21,6 +17,10 @@
     </div>
   </aside>
   {{- end }}
+  <header class="article-head">
+    <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>{{ with .CurrentSection }}{{ .LinkTitle }}{{ end }}</span><span class="kicker-sep" aria-hidden="true">·</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ if .Draft }}<span class="kicker-sep" aria-hidden="true">·</span><strong>{{ i18n "draft" }}</strong>{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+  </header>
   {{ else }}
   <h1>{{ .Title }}</h1>
   {{ end }}

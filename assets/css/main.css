@@ -367,48 +367,73 @@ a:hover { text-decoration-color: var(--fg); }
 
 /* ===== article page: one centered reading column + sticky contents (Perplexity-style) ===== */
 html { scroll-padding-top: 1.5rem; }
-.article { position: relative; }
+.page-article { --page: 80rem; }
+.article { --measure: 41rem; --toc-w: 14rem; --toc-gap: 5rem; position: relative; padding-top: 3rem; line-height: 1.7; }
 .article > :not(.article-toc) { width: 100%; max-width: var(--measure); margin-left: auto; margin-right: auto; }
-.article .article-head h1 { max-width: none; }
-.article > .article-head + p { max-width: var(--measure); }
-.article h2 { max-width: var(--measure); }
-.article h2 + ul { max-width: var(--measure); }
-.article .article-head h1 { font-size: clamp(2rem, 1.3rem + 2vw, 2.6rem); line-height: 1.12; text-wrap: pretty; overflow-wrap: break-word; }
-.article h2, .article h3 { text-wrap: balance; }
 .article > figure.diagram, .article > figure.codeblock { margin-left: auto; margin-right: auto; }
 
+/* header block: kicker + h1, then a divider and generous space before the body */
+.article > .article-head { padding: 0 0 3.25rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--line); }
+.article > .article-head:has(+ p) { padding-bottom: 0; margin-bottom: 1.75rem; border-bottom: 0; }
+.article .kicker { margin: 0 0 1.75rem; }
+.article .article-head h1 {
+  max-width: none; margin: 0; font-size: clamp(2.1rem, 1.4rem + 2.2vw, 2.95rem); line-height: 1.12;
+  letter-spacing: -0.025em; text-wrap: pretty; overflow-wrap: break-word;
+}
+.article > .article-head + p { max-width: var(--measure); font-size: 1.28rem; line-height: 1.55; padding-bottom: 3.25rem; border-bottom: 1px solid var(--line); margin-bottom: 0; }
+.article > .article-head + h2,
+.article > .article-head + p + h2 { border-top: 0; padding-top: 0; margin-top: 3.5rem; }
+.article > .article-head + h2 { margin-top: 0; }
+.article > .article-head + p + * { margin-top: 3.5rem; }
+
+/* body rhythm */
+.article > p, .article > ul, .article > ol, .article > blockquote { margin-top: 0; margin-bottom: 1.4rem; }
+.article > ul, .article > ol { margin-top: 1.25rem; margin-bottom: 1.6rem; }
+.article > p + ul, .article > p + ol { margin-top: 0; }
+.article li { margin: 0.45rem 0; }
+.article h2 { margin-top: 4.5rem; margin-bottom: 1.5rem; padding-top: 1.5rem; max-width: var(--measure); text-wrap: balance; }
+.article h3 { margin-top: 2.25rem; margin-bottom: 0.85rem; text-wrap: balance; }
+.article h2 + ul { max-width: var(--measure); padding: 1.4rem 1.6rem 1.4rem 2.75rem; margin-top: 0; }
+.article > figure.diagram { margin-top: 2.25rem; margin-bottom: 2.5rem; }
+.article > figure.codeblock, .article > pre, .article > table { margin-top: 1.75rem; margin-bottom: 2.25rem; }
+
 .article-toc { display: none; }
-@media (min-width: 72rem) {
-  .article-toc {
-    display: block; position: absolute; left: 0; top: 0; bottom: 0; width: 11rem;
-  }
+@media (min-width: 75rem) {
+  /* column is centered; when the window is too narrow for TOC + gap + column, it is pushed right just enough */
+  .article { padding-left: max(0px, calc(2 * (var(--toc-w) + var(--toc-gap)) + var(--measure) - 100%)); }
+  .article-toc { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: var(--toc-w); }
   .article-toc-inner {
     position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto;
-    border: 1px solid var(--line); border-radius: 8px; background: transparent;
-    padding: 0.85rem 0 0; font-size: 0.76rem; line-height: 1.35;
+    border: 1px solid var(--line); border-radius: 2px; background: transparent;
+    padding: 1.15rem 0 0; font-size: 0.82rem; line-height: 1.4;
   }
   .toc-title {
-    margin: 0 0 0.55rem; padding: 0 0.75rem;
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 0.68rem;
+    margin: 0 0 0.8rem; padding: 0 1rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 0.7rem;
     letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
   }
   .toc-list { list-style: none; margin: 0; padding: 0; }
   .toc-list li { margin: 0; }
   .toc-list a {
-    display: flex; gap: 0.45rem; align-items: baseline; padding: 0.42rem 0.6rem 0.42rem calc(0.75rem - 2px);
+    display: flex; gap: 0.7rem; align-items: baseline; padding: 0.45rem 1rem 0.45rem calc(1rem - 2px);
     border-left: 2px solid transparent; color: var(--muted); text-decoration: none;
     transition: color 0.15s, background-color 0.15s, border-color 0.15s;
   }
   .toc-list a:visited { color: var(--muted); }
   .toc-list a:hover { color: var(--fg); text-decoration: none; }
-  .toc-num { flex: none; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.04em; }
-  .toc-text { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+  .toc-num { flex: none; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.7rem; letter-spacing: 0.04em; }
+  .toc-text { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
   .toc-list a.is-active { color: var(--fg); border-left-color: var(--signal); background: color-mix(in srgb, var(--signal) 8%, transparent); }
   .toc-progress {
-    display: none; margin: 0.6rem 0 0; padding: 0.6rem 0.75rem 0.7rem; border-top: 1px solid var(--line);
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 0.66rem;
+    display: none; margin: 0.9rem 0 0; padding: 0.85rem 1rem 0.95rem; border-top: 1px solid var(--line);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 0.68rem;
     letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums;
   }
   .js .toc-progress { display: block; }
-  .toc-list:last-child { padding-bottom: 0.6rem; }
+}
+@media (max-width: 48rem) {
+  .article { padding-top: 1.5rem; }
+  .article > .article-head { padding-bottom: 2.25rem; margin-bottom: 2.5rem; }
+  .article > .article-head + p { padding-bottom: 2.25rem; }
+  .article h2 { margin-top: 3.5rem; }
 }
