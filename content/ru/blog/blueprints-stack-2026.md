@@ -98,11 +98,11 @@ description: "Обзорный технический срез на 25 дека�
 
 [SGLang v1.0.1](https://github.com/sgl-project/sglang/releases/tag/v1.0.1) от 22 декабря вышел вместе с мажорным v1.0.0; отдельно существует `sgl-router v0.1.0` от 18 ноября. В `ai-enablement` SGLang пока не указан, так что для типовой архитектуры это скорее кандидат на сравнение со vLLM для своих моделей, чем повод что-то менять.
 
-### Подписанные навыки: NVIDIA и Minisign
+### Подписанные навыки: NVIDIA и skills-registry
 
 17 декабря NVIDIA представила [подписанные OCI-пакеты Agent Skills](https://decentralised.news/nvidia-signed-oci-agent-skill-packages): две подписи, одна на пакет и одна на payload, и черновик Agent Package Specification ([документация NVIDIA Skills](https://docs.nvidia.com/skills)).
 
-В [`iam-crypto`](https://github.com/mess-systems/blueprints/blob/main/iam-crypto/README.ru.md) обычные файлы подписываются [Minisign 2](https://github.com/jedisct1/minisign/releases/tag/2.0.0), а для контейнеров и OCI остаётся [cosign](https://github.com/sigstore/cosign). Навыки в `ai-enablement` ставятся только с подписанного тега, проверенного `git verify-tag`. Подход NVIDIA подтверждает саму идею подписанной поставки навыков, а практический шаг здесь в том, чтобы сверить метаданные навыков в [skills-registry](https://github.com/mess-systems/skills-registry) с черновиком OCI Agent Package Spec. Если навыки начнут распространяться как OCI-пакеты, для них подойдёт та же схема подписи, что и для контейнеров.
+В [`iam-crypto`](https://github.com/mess-systems/blueprints/blob/main/iam-crypto/README.ru.md) обычные файлы подписываются [Minisign 2](https://github.com/jedisct1/minisign/releases/tag/2.0.0), а для контейнеров и OCI остаётся [cosign](https://github.com/sigstore/cosign). Навыки в `ai-enablement` ставятся только с подписанного тега, проверенного `git verify-tag`. Подход NVIDIA подтверждает саму идею подписанной поставки навыков, а практический шаг здесь в том, чтобы сверить метаданные навыков в [skills-registry](https://github.com/mess-systems/skills-registry) с черновиком OCI Agent Package Spec. Выпуски навыков в `skills-registry` подписываются через Sigstore (Fulcio/Rekor) или своим ключом ECDSA P-256 (подпись проверяется `cosign verify-blob`) / Ed25519, а Minisign 2 в `iam-crypto` остаётся для обычных файлов релизов. Если навыки начнут распространяться как OCI-пакеты, для них подойдёт та же схема подписи, что и для контейнеров.
 
 ## Безопасность и идентичность
 
