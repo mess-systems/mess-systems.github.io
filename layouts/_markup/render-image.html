@@ -13,6 +13,17 @@
 {{- else if in .Destination "brand/lockup.svg" -}}
 <img class="lockup-light" src="{{ "/brand/lockup-light.svg" | relURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
 <img class="lockup-dark" src="{{ "/brand/lockup-dark.svg" | relURL }}" alt="" aria-hidden="true"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- else if strings.HasSuffix .Destination "-light.png" -}}
+{{- $dark := printf "%s-dark.png" (strings.TrimSuffix "-light.png" .Destination) -}}
+<figure class="diagram">
+  <picture class="diagram-light">
+    <img src="{{ .Destination | relURL }}" alt="{{ .Text }}" loading="lazy" decoding="async">
+  </picture>
+  <picture class="diagram-dark" aria-hidden="true">
+    <img src="{{ $dark | relURL }}" alt="" loading="lazy" decoding="async">
+  </picture>
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
 {{- else -}}
 <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
 {{- end -}}
