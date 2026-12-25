@@ -55,7 +55,6 @@ description: "Как устроен mess-systems/skills-registry: создани
 - свой ключ Ed25519;
 - keyless [Sigstore](https://www.sigstore.dev/): Fulcio и Rekor, в GitHub Actions с `id-token: write`.
 
-Это не Minisign. Minisign в skills-registry не используется.
 
 `trust.json` перечисляет доверенные открытые ключи и keyless-идентичности. `gen`, `catalog` и `serve` берут только выпуски, чья подпись проходит эту политику.
 
