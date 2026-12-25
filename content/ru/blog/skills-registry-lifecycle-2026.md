@@ -87,7 +87,7 @@ description: "Как устроен mess-systems/skills-registry: создани
 
 Сетевой канал — MCP Skills, расширение [SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension). `mess-skills serve` отдаёт `skills/list`, `skills/get` и `resources/read` с URI `skill://<namespace>/<skill>/...`, digest и `_meta` выпуска. Сервер не стартует без JWKS, проверяет JWT, на каждом запросе сверяет группы, проверяет подпись и перечитывает отзыв и `yanked` без перезапуска.
 
-Перед ним ставится [agentgateway](https://agentgateway.dev/) v1.8.1. Готовый комплект лежит в [`examples/agentgateway/`](https://github.com/mess-systems/skills-registry/tree/main/examples/agentgateway): `agentgateway.yaml`, `Dockerfile`, `compose.yaml`. Шлюз проверяет токен, режет доступ правилами CEL `mcpAuthorization` по `jwt.groups`, `mcp.resource.target` и `mcp.resource.name` и пробрасывает тот же Bearer через `backendAuth.passthrough`. Подпись навыка шлюз не проверяет: это делает `mess-skills serve`. `mess-skills serve` отвечает на `tools/list` и `prompts/list` пустыми списками, поэтому на общем маршруте с серверами инструментов работает и стандартный `failureMode: failClosed`.
+Перед ним ставится [agentgateway](https://agentgateway.dev/) v1.8.1. Готовый комплект лежит в [`examples/agentgateway/`](https://github.com/mess-systems/skills-registry/tree/v0.1.0/examples/agentgateway): `agentgateway.yaml` и `compose.yaml` с публичным образом `ghcr.io/mess-systems/skills-registry:v0.1.0`. Шлюз проверяет токен, режет доступ правилами CEL `mcpAuthorization` по `jwt.groups`, `mcp.resource.target` и `mcp.resource.name` и пробрасывает тот же Bearer через `backendAuth.passthrough`. Подпись навыка шлюз не проверяет: это делает `mess-skills serve`. `mess-skills serve` отвечает на `tools/list` и `prompts/list` пустыми списками, поэтому на общем маршруте с серверами инструментов работает и стандартный `failureMode: failClosed`.
 
 По [списку реализаций расширения](https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/implementations.md) Skills over MCP в статусе beta есть у Claude Code (с v2.1.331), VS Code / GitHub Copilot и OpenCode. В `docs/usage.md` поддержка Claude Code и VS Code тоже названа beta. Как прописать URL agentgateway в Claude Code, VS Code / GitHub Copilot и OpenCode, описано в [`docs/clients.md`](https://github.com/mess-systems/skills-registry/blob/v0.1.0/docs/clients.md). Проверять сервер можно командой `mess-skills probe`.
 
@@ -161,12 +161,10 @@ mess-skills report --repo . --registry registry
 
 4. Подключить свой identity provider. Для MCP нужны issuer, audience, JWKS и claim групп. Пример шлюза рассчитан на Keycloak, но сам Keycloak в compose не поднимается.
 
-5. Поднять MCP-сервер за шлюзом из [`examples/agentgateway/`](https://github.com/mess-systems/skills-registry/tree/v0.1.0/examples/agentgateway): положить `registry/` и `trust.json` в `examples/agentgateway/data/`, заменить placeholder в `agentgateway.yaml`, задать переменные OIDC и запустить `docker compose up`. В `compose.yaml` указан образ `ghcr.io/mess-systems/skills-registry:v0.1.0`. Этот образ собран и загружен в GHCR, но пока закрыт для анонимного скачивания, поэтому без входа в GHCR его pull не проходит. До открытия образа сервер собирается из [`Dockerfile`](https://github.com/mess-systems/skills-registry/blob/v0.1.0/Dockerfile) в корне репозитория на теге `v0.1.0`:
+5. Поднять MCP-сервер за шлюзом из [`examples/agentgateway/`](https://github.com/mess-systems/skills-registry/tree/v0.1.0/examples/agentgateway): положить `registry/` и `trust.json` в `examples/agentgateway/data/`, заменить placeholder в `agentgateway.yaml`, задать переменные OIDC и запустить `docker compose up`. В `compose.yaml` прописан публичный образ `ghcr.io/mess-systems/skills-registry:v0.1.0`, поэтому локальная сборка не нужна (при желании образ также можно пересобрать из [`Dockerfile`](https://github.com/mess-systems/skills-registry/blob/v0.1.0/Dockerfile) в корне репозитория):
 
 ```sh
-git clone --branch v0.1.0 https://github.com/mess-systems/skills-registry.git
-cd skills-registry
-docker build -t ghcr.io/mess-systems/skills-registry:v0.1.0 .
+docker pull ghcr.io/mess-systems/skills-registry:v0.1.0
 cd examples/agentgateway
 docker compose up
 ```
