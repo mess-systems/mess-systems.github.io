@@ -5,7 +5,7 @@ weight: 35
 description: "A pilot plan: Mess Harness as the operator of an Enterprise Homelab, driven by skills. A private skills registry in Forgejo with Ed25519 signing and the key in OpenBao, mess-skills serve behind agentgateway, a plugin from the internal NORA npm registry, a homelab model in linked-workspace, an on-duty Automation task in Read Only mode, and traces in Langfuse as future datasets for evaluating models."
 ---
 
-After the [end-to-end setup of Mess Harness, signed skills and WeKnora](https://mess.systems/ru/blog/mess-harness-skills-weknora-stack-2026/) (in Russian), I decided to try [Mess Harness](https://github.com/mess-systems/mess-harness) on something more serious: turning it into the operator of my Enterprise Homelab. The idea is simple. Routine checks and changes in the homelab are described as skills, the skills live in git as executable runbooks, the agent runs them step by step, and a person keeps control over what the agent is allowed to do. Everything the agent does is recorded in [Langfuse](https://github.com/langfuse/langfuse), and these traces can later be turned into datasets for evaluating models on real homelab tasks.
+After the [end-to-end setup of Mess Harness, signed skills and WeKnora](https://mess.systems/blog/mess-harness-skills-weknora-stack-2026/), I decided to try [Mess Harness](https://github.com/mess-systems/mess-harness) on something more serious: turning it into the operator of my Enterprise Homelab. The idea is simple. Routine checks and changes in the homelab are described as skills, the skills live in git as executable runbooks, the agent runs them step by step, and a person keeps control over what the agent is allowed to do. Everything the agent does is recorded in [Langfuse](https://github.com/langfuse/langfuse), and these traces can later be turned into datasets for evaluating models on real homelab tasks.
 
 The goal is twofold: automate homelab routine without losing control, and later share the experience with the homelab community. Below are the pilot plan, the first steps already taken, the pitfalls already hit, and what is still undecided. This is a plan, not a report of results.
 
@@ -25,7 +25,7 @@ The pilot gives three parts three roles:
 
 Homelab skills will live in two places.
 
-The first level is the private repository `homelab-skills` in self-hosted [Forgejo](https://forgejo.org/). The skill format and lifecycle are taken from [skills-registry](https://github.com/mess-systems/skills-registry), which I wrote about in the note [“skills-registry: the lifecycle of agent skills in a company”](https://mess.systems/ru/blog/skills-registry-lifecycle-2026/) (in Russian):
+The first level is the private repository `homelab-skills` in self-hosted [Forgejo](https://forgejo.org/). The skill format and lifecycle are taken from [skills-registry](https://github.com/mess-systems/skills-registry), which I wrote about in the note [“skills-registry: the lifecycle of agent skills in a company”](https://mess.systems/blog/skills-registry-lifecycle-2026/):
 
 ```text
 PR
@@ -98,7 +98,7 @@ The first skill only reads. The second, `agentgateway-add-model`, adds a model t
 
 ## Langfuse: from traces to datasets
 
-Mess Harness traces in Langfuse over OTLP already work, as a tree `Mess Harness → Turn → Chat completion`, as described in the [previous note](https://mess.systems/ru/blog/mess-harness-skills-weknora-stack-2026/) (in Russian). The next step is to add tags to the traces: workspace, skill and task type. These tags can later be used to assemble datasets and evaluate models on real homelab tasks rather than on synthetic examples.
+Mess Harness traces in Langfuse over OTLP already work, as a tree `Mess Harness → Turn → Chat completion`, as described in the [previous note](https://mess.systems/blog/mess-harness-skills-weknora-stack-2026/). The next step is to add tags to the traces: workspace, skill and task type. These tags can later be used to assemble datasets and evaluate models on real homelab tasks rather than on synthetic examples.
 
 ## First contribution: Referrers API in NORA
 
@@ -109,7 +109,7 @@ What already exists in the current NORA code on `main`: manifests are stored as 
 The plan is:
 
 1. Reproduce the gap locally: `oras attach`, `cosign sign` and `oras discover` against NORA in different client modes. This is already done, and the result is described above.
-2. Open a design issue. [CONTRIBUTING](https://github.com/getnora-io/nora/blob/main/CONTRIBUTING.md) asks to discuss large features before a PR. A separate question for discussion: how, when the API is enabled, to pick up attachments that clients have already written through the fallback tag.
+2. Open a design issue: opened, [#1424](https://github.com/getnora-io/nora/issues/1424). [CONTRIBUTING](https://github.com/getnora-io/nora/blob/main/CONTRIBUTING.md) asks to discuss large features before a PR. A separate question for discussion: how, when the API is enabled, to pick up attachments that clients have already written through the fallback tag.
 3. First PR: Referrers API for hosted repositories, the `artifactType` filter, the `OCI-Subject` header and tests with cosign and ORAS.
 4. Second PR: referrers for pull-through repositories, once it is clear how to tell a complete response from an incomplete cache without breaking the current behavior when the upstream is unavailable. The fallback tag remains the clients' responsibility.
 5. Later and separately: an `oci://` source in skills-registry, so that `mess-skills serve` takes signed skills from any OCI registry: NORA, Harbor or GHCR.
@@ -124,7 +124,7 @@ The plan is:
 | 4 | Skill `agentgateway-add-model` | planned |
 | 5 | Workspace, skill and task type tags in Langfuse | planned |
 | 6 | First anonymized skill in the public catalog | planned |
-| 7 | Referrers API in NORA: design issue, then PR | planned |
+| 7 | Referrers API in NORA: design issue, then PR | design issue opened ([#1424](https://github.com/getnora-io/nora/issues/1424)) |
 
 Steps 1 and 2 were handed to a coding agent for autonomous work with rules: deploy only from git, store secrets only in OpenBao, delete nothing with destroy commands, and at the end open one PR.
 
@@ -132,7 +132,7 @@ Steps 1 and 2 were handed to a coding agent for autonomous work with rules: depl
 
 While Mess Harness was being connected to the homelab, several incompatibilities turned up:
 
-- strict OpenAI-compatible providers, for example Mistral 5, reject the `store` and `reasoning_content` fields in message history, and `content` given as an array needs to be normalized to a string. An analysis of these three cases is in the [previous note](https://mess.systems/ru/blog/mess-harness-skills-weknora-stack-2026/) (in Russian);
+- strict OpenAI-compatible providers, for example Mistral 5, reject the `store` and `reasoning_content` fields in message history, and `content` given as an array needs to be normalized to a string. An analysis of these three cases is in the [previous note](https://mess.systems/blog/mess-harness-skills-weknora-stack-2026/);
 - reasoning models spend a small `max_tokens` on hidden reasoning and return an empty answer. A limit of `16384` helps;
 - the Linux client needs the system CA bundle for internal HTTPS services with certificates from its own PKI;
 - OpenCode, when connecting to a remote MCP server, requires `oauth: false` if the server does not use OAuth.
@@ -167,5 +167,5 @@ The first two steps are already in progress with a coding agent. When the privat
 - [openai/codex](https://github.com/openai/codex)
 - [k3s-io/k3s](https://github.com/k3s-io/k3s)
 - [ansible/ansible](https://github.com/ansible/ansible)
-- [Mess Harness on Linux, signed skills and WeKnora: an end-to-end setup in one day](https://mess.systems/ru/blog/mess-harness-skills-weknora-stack-2026/) (in Russian)
-- [skills-registry: the lifecycle of agent skills in a company](https://mess.systems/ru/blog/skills-registry-lifecycle-2026/) (in Russian)
+- [Mess Harness on Linux, signed skills and WeKnora: an end-to-end setup in one day](https://mess.systems/blog/mess-harness-skills-weknora-stack-2026/)
+- [skills-registry: the lifecycle of agent skills in a company](https://mess.systems/blog/skills-registry-lifecycle-2026/)

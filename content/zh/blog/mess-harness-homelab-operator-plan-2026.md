@@ -5,7 +5,7 @@ weight: 35
 description: "试点计划：让 Mess Harness 借助技能成为 Enterprise Homelab 的运维者。Forgejo 中的私有技能仓库，使用 Ed25519 签名，密钥存放在 OpenBao；mess-skills serve 位于 agentgateway 之后；插件来自内部 npm 仓库 NORA；linked-workspace 中的 homelab 模型；以 Read Only 模式运行的值班 Automation task；以及 Langfuse 中的追踪记录，作为日后评估模型的数据集。"
 ---
 
-在完成 [Mess Harness、签名技能与 WeKnora 的端到端整合](https://mess.systems/ru/blog/mess-harness-skills-weknora-stack-2026/)（俄文）之后，我决定让 [Mess Harness](https://github.com/mess-systems/mess-harness) 尝试更严肃的事情：把它变成我的 Enterprise Homelab 的运维者。想法很简单。homelab 中的例行检查和变更用技能来描述，技能作为可执行的 runbook 存放在 git 中，智能体按步骤执行它们，而人保留对智能体被允许做什么的控制。智能体所做的一切都会写入 [Langfuse](https://github.com/langfuse/langfuse)，这些追踪记录之后可以变成数据集，用来在真实的 homelab 任务上评估模型。
+在完成 [Mess Harness、签名技能与 WeKnora 的端到端整合](https://mess.systems/zh/blog/mess-harness-skills-weknora-stack-2026/)之后，我决定让 [Mess Harness](https://github.com/mess-systems/mess-harness) 尝试更严肃的事情：把它变成我的 Enterprise Homelab 的运维者。想法很简单。homelab 中的例行检查和变更用技能来描述，技能作为可执行的 runbook 存放在 git 中，智能体按步骤执行它们，而人保留对智能体被允许做什么的控制。智能体所做的一切都会写入 [Langfuse](https://github.com/langfuse/langfuse)，这些追踪记录之后可以变成数据集，用来在真实的 homelab 任务上评估模型。
 
 目标有两个：在不失去控制的前提下自动化 homelab 的例行工作，之后再把经验分享给 homelab 社区。下面是试点计划、已经完成的第一步、已经遇到的问题，以及尚未决定的事项。这是一份计划，不是结果报告。
 
@@ -25,7 +25,7 @@ description: "试点计划：让 Mess Harness 借助技能成为 Enterprise Home
 
 homelab 的技能将存放在两个地方。
 
-第一层是 self-hosted [Forgejo](https://forgejo.org/) 中的私有仓库 `homelab-skills`。技能格式和生命周期取自 [skills-registry](https://github.com/mess-systems/skills-registry)，我在笔记[《skills-registry：公司中智能体技能的生命周期》](https://mess.systems/ru/blog/skills-registry-lifecycle-2026/)（俄文）中写过它：
+第一层是 self-hosted [Forgejo](https://forgejo.org/) 中的私有仓库 `homelab-skills`。技能格式和生命周期取自 [skills-registry](https://github.com/mess-systems/skills-registry)，我在笔记[《skills-registry：公司中智能体技能的生命周期》](https://mess.systems/zh/blog/skills-registry-lifecycle-2026/)中写过它：
 
 ```text
 PR
@@ -98,7 +98,7 @@ mess-arch mcp --workspace <目录>
 
 ## Langfuse：从追踪记录到数据集
 
-Mess Harness 通过 OTLP 写入 Langfuse 的追踪记录已经可用，形式是 `Mess Harness → Turn → Chat completion` 的树，如[上一篇笔记](https://mess.systems/ru/blog/mess-harness-skills-weknora-stack-2026/)（俄文）所述。下一步是给追踪记录加上标签：workspace、技能和任务类型。之后可以按这些标签整理数据集，在真实的 homelab 任务上评估模型，而不是在合成示例上。
+Mess Harness 通过 OTLP 写入 Langfuse 的追踪记录已经可用，形式是 `Mess Harness → Turn → Chat completion` 的树，如[上一篇笔记](https://mess.systems/zh/blog/mess-harness-skills-weknora-stack-2026/)所述。下一步是给追踪记录加上标签：workspace、技能和任务类型。之后可以按这些标签整理数据集，在真实的 homelab 任务上评估模型，而不是在合成示例上。
 
 ## 第一次贡献：NORA 中的 Referrers API
 
@@ -109,7 +109,7 @@ Mess Harness 通过 OTLP 写入 Langfuse 的追踪记录已经可用，形式是
 计划如下：
 
 1. 在本地复现这个缺口：在不同的客户端模式下，对 NORA 运行 `oras attach`、`cosign sign` 和 `oras discover`。这一步已经完成，结果如上所述。
-2. 开一个 design issue。[CONTRIBUTING](https://github.com/getnora-io/nora/blob/main/CONTRIBUTING.md) 要求在 PR 之前先讨论大型功能。一个单独需要讨论的问题：启用 API 时，如何纳入客户端已经通过备用标签写入的附件。
+2. 开一个 design issue：已提交，[#1424](https://github.com/getnora-io/nora/issues/1424)。[CONTRIBUTING](https://github.com/getnora-io/nora/blob/main/CONTRIBUTING.md) 要求在 PR 之前先讨论大型功能。一个单独需要讨论的问题：启用 API 时，如何纳入客户端已经通过备用标签写入的附件。
 3. 第一个 PR：hosted 仓库的 Referrers API、`artifactType` 过滤、`OCI-Subject` 头，以及针对 cosign 和 ORAS 的测试。
 4. 第二个 PR：pull-through 仓库的 referrers，前提是弄清楚如何区分完整的响应和不完整的缓存，同时不破坏 upstream 不可用时的现有行为。备用标签仍然由客户端负责。
 5. 之后单独进行：skills-registry 中的 `oci://` 来源，让 `mess-skills serve` 能从任何 OCI 仓库读取签名技能：NORA、Harbor 或 GHCR。
@@ -124,7 +124,7 @@ Mess Harness 通过 OTLP 写入 Langfuse 的追踪记录已经可用，形式是
 | 4 | 技能 `agentgateway-add-model` | 计划中 |
 | 5 | Langfuse 中的 workspace、技能和任务类型标签 | 计划中 |
 | 6 | 第一个去除内部信息的技能进入公开目录 | 计划中 |
-| 7 | NORA 中的 Referrers API：先 design issue，再 PR | 计划中 |
+| 7 | NORA 中的 Referrers API：先 design issue，再 PR | 已提交 design issue（[#1424](https://github.com/getnora-io/nora/issues/1424)） |
 
 第 1 步和第 2 步已交给 coding 智能体自主完成，并附带规则：只从 git 部署，密钥只存放在 OpenBao 中，不用 destroy 命令删除任何东西，最后开一个 PR。
 
@@ -132,7 +132,7 @@ Mess Harness 通过 OTLP 写入 Langfuse 的追踪记录已经可用，形式是
 
 在 Mess Harness 接入 homelab 的过程中，发现了几处不兼容：
 
-- 严格的 OpenAI 兼容提供商，例如 Mistral 5，会拒绝消息历史中的 `store` 和 `reasoning_content` 字段，而数组形式的 `content` 需要规范化为字符串。这三种情况的分析见[上一篇笔记](https://mess.systems/ru/blog/mess-harness-skills-weknora-stack-2026/)（俄文）；
+- 严格的 OpenAI 兼容提供商，例如 Mistral 5，会拒绝消息历史中的 `store` 和 `reasoning_content` 字段，而数组形式的 `content` 需要规范化为字符串。这三种情况的分析见[上一篇笔记](https://mess.systems/zh/blog/mess-harness-skills-weknora-stack-2026/)；
 - reasoning 模型会把较小的 `max_tokens` 花在隐藏的推理上，并返回空回答。把上限设为 `16384` 有帮助；
 - 对于使用自有 PKI 证书的内部 HTTPS 服务，Linux 客户端需要系统的 CA 证书包；
 - OpenCode 连接远程 MCP 服务器时，如果服务器不使用 OAuth，需要设置 `oauth: false`。
@@ -167,5 +167,5 @@ Mess Harness 通过 OTLP 写入 Langfuse 的追踪记录已经可用，形式是
 - [openai/codex](https://github.com/openai/codex)
 - [k3s-io/k3s](https://github.com/k3s-io/k3s)
 - [ansible/ansible](https://github.com/ansible/ansible)
-- [Mess Harness 在 Linux 上、签名技能与 WeKnora：一天内完成的端到端整合](https://mess.systems/ru/blog/mess-harness-skills-weknora-stack-2026/)（俄文）
-- [skills-registry：公司中智能体技能的生命周期](https://mess.systems/ru/blog/skills-registry-lifecycle-2026/)（俄文）
+- [Mess Harness 在 Linux 上、签名技能与 WeKnora：一天内完成的端到端整合](https://mess.systems/zh/blog/mess-harness-skills-weknora-stack-2026/)
+- [skills-registry：公司中智能体技能的生命周期](https://mess.systems/zh/blog/skills-registry-lifecycle-2026/)

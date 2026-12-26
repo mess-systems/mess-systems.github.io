@@ -109,7 +109,7 @@ Read Only выбран сознательно. Automation task не получа
 План такой:
 
 1. Воспроизвести пробел локально: `oras attach`, `cosign sign` и `oras discover` против NORA в разных режимах клиента. Это уже сделано, результат описан выше.
-2. Открыть design issue. [CONTRIBUTING](https://github.com/getnora-io/nora/blob/main/CONTRIBUTING.md) просит обсуждать крупные фичи до PR. Отдельный вопрос для обсуждения: как при включении API подхватить вложения, которые клиенты уже записали через запасной тег.
+2. Открыть design issue: открыто, [#1424](https://github.com/getnora-io/nora/issues/1424). [CONTRIBUTING](https://github.com/getnora-io/nora/blob/main/CONTRIBUTING.md) просит обсуждать крупные фичи до PR. Отдельный вопрос для обсуждения: как при включении API подхватить вложения, которые клиенты уже записали через запасной тег.
 3. Первый PR: Referrers API для hosted-репозиториев, фильтр `artifactType`, заголовок `OCI-Subject` и тесты на cosign и ORAS.
 4. Второй PR: referrers для pull-through репозиториев, когда будет понятно, как отличить полный ответ от неполного кэша, не ломая текущее поведение, когда upstream недоступен. Запасной тег при этом остаётся заботой клиентов.
 5. Позже и отдельно: источник `oci://` в skills-registry, чтобы `mess-skills serve` брал подписанные навыки из любого OCI-реестра: NORA, Harbor или GHCR.
@@ -124,7 +124,7 @@ Read Only выбран сознательно. Automation task не получа
 | 4 | Навык `agentgateway-add-model` | в плане |
 | 5 | Теги workspace, навыка и типа задачи в Langfuse | в плане |
 | 6 | Первый обезличенный навык в публичный каталог | в плане |
-| 7 | Referrers API в NORA: design issue, затем PR | в плане |
+| 7 | Referrers API в NORA: design issue, затем PR | design issue открыто ([#1424](https://github.com/getnora-io/nora/issues/1424)) |
 
 Шаги 1 и 2 отданы coding-агенту на автономную работу с правилами: развёртывать только из git, хранить секреты только в OpenBao, ничего не удалять командами destroy, в конце открыть один PR.
 
