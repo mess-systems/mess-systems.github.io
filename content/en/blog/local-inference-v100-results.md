@@ -7,6 +7,37 @@ description: "A technical note: the speed of current open models on a used Tesla
 
 *A follow-up to the note [“V100 for $400 and local inference: idea, hypothesis and measurement plan”](https://mess.systems/blog/local-inference-v100/) from December 11, 2026. That note had the calculations, the hypothesis and the plan. This one has the measurement results.*
 
+## Update of December 27, 2026
+
+A comment on the [JetBrains article on running Inkling-2-Mini with 500k context on a 16 GB GPU](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/) linked to this note and said that the [JetBrains fork of llama.cpp](https://github.com/JetBrains-Hardware/llama.cpp), built for sm_70, was slower on the V100 than plain [llama.cpp](https://github.com/ggml-org/llama.cpp). The cause is described below, in the “Other engines” section: the kernels are in the build, but they are not selected on Volta, and attention is computed on the CPU. What was done after that is described below.
+
+The work was done in the [PavelMessSystems/llama.cpp fork](https://github.com/PavelMessSystems/llama.cpp), in the issue [Volta (sm_70) support for KVQ decode and Inkling relative-bias flash attention](https://github.com/PavelMessSystems/llama.cpp/issues/1). The cause is recorded there as follows: [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) passes a relative-position bias to flash attention even with KVQ off. The flash attention kernel selector required Turing MMA for it (`fattn.cu`), and the KVQ backend rejected every GPU without Ampere MMA (`kvq-attn.cu`).
+
+The patch adds a KVQ path for Volta and routes Inkling to the Volta kernels (vec and MMA-f16). The paths for Turing and newer architectures were not changed. The change is 4 files, +139/−24. Longer CUDA tests were added to `test-backend-ops`: the old ones stopped at 2048 keys, below the 4096-key decode threshold. 291/291 relative-bias cases and 84/84 LSE cases pass, and KVQ CPU/GPU equivalence passes for 128- and 256-dim heads. The final numbers are recorded in the [comment on issue #1](https://github.com/PavelMessSystems/llama.cpp/issues/1#issuecomment-8105075844). The code is in the [`volta-sm70` branch](https://github.com/PavelMessSystems/llama.cpp/tree/volta-sm70); the changes are visible in the [comparison with `inkling2-mini-500k`](https://github.com/PavelMessSystems/llama.cpp/compare/inkling2-mini-500k...volta-sm70).
+
+KVQ off, Inkling-2-Mini UD-Q3_K_XL, depth 32,768, q8_0 KV cache:
+
+| Build | pp512, tok/s | tg128, tok/s |
+|---|---:|---:|
+| Base fork, attention on the CPU | 10.67 | 3.87 |
+| Plain llama.cpp, earlier recorded run | 762.85 | 52.53 |
+| `volta-sm70`, final build | 964.62 | 53.23 |
+
+With `--kvq` on, on the V100 16 GB, the same model, full prompts, 128 generated tokens ([issue #5](https://github.com/PavelMessSystems/llama.cpp/issues/5) and the [comment with the results](https://github.com/PavelMessSystems/llama.cpp/issues/5#issuecomment-8105076582)):
+
+| Depth | Prefill, tok/s | Decode, tok/s | Peak VRAM, MiB | Peak host RSS, MiB | Needle |
+|---|---:|---:|---:|---:|---|
+| 32,768 | 1,437.88 | 35.35 | 14,393 | 2,182 | found |
+| 131,072 | 1,118.85 | 22.97 | 14,407 | 4,207 | found |
+| 393,216 | 709.40 | 13.37 | 14,743 | 9,614 | found |
+| 500,000 | 617.09 | 11.10 | 15,107 | 11,817 | found |
+
+The needle here is a random six-digit code placed in the middle of the prompt. At depth 500,000, prefill took 13 min 30 s, and host RSS was about 12 GB. The needle shows that the code is found at these depths; long-context reasoning quality was not tested by it.
+
+Plain llama.cpp is fast on this card, but without the two-level cache a 393,216 context did not fit: about 6.5 GB was missing for the cache (the “Long context” section below). With the two-level cache and the Volta path, a 500,000-token context runs on the V100 16 GB.
+
+Not done yet: perplexity before and after the patch, `skills/code-review/SKILL.md` and local CI (the checklist in [issue #1](https://github.com/PavelMessSystems/llama.cpp/issues/1)), and an Ampere control run; only the V100 has been tested so far ([issue #4](https://github.com/PavelMessSystems/llama.cpp/issues/4)). Qwen4-35B-A3B is rejected by the KVQ model check, which accepts only the `qwen35` and `inkling2` architectures ([issue #3](https://github.com/PavelMessSystems/llama.cpp/issues/3)).
+
 ## Setup
 
 The measurements ran on a home server: two Xeon E5-2696 v3, 128 GB DDR4 ECC, two memory nodes (NUMA), a Tesla V100 SXM2 16 GB on a PCIe 3.0 x16 adapter board, attached to node 1. Ubuntu 24.04.5, NVIDIA driver 580.196.07, CUDA 12.9. The main engine was llama.cpp build 6b6061a68, compiled for sm_70. Besides it, ik_llama.cpp 294604fa, the JetBrains fork of llama.cpp 77ca8d5 and Strata 16d6fc8 were tested, all built for sm_70. The second card in the network experiments: an RTX 4080 16 GB in a separate machine, where the desktop takes about 2.9 GiB of its memory.
@@ -194,3 +225,11 @@ Technical questions stay secondary, after the method: disk space, long context o
 **Reasoning effort comparison**
 
 The JetBrains figure "Qwen4 LOW 57.0% against XHIGH 49.0%" comes from the chart in [Nick Frolov's (JetBrains) LinkedIn post](https://www.linkedin.com/posts/nfrolov_qwen4-35b-a3b-is-the-best-local-model-weve-activity-7535302689199452160-4Kxq) about the 100-task internal Junie Local benchmark.
+
+**Update of December 27, 2026**
+
+- [PavelMessSystems/llama.cpp fork](https://github.com/PavelMessSystems/llama.cpp), branch [`volta-sm70`](https://github.com/PavelMessSystems/llama.cpp/tree/volta-sm70).
+- [Issue #1: Volta (sm_70) support for KVQ decode and Inkling relative-bias flash attention](https://github.com/PavelMessSystems/llama.cpp/issues/1), [final numbers with KVQ off](https://github.com/PavelMessSystems/llama.cpp/issues/1#issuecomment-8105075844).
+- [Issue #5: 384K and 500K context on V100](https://github.com/PavelMessSystems/llama.cpp/issues/5), [results with KVQ on](https://github.com/PavelMessSystems/llama.cpp/issues/5#issuecomment-8105076582).
+- [Issue #3: Qwen4-35B-A3B (`qwen4exp`) is rejected by the KVQ model check](https://github.com/PavelMessSystems/llama.cpp/issues/3).
+- [Issue #4: Ampere+ control run (no regression)](https://github.com/PavelMessSystems/llama.cpp/issues/4).

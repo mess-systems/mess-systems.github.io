@@ -7,6 +7,37 @@ description: "一篇技术笔记：当前开源模型在一张二手 Tesla V100 
 
 *这是 2026 年 12 月 11 日笔记[《400 美元的 V100 与本地推理：想法、假设和测量计划》](https://mess.systems/zh/blog/local-inference-v100/)的续篇。那篇笔记里是计算、假设和计划，这篇是测量结果。*
 
+## 2026 年 12 月 27 日更新
+
+在 [JetBrains 关于在 16 GB 显卡上以 500k 上下文运行 Inkling-2-Mini 的文章](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/)下的一条评论中，有指向这篇笔记的链接，并提到针对 sm_70 构建的 [JetBrains 的 llama.cpp 分支](https://github.com/JetBrains-Hardware/llama.cpp)在 V100 上比普通 [llama.cpp](https://github.com/ggml-org/llama.cpp) 慢。原因在下文“其他引擎”一节中有说明：构建中有这些内核，但在 Volta 上不会被选中，注意力在 CPU 上计算。下面是之后所做的工作。
+
+这项工作在 [PavelMessSystems/llama.cpp 分支](https://github.com/PavelMessSystems/llama.cpp)中进行，对应 issue [Volta (sm_70) support for KVQ decode and Inkling relative-bias flash attention](https://github.com/PavelMessSystems/llama.cpp/issues/1)。其中记录的原因如下：[Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) 即使在关闭 KVQ 时也会向 flash attention 传入相对位置偏置（relative-position bias）。flash attention 的内核选择器为此要求 Turing MMA（`fattn.cu`），而 KVQ 后端会拒绝任何没有 Ampere MMA 的 GPU（`kvq-attn.cu`）。
+
+补丁为 Volta 增加了 KVQ 路径，并把 Inkling 路由到 Volta 内核（vec 和 MMA-f16）。Turing 及更新架构的路径没有改动。改动涉及 4 个文件，+139/−24。`test-backend-ops` 中加入了更长的 CUDA 测试：原来的测试在 2048 个 key 处停止，低于 decode 的 4096 个 key 阈值。291/291 个 relative-bias 用例和 84/84 个 LSE 用例通过，128 维和 256 维 head 的 KVQ CPU/GPU 等价性测试通过。最终数字记录在 [issue #1 的评论](https://github.com/PavelMessSystems/llama.cpp/issues/1#issuecomment-8105075844)中。代码位于 [`volta-sm70` 分支](https://github.com/PavelMessSystems/llama.cpp/tree/volta-sm70)，改动可在[与 `inkling2-mini-500k` 的对比](https://github.com/PavelMessSystems/llama.cpp/compare/inkling2-mini-500k...volta-sm70)中查看。
+
+关闭 KVQ，Inkling-2-Mini UD-Q3_K_XL，深度 32,768，q8_0 KV 缓存：
+
+| 构建 | pp512，tok/s | tg128，tok/s |
+|---|---:|---:|
+| 基础分支，注意力在 CPU 上 | 10.67 | 3.87 |
+| 普通 llama.cpp，较早记录的运行 | 762.85 | 52.53 |
+| `volta-sm70`，最终构建 | 964.62 | 53.23 |
+
+在 V100 16 GB 上开启 `--kvq`，同一模型，完整 prompt，生成 128 个 token（[issue #5](https://github.com/PavelMessSystems/llama.cpp/issues/5)和[结果评论](https://github.com/PavelMessSystems/llama.cpp/issues/5#issuecomment-8105076582)）：
+
+| 深度 | Prefill，tok/s | Decode，tok/s | VRAM 峰值，MiB | 主机 RSS 峰值，MiB | Needle |
+|---|---:|---:|---:|---:|---|
+| 32,768 | 1,437.88 | 35.35 | 14,393 | 2,182 | 找到 |
+| 131,072 | 1,118.85 | 22.97 | 14,407 | 4,207 | 找到 |
+| 393,216 | 709.40 | 13.37 | 14,743 | 9,614 | 找到 |
+| 500,000 | 617.09 | 11.10 | 15,107 | 11,817 | 找到 |
+
+这里的 needle 是放在 prompt 中间的随机六位数字代码。在深度 500,000 时，prefill 用时 13 分 30 秒，主机 RSS 约 12 GB。Needle 表明在这些深度上能找到该代码；长上下文推理质量没有通过它来测试。
+
+普通 llama.cpp 在这张卡上速度很快，但没有两级缓存时 393,216 的上下文放不下：缓存还差约 6.5 GB（见下文“长上下文”一节）。有了两级缓存和 Volta 路径，500,000 个 token 的上下文可以在 V100 16 GB 上运行。
+
+尚未完成：补丁前后的 perplexity 对比、`skills/code-review/SKILL.md` 和本地 CI（见 [issue #1](https://github.com/PavelMessSystems/llama.cpp/issues/1) 的清单），以及 Ampere 对照运行，目前只测试了 V100（[issue #4](https://github.com/PavelMessSystems/llama.cpp/issues/4)）。Qwen4-35B-A3B 会被 KVQ 模型检查拒绝，该检查只接受 `qwen35` 和 `inkling2` 架构（[issue #3](https://github.com/PavelMessSystems/llama.cpp/issues/3)）。
+
 ## 条件
 
 测量在一台家用服务器上进行：两颗 Xeon E5-2696 v3，128 GB DDR4 ECC，两个内存节点（NUMA），一张 Tesla V100 SXM2 16 GB 装在 PCIe 3.0 x16 转接板上，连接到节点 1。Ubuntu 24.04.5，NVIDIA 驱动 580.196.07，CUDA 12.9。主引擎是 llama.cpp 构建 6b6061a68，针对 sm_70 编译。此外还测试了 ik_llama.cpp 294604fa、JetBrains 的 llama.cpp 分支 77ca8d5 和 Strata 16d6fc8，均针对 sm_70 构建。网络实验中的第二张卡：另一台机器上的 RTX 4080 16 GB，桌面占用了它约 2.9 GiB 显存。
@@ -194,3 +225,11 @@ Qwen4，同一个任务，限制 24576，temperature 0：
 **推理强度对比**
 
 JetBrains 的数字“Qwen4 LOW 57.0% 对 XHIGH 49.0%”来自 [JetBrains 的 Nick Frolov 在 LinkedIn 上的帖子](https://www.linkedin.com/posts/nfrolov_qwen4-35b-a3b-is-the-best-local-model-weve-activity-7535302689199452160-4Kxq)中的图表，该帖介绍了 Junie Local 的 100 个任务内部基准测试。
+
+**2026 年 12 月 27 日更新**
+
+- [PavelMessSystems/llama.cpp 分支](https://github.com/PavelMessSystems/llama.cpp)，分支 [`volta-sm70`](https://github.com/PavelMessSystems/llama.cpp/tree/volta-sm70)。
+- [Issue #1: Volta (sm_70) support for KVQ decode and Inkling relative-bias flash attention](https://github.com/PavelMessSystems/llama.cpp/issues/1)，[关闭 KVQ 时的最终数字](https://github.com/PavelMessSystems/llama.cpp/issues/1#issuecomment-8105075844)。
+- [Issue #5: 384K and 500K context on V100](https://github.com/PavelMessSystems/llama.cpp/issues/5)，[开启 KVQ 时的结果](https://github.com/PavelMessSystems/llama.cpp/issues/5#issuecomment-8105076582)。
+- [Issue #3: Qwen4-35B-A3B (`qwen4exp`) is rejected by the KVQ model check](https://github.com/PavelMessSystems/llama.cpp/issues/3)。
+- [Issue #4: Ampere+ control run (no regression)](https://github.com/PavelMessSystems/llama.cpp/issues/4)。

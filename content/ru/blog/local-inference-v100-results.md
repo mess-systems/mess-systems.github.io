@@ -7,6 +7,37 @@ description: "Техническая заметка: скорость совре
 
 *Продолжение заметки [«V100 за $400 и локальный инференс: идея, гипотеза и план замеров»](https://mess.systems/ru/blog/local-inference-v100/) от 11 декабря 2026 года. Там были расчёты, гипотеза и план. Здесь результаты замеров.*
 
+## Обновление от 27 декабря 2026 года
+
+В комментарии к [статье JetBrains о Inkling-2-Mini с контекстом 500k на видеокарте 16 ГБ](https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/) была ссылка на эту заметку и сказано, что [форк llama.cpp от JetBrains](https://github.com/JetBrains-Hardware/llama.cpp) в сборке под sm_70 на V100 медленнее обычного [llama.cpp](https://github.com/ggml-org/llama.cpp). Причина описана ниже, в разделе «Другие движки»: ядра в сборке есть, но на Volta не выбираются, и внимание считается на процессоре. Дальше описано, что было сделано после этого.
+
+Работа шла в [форке PavelMessSystems/llama.cpp](https://github.com/PavelMessSystems/llama.cpp), задача [Volta (sm_70) support for KVQ decode and Inkling relative-bias flash attention](https://github.com/PavelMessSystems/llama.cpp/issues/1). Причина там записана так: [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) передаёт в flash attention смещение относительной позиции (relative-position bias) даже при выключенном KVQ. Выбор ядра flash attention требовал для этого MMA архитектуры Turing (`fattn.cu`), а бэкенд KVQ отвергал любую видеокарту без MMA архитектуры Ampere (`kvq-attn.cu`).
+
+Патч добавляет путь KVQ для Volta и направляет Inkling на ядра Volta (vec и MMA-f16). Пути для Turing и более новых архитектур не менялись. Изменение заняло 4 файла, +139/−24. В `test-backend-ops` добавлены более длинные CUDA-тесты: прежние останавливались на 2048 ключах, ниже порога decode в 4096 ключей. Прошли 291/291 случаев relative-bias и 84/84 случаев LSE, эквивалентность KVQ на CPU и GPU прошла для голов размерности 128 и 256. Итоговые числа записаны в [комментарии к issue #1](https://github.com/PavelMessSystems/llama.cpp/issues/1#issuecomment-8105075844). Код лежит в ветке [`volta-sm70`](https://github.com/PavelMessSystems/llama.cpp/tree/volta-sm70), изменения видны в [сравнении с веткой `inkling2-mini-500k`](https://github.com/PavelMessSystems/llama.cpp/compare/inkling2-mini-500k...volta-sm70).
+
+Без KVQ, Inkling-2-Mini UD-Q3_K_XL, глубина 32 768, KV-кэш q8_0:
+
+| Сборка | pp512, ток/с | tg128, ток/с |
+|---|---:|---:|
+| Базовый форк, внимание на процессоре | 10,67 | 3,87 |
+| Обычный llama.cpp, более ранний записанный прогон | 762,85 | 52,53 |
+| `volta-sm70`, итоговая сборка | 964,62 | 53,23 |
+
+С включённым `--kvq` на V100 16 ГБ, та же модель, полные промпты, 128 сгенерированных токенов ([issue #5](https://github.com/PavelMessSystems/llama.cpp/issues/5) и [комментарий с результатами](https://github.com/PavelMessSystems/llama.cpp/issues/5#issuecomment-8105076582)):
+
+| Глубина | Prefill, ток/с | Decode, ток/с | Пик VRAM, МиБ | Пик RSS на хосте, МиБ | Needle |
+|---|---:|---:|---:|---:|---|
+| 32 768 | 1 437,88 | 35,35 | 14 393 | 2 182 | найден |
+| 131 072 | 1 118,85 | 22,97 | 14 407 | 4 207 | найден |
+| 393 216 | 709,40 | 13,37 | 14 743 | 9 614 | найден |
+| 500 000 | 617,09 | 11,10 | 15 107 | 11 817 | найден |
+
+Needle здесь случайный шестизначный код, помещённый в середину промпта. На глубине 500 000 prefill занял 13 мин 30 с, RSS на хосте около 12 ГБ. Needle показывает, что код на этих глубинах находится; качество рассуждения на длинном контексте этим не проверялось.
+
+Обычный llama.cpp на этой карте быстрый, но без двухуровневого кэша контекст 393 216 не поместился: не хватило около 6,5 ГБ под кэш (раздел «Длинный контекст» ниже). С двухуровневым кэшем и путём для Volta на V100 16 ГБ работает контекст 500 000 токенов.
+
+Пока не сделано: сравнение perplexity до и после патча, `skills/code-review/SKILL.md` и локальный CI (чек-лист в [issue #1](https://github.com/PavelMessSystems/llama.cpp/issues/1)), контрольный прогон на Ampere, пока проверена только V100 ([issue #4](https://github.com/PavelMessSystems/llama.cpp/issues/4)). Проверка модели для KVQ не пропускает Qwen4-35B-A3B: она принимает только архитектуры `qwen35` и `inkling2` ([issue #3](https://github.com/PavelMessSystems/llama.cpp/issues/3)).
+
 ## Условия
 
 Замеры шли на домашнем сервере: два Xeon E5-2696 v3, 128 ГБ DDR4 ECC, два узла памяти (NUMA), Tesla V100 SXM2 16 ГБ на плате-переходнике PCIe 3.0 x16, подключённая к узлу 1. Ubuntu 24.04.5, драйвер NVIDIA 580.196.07, CUDA 12.9. Основной движок llama.cpp сборки 6b6061a68, собранный под sm_70. Кроме него проверялись ik_llama.cpp 294604fa, форк llama.cpp от JetBrains 77ca8d5 и Strata 16d6fc8, все в сборке под sm_70. Вторая карта в сетевых опытах: RTX 4080 16 ГБ на отдельной машине, около 2,9 ГиБ её памяти занимает рабочий стол.
@@ -196,3 +227,11 @@ Qwen4, одна и та же задача, лимит 24576, temperature 0:
 **Сравнение уровня рассуждения**
 
 Число JetBrains «Qwen4 LOW 57,0% против XHIGH 49,0%» взято из графика в [посте Ника Фролова (JetBrains) в LinkedIn](https://www.linkedin.com/posts/nfrolov_qwen4-35b-a3b-is-the-best-local-model-weve-activity-7535302689199452160-4Kxq) о внутреннем бенчмарке Junie Local на 100 задачах.
+
+**Обновление от 27 декабря 2026 года**
+
+- [Форк PavelMessSystems/llama.cpp](https://github.com/PavelMessSystems/llama.cpp), ветка [`volta-sm70`](https://github.com/PavelMessSystems/llama.cpp/tree/volta-sm70).
+- [Issue #1: Volta (sm_70) support for KVQ decode and Inkling relative-bias flash attention](https://github.com/PavelMessSystems/llama.cpp/issues/1), [итоговые числа без KVQ](https://github.com/PavelMessSystems/llama.cpp/issues/1#issuecomment-8105075844).
+- [Issue #5: 384K and 500K context on V100](https://github.com/PavelMessSystems/llama.cpp/issues/5), [результаты с KVQ](https://github.com/PavelMessSystems/llama.cpp/issues/5#issuecomment-8105076582).
+- [Issue #3: Qwen4-35B-A3B (`qwen4exp`) is rejected by the KVQ model check](https://github.com/PavelMessSystems/llama.cpp/issues/3).
+- [Issue #4: Ampere+ control run (no regression)](https://github.com/PavelMessSystems/llama.cpp/issues/4).
