@@ -102,16 +102,16 @@ Read Only выбран сознательно. Automation task не получа
 
 ## Первая контрибьюция: Referrers API в NORA
 
-Пока разбирался, где хранить подписанные релизы навыков, нашёлся пробел, который мешает не только мне. В homelab стоит NORA 1.4.4, и Docker/OCI там выключен, потому что образы живут в Harbor, так что на практике OCI в NORA я ещё не проверял. Но в её [документации](https://getnora.dev/registries/docker/) и в [`COMPAT.md`](https://github.com/getnora-io/nora/blob/main/COMPAT.md) прямо написано, что OCI 1.1 Referrers API не реализован. Через Referrers API [cosign](https://github.com/sigstore/cosign) и [notation](https://github.com/notaryproject/notation) прикрепляют к артефакту подписи, SBOM и аттестации, а [ORAS](https://github.com/oras-project/oras) и другие клиенты их находят. Без него подписанный релиз навыка в NORA можно положить, но подпись к нему клиент не найдёт.
+Пока разбирался, где хранить подписанные релизы навыков, нашёлся пробел, который мешает не только мне. В homelab стоит NORA 1.4.4, и Docker/OCI там выключен, потому что образы живут в Harbor, так что на практике OCI в NORA я ещё не проверял. Но в её [документации](https://getnora.dev/registries/docker/) и в [`COMPAT.md`](https://github.com/getnora-io/nora/blob/main/COMPAT.md) прямо написано, что OCI 1.1 Referrers API не реализован. Через Referrers API [cosign](https://github.com/sigstore/cosign) и [notation](https://github.com/notaryproject/notation) прикрепляют к артефакту подписи, SBOM и аттестации, а [ORAS](https://github.com/oras-project/oras) и другие клиенты их находят. Когда реестр API не поддерживает, спецификация предлагает клиентам запасной путь: они сами ведут тег `sha256-<digest>` со списком вложений. Локальная проверка на NORA 1.4.15 показала, что этот путь работает: ORAS в обычном режиме находит вложение, cosign подписывает артефакт и проверяет подпись. Не работает другое. Клиент, которому нужен именно Referrers API, получает ошибку, а манифест с `subject`, записанный напрямую без обновления тега, другие клиенты не видят.
 
-Что уже есть в текущем коде NORA на `main`: манифесты хранятся как есть, поэтому поле `subject` сохраняется, а сборщик мусора не удаляет артефакты, которые ссылаются на сохранённый манифест через `subject` ([#1079](https://github.com/getnora-io/nora/pull/1079)). Чего нет: маршрута `GET /v2/<name>/referrers/<digest>`, заголовка `OCI-Subject` в ответе на загрузку манифеста и fallback-тега `sha256-<digest>` для hosted-репозиториев. Отдельного issue или PR про Referrers API в трекере нет, а в [роадмапе](https://github.com/getnora-io/nora/blob/main/ROADMAP.md) рядом стоит проверка подписей cosign при скачивании из upstream.
+Что уже есть в текущем коде NORA на `main`: манифесты хранятся как есть, поэтому поле `subject` сохраняется, а сборщик мусора не удаляет артефакты, которые ссылаются на сохранённый манифест через `subject` ([#1079](https://github.com/getnora-io/nora/pull/1079)). Чего нет: маршрута `GET /v2/<name>/referrers/<digest>` и заголовка `OCI-Subject` в ответе на загрузку манифеста. Отдельного issue или PR про Referrers API в трекере нет, а в [роадмапе](https://github.com/getnora-io/nora/blob/main/ROADMAP.md) рядом стоит проверка подписей cosign при скачивании из upstream.
 
 План такой:
 
-1. Воспроизвести пробел локально: `oras attach` или `cosign sign`, затем `oras discover` против NORA, и записать фактические ответы.
-2. Открыть design issue. [CONTRIBUTING](https://github.com/getnora-io/nora/blob/main/CONTRIBUTING.md) просит обсуждать крупные фичи до PR.
+1. Воспроизвести пробел локально: `oras attach`, `cosign sign` и `oras discover` против NORA в разных режимах клиента. Это уже сделано, результат описан выше.
+2. Открыть design issue. [CONTRIBUTING](https://github.com/getnora-io/nora/blob/main/CONTRIBUTING.md) просит обсуждать крупные фичи до PR. Отдельный вопрос для обсуждения: как при включении API подхватить вложения, которые клиенты уже записали через запасной тег.
 3. Первый PR: Referrers API для hosted-репозиториев, фильтр `artifactType`, заголовок `OCI-Subject` и тесты на cosign и ORAS.
-4. Второй PR: fallback-тег и передача запросов referrers в upstream для pull-through репозиториев, не ломая текущее поведение, когда upstream недоступен.
+4. Второй PR: referrers для pull-through репозиториев, когда будет понятно, как отличить полный ответ от неполного кэша, не ломая текущее поведение, когда upstream недоступен. Запасной тег при этом остаётся заботой клиентов.
 5. Позже и отдельно: источник `oci://` в skills-registry, чтобы `mess-skills serve` брал подписанные навыки из любого OCI-реестра: NORA, Harbor или GHCR.
 
 ## Порядок работ
@@ -139,7 +139,7 @@ Read Only выбран сознательно. Automation task не получа
 
 ## Что ещё не решено
 
-- Где хранить подписанные релизы навыков как OCI-артефакты: в NORA или в [Harbor](https://github.com/goharbor/harbor). По [документации NORA](https://getnora.dev/registries/docker/) (на декабрь 2026) она умеет OCI Distribution, но не реализует OCI 1.1 Referrers API, через который cosign и notation прикрепляют к артефакту подписи и SBOM. Читать релизы из OCI-реестра `mess-skills serve` пока тоже не умеет.
+- Где хранить подписанные релизы навыков как OCI-артефакты: в NORA или в [Harbor](https://github.com/goharbor/harbor). По [документации NORA](https://getnora.dev/registries/docker/) (на декабрь 2026) она умеет OCI Distribution, но не реализует OCI 1.1 Referrers API, через который cosign и notation прикрепляют к артефакту подписи и SBOM; подписи при этом находятся через запасной тег на стороне клиента. Читать релизы из OCI-реестра `mess-skills serve` пока тоже не умеет.
 - Когда переходить на keyless-подпись вместо ключа Ed25519 в OpenBao.
 - Когда переводить сканеры из режима отчёта в блокирующий режим.
 - Как проверять утечки внутренних адресов. Встроенный сканер `mess-skills` ловит секреты и ключи, но не внутренние IP-адреса, а для обезличенных навыков в публичном каталоге такая проверка нужна.
