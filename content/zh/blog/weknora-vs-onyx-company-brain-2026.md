@@ -249,7 +249,7 @@ Search index (Qdrant payload / pgvector) <── filter by allowed doc_id BEFORE
 
 当权限必须细化到单个文档并跟随源系统时，访问决定被移到单独的一层。Feishu Wiki v2 模型为此提供了一套现成的规则，OpenFGA 可以表达这些规则，而搜索必须在返回结果之前应用它们。基于 Graphiti 或 Cognee 的智能体记忆作为单独的一层加在旁边，同样服从这些规则。
 
-关于什么被称为智能体记忆以及有哪些相关方法，详见综述[《AI 智能体的记忆：我从哪里开始了解》](/ru/blog/agent-memory-overview/)（俄文）。
+关于什么被称为智能体记忆以及有哪些相关方法，详见综述[《AI 智能体的记忆：我从哪里开始了解》](/zh/blog/agent-memory-overview/)。
 
 ## 来源
 

@@ -5,7 +5,7 @@ weight: 33
 description: "Tesla V100 16 GB 系列中的一篇实践笔记：SenseNova-Decision-4B 路由器兼 guardrail，以及用于搜索的 Total-Recall-8B 嵌入模型。延迟、英文和俄文上的质量、run.sh --api 中的 bug，以及两个模型一起占用多少显存。"
 ---
 
-*Tesla V100 16 GB 系列的续篇：[《400 美元的 V100 与本地推理：想法、假设和测量计划》](https://mess.systems/ru/blog/local-inference-v100/)（俄文）和[《V100 16 GB 与本地推理：测量结果》](https://mess.systems/zh/blog/local-inference-v100-results/)。*
+*Tesla V100 16 GB 系列的续篇：[《400 美元的 V100 与本地推理：想法、假设和测量计划》](https://mess.systems/zh/blog/local-inference-v100/)和[《V100 16 GB 与本地推理：测量结果》](https://mess.systems/zh/blog/local-inference-v100-results/)。*
 
 我决定在自己的 Tesla V100 16 GB 上测试两个在 RAG 中位于主 LLM 之前的小模型。第一个是 [SenseNova-Decision-4B](https://huggingface.co/sensenova/SenseNova-Decision-4B)，它在一次前向传播中决定把请求路由到哪里，并充当 guardrail。第二个是 [Total-Recall-8B](https://huggingface.co/minimodels-ai/Total-Recall-8B)，它把查询和文本片段转换成用于搜索的向量。我想弄清楚它们在旧的 Volta 显卡上运行的速度和质量如何，以及两者能否同时放进一张 V100。
 

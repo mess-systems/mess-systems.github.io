@@ -249,7 +249,7 @@ For a pilot where each knowledge base serves one audience, WeKnora `v0.9.3` is t
 
 When permissions must reach an individual document and follow the source system, the access decision is moved into a separate layer. The Feishu Wiki v2 model provides a ready set of rules for this, OpenFGA expresses them, and search must apply them before returning results. Agent memory on Graphiti or Cognee is added alongside as a separate layer and is also subject to these rules.
 
-More about what is called agent memory and what approaches to it exist is in the overview [“Memory of AI agents: where I start figuring it out”](/ru/blog/agent-memory-overview/) (in Russian).
+More about what is called agent memory and what approaches to it exist is in the overview [“Memory of AI agents: where I start figuring it out”](/blog/agent-memory-overview/).
 
 ## Sources
 

@@ -5,7 +5,7 @@ weight: 33
 description: "A practical note from the Tesla V100 16 GB series: the SenseNova-Decision-4B router and guardrail and the Total-Recall-8B embedder for search. Latencies, quality in English and Russian, a bug in run.sh --api, and how much video memory both models take together."
 ---
 
-*A continuation of the Tesla V100 16 GB series: [“V100 for $400 and local inference: idea, hypothesis and measurement plan”](https://mess.systems/ru/blog/local-inference-v100/) (in Russian) and [“V100 16 GB and local inference: measurement results”](https://mess.systems/blog/local-inference-v100-results/).*
+*A continuation of the Tesla V100 16 GB series: [“V100 for $400 and local inference: idea, hypothesis and measurement plan”](https://mess.systems/blog/local-inference-v100/) and [“V100 16 GB and local inference: measurement results”](https://mess.systems/blog/local-inference-v100-results/).*
 
 I decided to test two small models that sit in front of the main LLM in RAG on my Tesla V100 16 GB. The first, [SenseNova-Decision-4B](https://huggingface.co/sensenova/SenseNova-Decision-4B), decides in one pass where to route a request and works as a guardrail. The second, [Total-Recall-8B](https://huggingface.co/minimodels-ai/Total-Recall-8B), turns queries and text fragments into vectors for search. I wanted to understand how fast and how well they work on an old Volta card, and whether both fit on one V100 at the same time.
 

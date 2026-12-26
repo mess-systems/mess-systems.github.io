@@ -5,7 +5,7 @@ weight: 25
 description: "A technical note: the speed of current open models on a used Tesla V100 16 GB, and the effect of the engine, memory placement, draft models and a second card over the network."
 ---
 
-*A follow-up to the note [“V100 for $400 and local inference: idea, hypothesis and measurement plan”](https://mess.systems/ru/blog/local-inference-v100/) (in Russian) from December 11, 2026. That note had the calculations, the hypothesis and the plan. This one has the measurement results.*
+*A follow-up to the note [“V100 for $400 and local inference: idea, hypothesis and measurement plan”](https://mess.systems/blog/local-inference-v100/) from December 11, 2026. That note had the calculations, the hypothesis and the plan. This one has the measurement results.*
 
 ## Setup
 
@@ -20,7 +20,7 @@ Speed was measured mostly with llama-bench: pp means prompt processing, tg means
 | Plan phase | What the measurements produced |
 |---|---|
 | A. V100 alone: Qwen4 and Inkling UD-Q3_K_XL | Done. Qwen4 was measured in the UD-IQ4_XS quant with part of the experts in system RAM. Other downloaded models were measured as well |
-| B. 4080 alone | There is no separate 4080 run in these measurements. The earlier 4080 measurement is in the [first note](https://mess.systems/ru/blog/local-inference-v100/) |
+| B. 4080 alone | There is no separate 4080 run in these measurements. The earlier 4080 measurement is in the [first note](https://mess.systems/blog/local-inference-v100/) |
 | C. Pair of cards, layer split | The pair was assembled over the network through the llama.cpp RPC backend: the V100 in the server, the 4080 in the main machine. A layer split between two cards in one machine was not measured |
 | D. Quality on a fixed task set | No task set was assembled. Answers were checked with one ISO 8601 duration parsing task |
 
