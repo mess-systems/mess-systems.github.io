@@ -1,0 +1,33 @@
+id: design-factors
+term: design factors
+term_ru: design factors (факторы проектирования)
+term_zh: 设计因素（design factors）
+aliases:
+  - COBIT design factors
+  - факторы проектирования
+definition: "Параметры конкретной компании, с помощью которых COBIT
+  приоритизирует цели и настраивает систему управления. В COBIT 7 их 13, включая
+  два новых: Organizational Health Context и Information/Data Management
+  Strategies."
+definition_en: "Organization-specific parameters that COBIT uses to prioritize
+  objectives and tailor a governance system. COBIT 7 includes 13 design factors,
+  adding two new ones: Organizational Health Context and Information/Data
+  Management Strategies."
+definition_zh: COBIT 用于确定目标优先级并定制治理体系的企业特定参数。COBIT 7 共包含 13
+  个设计因素，其中新增两项：Organizational Health Context 与 Information/Data Management
+  Strategies。
+avoid: []
+prefer: {}
+broader:
+  - cobit
+related:
+  - governance-system
+  - focus-areas
+  - goals-cascade
+  - cobit-principles
+sources:
+  - https://www.isaca.org/resources/cobit
+  - https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform
+topics:
+  - governance
+  - cobit

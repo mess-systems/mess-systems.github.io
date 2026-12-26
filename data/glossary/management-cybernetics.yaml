@@ -1,0 +1,26 @@
+id: management-cybernetics
+term: management cybernetics
+term_ru: управленческая кибернетика
+term_zh: 管理控制论
+aliases:
+  - managerial cybernetics
+definition: Применение принципов кибернетики к устройству и управлению
+  организациями. Стаффорд Бир определил кибернетику как «науку об эффективной
+  организации» и построил на её основе модель жизнеспособной системы (VSM).
+definition_en: The application of cybernetic principles to organizing and
+  managing enterprises. Stafford Beer called cybernetics 'the science of
+  effective organization' and grounded the Viable System Model (VSM) in it.
+definition_zh: 将控制论原理应用于组织的设计与管理。斯塔福德·比尔将控制论称为“有效组织的科学”，并在此基础上建立了可行系统模型（VSM）。
+avoid: []
+prefer: {}
+broader: []
+related:
+  - viable-system-model
+  - requisite-variety
+  - good-regulator-theorem
+sources:
+  - https://en.wikipedia.org/wiki/Management_cybernetics
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

@@ -1,0 +1,26 @@
+id: transduction
+term: transduction
+term_ru: трансдукция
+term_zh: 转导（transduction）
+aliases:
+  - трансдукция
+definition: В VSM — перевод сигналов и сообщений между частями системы на язык,
+  понятный получателю, с сохранением нужного разнообразия (например, перевод
+  технических метрик в управленческую отчётность для совета директоров).
+definition_en: In the VSM, translating messages across communication channels
+  into terms the receiving unit understands while preserving the intended
+  variety (for example, turning technical metrics into board-level reports).
+definition_zh: 在 VSM 中，将通信通道上的信息转换为接收方能够理解的表达方式，同时保留所需的多样性（例如将技术指标转化为董事会报告）。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - requisite-variety
+  - vsm-system-5
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

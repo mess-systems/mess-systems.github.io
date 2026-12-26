@@ -1,0 +1,41 @@
+id: viable-system-model
+term: Viable System Model
+term_ru: модель жизнеспособной системы (VSM)
+term_zh: 可行系统模型（VSM）
+aliases:
+  - VSM
+  - модель жизнеспособной системы
+definition: Кибернетическая модель организации, разработанная Стаффордом Биром.
+  Описывает пять необходимых и достаточных подсистем (S1–S5), канал аудита (S3*)
+  и петли обратной связи, позволяющие системе сохранять жизнеспособность в
+  меняющейся среде.
+definition_en: A cybernetic model of organization developed by Stafford Beer. It
+  describes five necessary and sufficient subsystems (S1–S5), the audit channel
+  (S3*) and feedback loops that enable a system to remain viable in a changing
+  environment.
+definition_zh: 由斯塔福德·比尔（Stafford
+  Beer）提出的组织控制论模型，描述五个必要且充分的子系统（S1–S5）、审计通道（S3*）以及反馈回路，使系统能够在变化环境中保持可行性。
+avoid: []
+prefer: {}
+broader:
+  - management-cybernetics
+related:
+  - viability
+  - requisite-variety
+  - recursion
+  - transduction
+  - vsm-system-1
+  - vsm-system-2
+  - vsm-system-3
+  - vsm-system-3-star
+  - vsm-system-4
+  - vsm-system-5
+  - s3-s4-homeostat
+  - algedonic-channel
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+  - https://hdl.handle.net/10125/50501
+topics:
+  - cybernetics
+  - vsm

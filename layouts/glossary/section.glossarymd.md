@@ -1,19 +1,19 @@
 # {{ .Title }} · {{ site.Title }}
 
-Источник: {{ .Permalink }}
+{{ i18n "glossary_source_label" }}: {{ .Permalink }}
 JSON: {{ .Permalink }}glossary.json
 {{ range .Pages.ByTitle }}
 ## {{ .Title }}
-{{ $alts := slice }}{{ if ne .Params.term_ru .Title }}{{ $alts = $alts | append .Params.term_ru }}{{ end }}{{ range .Params.aliases }}{{ $alts = $alts | append . }}{{ end }}
-{{ with $alts }}Другие написания: {{ delimit . ", " }}
+{{ $alts := slice }}{{ $alt := or .Params.term_alt .Params.term_ru }}{{ if and $alt (ne $alt .Title) }}{{ $alts = $alts | append $alt }}{{ end }}{{ range .Params.aliases }}{{ $alts = $alts | append . }}{{ end }}
+{{ with $alts }}{{ i18n "glossary_aliases" }}: {{ delimit . ", " }}
 {{ end }}
 {{ .RawContent | strings.TrimSpace }}
 {{ with .Params.avoid }}
-Не использовать: {{ delimit . ", " }}
+{{ i18n "glossary_avoid" }}: {{ delimit . ", " }}
 {{ end }}
-Страница: {{ .Permalink }}
+{{ i18n "glossary_page_label" }}: {{ .Permalink }}
 {{ with .Params.sources }}
-Источники:
+{{ i18n "glossary_sources" }}:
 {{ range . }}- {{ . }}
 {{ end }}{{ end }}
 {{ end }}

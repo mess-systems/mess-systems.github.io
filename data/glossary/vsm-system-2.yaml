@@ -1,0 +1,27 @@
+id: vsm-system-2
+term: System 2 (S2)
+term_ru: система 2 (S2)
+term_zh: 系统 2（S2）
+aliases:
+  - S2
+  - System 2
+definition: "Подсистема координации в VSM: сглаживает колебания и конфликты
+  между операционными единицами S1 через общие правила, стандарты и
+  саморегуляцию без прямого приказа сверху."
+definition_en: "The coordination subsystem of the VSM: dampens oscillations and
+  conflicts across S1 operations through shared rules, standards and
+  self-regulation without direct top-down intervention."
+definition_zh: VSM 中的协调子系统：通过共同规则、标准与自我调节来平抑各 S1 单元之间的振荡和冲突，而无需上级直接发令干预。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - vsm-system-1
+  - vsm-system-3
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

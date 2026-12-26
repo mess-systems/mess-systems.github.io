@@ -1,0 +1,26 @@
+id: management
+term: management
+term_ru: management
+term_zh: 管理（management）
+aliases:
+  - I&T management
+definition: В COBIT — планирование, создание, запуск и контроль операционной
+  деятельности в рамках направления, заданного governance. Обычно отвечает
+  исполнительное руководство (домены APO, BAI, DSS и MEA).
+definition_en: In COBIT, planning, building, running and monitoring activities
+  in alignment with the direction set by the governance body to achieve
+  enterprise objectives. Usually executive management's responsibility (APO,
+  BAI, DSS and MEA domains).
+definition_zh: 在 COBIT 中，管理指在治理机构设定的方向下规划、建设、运行并监控各项活动，以实现企业目标。通常由高管层负责（APO、BAI、DSS、MEA 域）。
+avoid: []
+prefer: {}
+broader:
+  - egit
+related:
+  - governance
+  - governance-and-management-objectives
+sources:
+  - https://www.isaca.org/resources/cobit
+topics:
+  - governance
+  - cobit

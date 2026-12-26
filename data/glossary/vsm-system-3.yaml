@@ -1,0 +1,28 @@
+id: vsm-system-3
+term: System 3 (S3)
+term_ru: система 3 (S3)
+term_zh: 系统 3（S3）
+aliases:
+  - S3
+  - System 3
+definition: "Подсистема оперативного контроля и целостности в VSM: удерживает
+  баланс между автономией единиц S1 и интересами целого, отвечает за
+  распределение ресурсов, измерение результатов и соблюдение политик."
+definition_en: "The operational control and cohesion subsystem of the VSM:
+  balances S1 unit autonomy against whole-system cohesion, handling resource
+  allocation, performance measurement and policy enforcement."
+definition_zh: VSM 中的运行控制与整体协同子系统：平衡 S1 单元自主性与整体一致性，负责资源分配、绩效衡量与政策执行。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - vsm-system-1
+  - vsm-system-3-star
+  - s3-s4-homeostat
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

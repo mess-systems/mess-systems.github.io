@@ -1,0 +1,26 @@
+id: dtef
+term: Digital Trust Ecosystem Framework
+term_ru: Digital Trust Ecosystem Framework (DTEF)
+term_zh: 数字信任生态框架（DTEF）
+aliases:
+  - DTEF
+definition: "Фреймворк ISACA, дополняющий COBIT 7: он задаёт более широкий
+  взгляд на цифровое доверие во всей экосистеме организации — безопасность,
+  устойчивость и надёжность взаимодействий с клиентами и партнёрами."
+definition_en: ISACA's framework that complements COBIT 7 by taking an
+  overarching perspective on digital trust across an organization's digital
+  ecosystem, covering security, resilience and trustworthiness in stakeholder
+  relationships.
+definition_zh: ISACA 发布的与 COBIT 7 互补的框架，从整个数字生态系统的视角指导组织建立、实施和维护数字信任，涵盖安全性、韧性与可靠性。
+avoid: []
+prefer: {}
+broader: []
+related:
+  - cobit
+  - egit
+sources:
+  - https://www.isaca.org/digital-trust
+  - https://www.isaca.org/resources/cobit
+topics:
+  - governance
+  - cobit

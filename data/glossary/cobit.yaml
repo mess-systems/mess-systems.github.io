@@ -1,0 +1,37 @@
+id: cobit
+term: COBIT
+term_ru: COBIT
+term_zh: COBIT
+aliases:
+  - COBIT 7
+  - COBIT 2019
+  - COBIT 5
+definition: Umbrella-фреймворк ISACA для governance и management корпоративных
+  информации и технологий (I&T). COBIT не заменяет технические стандарты и не
+  принимает решения за компанию; он задаёт компоненты, роли и цели, описывающие,
+  какие решения нужны, как и кем они принимаются. Версия COBIT 7 вышла 19 ноября
+  2026 года.
+definition_en: ISACA's umbrella framework for enterprise governance and
+  management of information and technology (I&T). COBIT does not replace
+  technical standards or make decisions for the enterprise; it defines the
+  components, roles and objectives that specify which decisions should be taken,
+  how and by whom. COBIT 7 launched on 19 November 2026.
+definition_zh: ISACA 发布的企业信息与技术（I&T）治理与管理总框架。COBIT
+  不替代技术标准，也不替企业做决策，而是定义所需组件、角色与目标，说明应当做出哪些决策、如何决策以及由谁负责。COBIT 7 于 2026 年 11 月 19
+  日发布。
+avoid: []
+prefer: {}
+broader: []
+related:
+  - egit
+  - dtef
+  - governance-system
+  - cobit-principles
+  - design-factors
+sources:
+  - https://www.isaca.org/resources/cobit
+  - https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform
+  - https://en.wikipedia.org/wiki/COBIT
+topics:
+  - governance
+  - cobit

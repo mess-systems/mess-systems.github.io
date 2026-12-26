@@ -2,9 +2,18 @@
 {{- $id := .Get "term_id" -}}
 {{- $t := index hugo.Data.glossary $id -}}
 {{- if not $t }}{{ errorf "glossary_tooltip: unknown term_id %q in %s" $id .Page.File.Path }}{{ end -}}
-{{- $text := or (.Get "text") $t.term -}}
+{{- $lang := site.Language.Lang -}}
+{{- $def := $t.definition -}}
+{{- $defaultText := $t.term -}}
+{{- if eq $lang "en" -}}
+  {{- with $t.definition_en }}{{ $def = . }}{{ end -}}
+{{- else if eq $lang "zh" -}}
+  {{- with $t.definition_zh }}{{ $def = . }}{{ end -}}
+  {{- with $t.term_zh }}{{ $defaultText = . }}{{ end -}}
+{{- end -}}
+{{- $text := or (.Get "text") $defaultText -}}
 {{- $p := site.GetPage (printf "/glossary/%s" $id) -}}
 {{- $href := printf "/ru/glossary/%s/" $id -}}
 {{- with $p }}{{ $href = .RelPermalink }}{{ end -}}
-<a class="glossary-term" href="{{ $href }}" title="{{ $t.definition | markdownify | plainify | truncate 240 }}">{{ $text }}</a>
+<a class="glossary-term" href="{{ $href }}" title="{{ $def | markdownify | plainify | truncate 240 }}">{{ $text }}</a>
 {{- /* no trailing newline */ -}}

@@ -1,0 +1,36 @@
+id: cobit-principles
+term: COBIT principles
+term_ru: принципы COBIT
+term_zh: COBIT 原则
+aliases:
+  - six principles for a governance system
+  - three principles for a governance framework
+  - end-to-end governance system
+  - dynamic governance system
+definition: "Две группы принципов COBIT 7: шесть для системы управления
+  (ценность для стейкхолдеров, целостный подход, динамичность, разделение
+  governance и management, адаптация под компанию, сквозной охват всей
+  технологии) и три для самого фреймворка (концептуальная модель, открытость и
+  гибкость, согласованность со стандартами)."
+definition_en: "COBIT 7's two principle sets: six for a governance system
+  (stakeholder value, holistic approach, dynamic system, governance distinct
+  from management, tailored to enterprise needs, end-to-end coverage) and three
+  for the framework itself (conceptual model, open and flexible, aligned to
+  major standards)."
+definition_zh: COBIT 7
+  的两组原则：治理体系的六项原则（利益相关方价值、整体方法、动态性、治理与管理分离、按企业需求定制、端到端覆盖），以及框架本身的三项原则（基于概念模型、开放灵活、与主要标准对齐）。
+avoid: []
+prefer: {}
+broader:
+  - cobit
+related:
+  - governance-system
+  - design-factors
+  - focus-areas
+  - viable-system-model
+sources:
+  - https://www.isaca.org/resources/cobit
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - governance
+  - cobit

@@ -1,0 +1,27 @@
+id: algedonic-channel
+term: algedonic channel
+term_ru: алгедонический канал
+term_zh: 苦乐通道（algedonic channel）
+aliases:
+  - алгедонический канал
+  - algedonic signal
+definition: "Короткий канал эскалации в VSM: передаёт срочные сигналы тревоги
+  прямо в S5 мимо обычных управленческих фильтров и уровней рекурсии (например,
+  при критическом инциденте или срыве крупного проекта)."
+definition_en: A fast escalation channel in the VSM that bypasses normal filters
+  and recursions to carry urgent alarm signals directly to S5 (for example, a
+  critical operational incident or a derailing strategic project).
+definition_zh: VSM 中的快速升级通道，可绕过常规管理过滤层与递归层级，将紧急警报信号直接送达 S5（例如严重运维事故或重大项目偏离轨道）。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - vsm-system-5
+  - vsm-system-1
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

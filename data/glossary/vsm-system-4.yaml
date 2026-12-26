@@ -1,0 +1,27 @@
+id: vsm-system-4
+term: System 4 (S4)
+term_ru: система 4 (S4)
+term_zh: 系统 4（S4）
+aliases:
+  - S4
+  - System 4
+definition: "Подсистема разведки среды в VSM: сканирует внешнюю среду на предмет
+  угроз и возможностей, следит за технологиями и отвечает за связь с будущим
+  системы."
+definition_en: "The intelligence subsystem of the VSM: scans the external
+  environment for threats and opportunities, tracks emerging developments and
+  looks toward the system's future."
+definition_zh: VSM 中的情报与环境扫描子系统：扫描外部环境中的威胁与机遇，追踪新兴变化，面向系统未来进行研判。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - s3-s4-homeostat
+  - vsm-system-5
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

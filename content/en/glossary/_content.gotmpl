@@ -1,0 +1,18 @@
+{{- range $slug, $t := hugo.Data.glossary }}
+  {{- with $t.definition_en }}
+  {{- $aliases := slice }}
+  {{- range (or $t.aliases slice) }}{{ if not (findRE "[А-Яа-яЁё]" .) }}{{ $aliases = $aliases | append . }}{{ end }}{{ end }}
+  {{- $content := dict "mediaType" "text/markdown" "value" . }}
+  {{- $params := dict "glossary_id" $slug "term_alt" "" "aliases" $aliases "avoid" slice "prefer" dict "broader" $t.broader "related" $t.related "sources" $t.sources "topics" $t.topics }}
+  {{- $page := dict
+    "path" $slug
+    "kind" "page"
+    "title" $t.term
+    "summary" (. | plainify)
+    "description" (. | plainify)
+    "content" $content
+    "params" $params
+  }}
+  {{- $.AddPage $page }}
+  {{- end }}
+{{- end }}

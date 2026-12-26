@@ -1,0 +1,28 @@
+id: s3-s4-homeostat
+term: S3–S4 homeostat
+term_ru: гомеостат S3–S4
+term_zh: S3–S4 稳态器
+aliases:
+  - System 3–System 4 homeostat
+  - гомеостат S3-S4
+definition: Петля балансировки в VSM между «настоящим» (оперативный контроль S3)
+  и «будущим» (разведка среды и изменения S4), за которой следит S5. В IT
+  governance проявляется в стратегическом планировании и бюджетировании.
+definition_en: The VSM balancing loop between 'the present' (S3 operational
+  control) and 'the future' (S4 intelligence and change), overseen by S5. In IT
+  governance it shows up in strategic planning and budgeting.
+definition_zh: VSM 中在“现在”（S3 运行控制）与“未来”（S4 情报与变革）之间维持平衡的回路，由 S5 监督。在 IT 治理中通常体现为战略规划与预算制定。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - vsm-system-3
+  - vsm-system-4
+  - vsm-system-5
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

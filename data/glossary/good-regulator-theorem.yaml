@@ -1,0 +1,28 @@
+id: good-regulator-theorem
+term: good regulator theorem
+term_ru: теорема о хорошем регуляторе
+term_zh: 良好调节器定理
+aliases:
+  - Conant-Ashby theorem
+  - теорема Конанта — Эшби
+definition: "Теорема Роджера Конанта и У. Росса Эшби (1970): каждый хороший
+  регулятор системы должен быть моделью этой системы, содержащей её существенные
+  аспекты."
+definition_en: The 1970 theorem by Roger C. Conant and W. Ross Ashby stating
+  that every good regulator of a system must be a model of that system
+  containing its essential aspects.
+definition_zh: 罗杰·科南特（Roger C. Conant）与 W. Ross Ashby 于 1970
+  年提出的定理：任何系统的良好调节器都必须是该系统的模型，并包含其关键要素。
+avoid: []
+prefer: {}
+broader:
+  - management-cybernetics
+related:
+  - requisite-variety
+  - viable-system-model
+sources:
+  - https://en.wikipedia.org/wiki/Good_regulator
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

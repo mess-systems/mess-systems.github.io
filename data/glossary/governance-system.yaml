@@ -1,0 +1,29 @@
+id: governance-system
+term: governance system
+term_ru: система управления (governance system)
+term_zh: 治理体系（governance system）
+aliases:
+  - EGIT system
+  - IT governance system
+definition: Настроенная под конкретную компанию совокупность процессов,
+  организационных структур, информации, навыков, политик, культуры и технологий,
+  которая обеспечивает governance и management информации и технологий.
+definition_en: A tailored combination of processes, organizational structures,
+  information, skills, policies, culture and technology that together deliver
+  enterprise governance and management of I&T.
+definition_zh: 针对特定企业定制的流程、组织结构、信息、技能、政策、文化与技术组合，共同实现企业 I&T 的治理与管理。
+avoid: []
+prefer: {}
+broader:
+  - egit
+related:
+  - cobit
+  - governance-system-components
+  - cobit-principles
+  - design-factors
+sources:
+  - https://www.isaca.org/resources/cobit
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - governance
+  - cobit

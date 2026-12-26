@@ -1,0 +1,29 @@
+id: vsm-system-1
+term: System 1 (S1)
+term_ru: система 1 (S1)
+term_zh: 系统 1（S1）
+aliases:
+  - S1
+  - System 1
+definition: "Операционная подсистема VSM: подразделения и активности, которые
+  непосредственно выполняют назначение системы, вместе со своим локальным
+  управлением. Каждое подразделение S1 представляет собой вложенную
+  жизнеспособную систему."
+definition_en: "The operational subsystem of the VSM: the units that directly
+  implement the system's purpose, along with their local management. Each S1
+  unit is itself an embedded viable system."
+definition_zh: VSM 中的运行子系统：直接履行系统目标的各业务单元及其本地管理。每个 S1 单元本身都是一个嵌入的可行系统。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - recursion
+  - vsm-system-2
+  - vsm-system-3
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

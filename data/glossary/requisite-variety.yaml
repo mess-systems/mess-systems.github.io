@@ -1,0 +1,30 @@
+id: requisite-variety
+term: requisite variety
+term_ru: необходимое разнообразие
+term_zh: 必要多样性（requisite variety）
+aliases:
+  - Ashby's law
+  - law of requisite variety
+  - закон Эшби
+definition: "Закон необходимого разнообразия У. Росса Эшби: «только разнообразие
+  может поглотить разнообразие». Чтобы удерживать систему под контролем,
+  управляющий элемент должен располагать разнообразием состояний и реакций не
+  меньшим, чем управляемая система."
+definition_en: "W. Ross Ashby's law of requisite variety: 'only variety can
+  absorb variety'. To control a system, the controller must have at least as
+  much variety as the system being controlled."
+definition_zh: 阿什比（W. Ross Ashby）提出的基本定律：“唯有多样性才能吸收多样性”。控制要素所能产生的多样性必须至少不低于被控制系统的多样性。
+avoid: []
+prefer: {}
+broader:
+  - management-cybernetics
+related:
+  - viable-system-model
+  - viability
+  - good-regulator-theorem
+sources:
+  - https://en.wikipedia.org/wiki/Variety_(cybernetics)
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

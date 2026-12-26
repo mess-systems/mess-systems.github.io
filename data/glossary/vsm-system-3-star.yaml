@@ -1,0 +1,29 @@
+id: vsm-system-3-star
+term: System 3* (S3*)
+term_ru: система 3* (S3*)
+term_zh: 系统 3*（S3*）
+aliases:
+  - S3*
+  - System 3*
+  - System 3-star
+definition: "Канал независимого аудита и мониторинга в VSM: напрямую связывает
+  S3 с операциями S1 в обход локального руководства, чтобы проверять реальное
+  положение дел (в кейсе Acerta — внешний ИТ-аудит и учебные кризисы)."
+definition_en: "The audit and monitoring channel of the VSM: links S3 directly
+  to S1 operations, bypassing local management so S3 can verify what is actually
+  happening (in Acerta, external IT audits and crisis simulations)."
+definition_zh: VSM 中的独立审计与监测通道：将 S3 直接连接到 S1 运行现场，绕过本地管理层以核实真实情况（在 Acerta
+  案例中表现为外部 IT 审计和危机演练）。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - vsm-system-3
+  - vsm-system-1
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

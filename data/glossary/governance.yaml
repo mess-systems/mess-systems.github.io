@@ -1,0 +1,29 @@
+id: governance
+term: governance
+term_ru: governance
+term_zh: 治理（governance）
+aliases:
+  - corporate governance of I&T
+  - EDM
+definition: В COBIT — уровень оценки потребностей стейкхолдеров, задания
+  направления через приоритеты и решения и мониторинга выполнения и
+  соответствия. Обычно за governance отвечает совет директоров (домен EDM).
+definition_en: In COBIT, the discipline that evaluates stakeholder needs,
+  conditions and options, sets direction through prioritization and decision
+  making, and monitors performance and compliance against agreed objectives.
+  Usually the board's responsibility (EDM domain).
+definition_zh: 在 COBIT 中，治理指评估利益相关方需求、条件与选项，通过优先级排序与决策设定方向，并对照既定目标监控绩效与合规性。通常由董事会承担（EDM 域）。
+avoid: []
+prefer: {}
+broader:
+  - egit
+related:
+  - management
+  - governance-and-management-objectives
+  - vsm-system-5
+sources:
+  - https://www.isaca.org/resources/cobit
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - governance
+  - cobit

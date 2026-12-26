@@ -1,0 +1,28 @@
+id: vsm-system-5
+term: System 5 (S5)
+term_ru: система 5 (S5)
+term_zh: 系统 5（S5）
+aliases:
+  - S5
+  - System 5
+definition: "Высший уровень политики и идентичности в VSM: определяет ценности,
+  цель, общее направление и базовые правила системы, а также следит за балансом
+  S3–S4."
+definition_en: "The policy and identity level of the VSM: sets and maintains the
+  system's values, purpose and overall direction, and monitors the S3–S4
+  balance."
+definition_zh: VSM 中的政策与身份层级：建立并维护系统的价值观、宗旨与总体方向，并监督 S3–S4 之间的平衡。
+avoid: []
+prefer: {}
+broader:
+  - viable-system-model
+related:
+  - s3-s4-homeostat
+  - algedonic-channel
+  - governance
+sources:
+  - https://en.wikipedia.org/wiki/Viable_system_model
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+topics:
+  - cybernetics
+  - vsm

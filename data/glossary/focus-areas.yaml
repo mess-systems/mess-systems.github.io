@@ -1,0 +1,26 @@
+id: focus-areas
+term: focus areas
+term_ru: focus areas (фокусные области)
+term_zh: 重点领域（focus areas）
+aliases:
+  - COBIT focus areas
+  - фокусные области
+definition: Наборы базовых компонентов COBIT и их вариантов, собранные под
+  конкретную тему или контекст — например, малый и средний бизнес,
+  информационную безопасность, риски I&T или DevOps.
+definition_en: Collections of generic COBIT governance components and
+  context-specific variants addressing a particular topic or domain, such as
+  SMEs, information security, I&T risk or DevOps.
+definition_zh: 围绕特定主题或场景组合的 COBIT 通用组件及其变体集合，例如中小企业、信息安全、I&T 风险和 DevOps。
+avoid: []
+prefer: {}
+broader:
+  - cobit
+related:
+  - design-factors
+  - governance-system-components
+sources:
+  - https://www.isaca.org/resources/cobit
+topics:
+  - governance
+  - cobit

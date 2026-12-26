@@ -1,0 +1,38 @@
+id: governance-and-management-objectives
+term: governance and management objectives
+term_ru: цели governance и management
+term_zh: 治理与管理目标
+aliases:
+  - COBIT core model
+  - EDM
+  - APO
+  - BAI
+  - DSS
+  - MEA
+definition: "40 базовых целей COBIT, сгруппированных в пять доменов: EDM (5
+  целей governance), APO (14 — стратегия, архитектура, риски, данные), BAI (11 —
+  программы, требования, изменения, проекты), DSS (6 — эксплуатация, инциденты,
+  непрерывность) и MEA (4 — мониторинг, контроль, комплаенс, assurance)."
+definition_en: "COBIT's 40 core objectives grouped into five domains: EDM (5
+  governance objectives), APO (14 — strategy, architecture, risk, data), BAI (11
+  — programs, requirements, changes, projects), DSS (6 — operations, incidents,
+  continuity) and MEA (4 — monitoring, internal control, compliance,
+  assurance)."
+definition_zh: COBIT 的 40 项核心目标，分为五个域：EDM（5 项治理目标）、APO（14
+  项，涵盖战略、架构、风险与数据）、BAI（11 项，涵盖项目群、需求、变更与项目）、DSS（6 项，涵盖运维、事件与连续性）和 MEA（4
+  项，涵盖监控、内控、合规与鉴证）。
+avoid: []
+prefer: {}
+broader:
+  - cobit
+related:
+  - governance
+  - management
+  - goals-cascade
+  - design-factors
+sources:
+  - https://www.isaca.org/resources/cobit
+  - https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-updated-cobit-7-with-enhanced-assessment-model-and-modern-digital-platform
+topics:
+  - governance
+  - cobit

@@ -1,6 +1,6 @@
 {{- range $slug, $t := hugo.Data.glossary }}
   {{- $content := dict "mediaType" "text/markdown" "value" $t.definition }}
-  {{- $params := dict "glossary_id" $slug "term_ru" $t.term_ru "aliases" $t.aliases "avoid" $t.avoid "prefer" $t.prefer "broader" $t.broader "related" $t.related "sources" $t.sources "topics" $t.topics }}
+  {{- $params := dict "glossary_id" $slug "term_ru" $t.term_ru "term_alt" $t.term_ru "aliases" $t.aliases "avoid" $t.avoid "prefer" $t.prefer "broader" $t.broader "related" $t.related "sources" $t.sources "topics" $t.topics }}
   {{- $page := dict
     "path" $slug
     "kind" "page"

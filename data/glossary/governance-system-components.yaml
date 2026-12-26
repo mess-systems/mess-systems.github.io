@@ -1,0 +1,28 @@
+id: governance-system-components
+term: governance system components
+term_ru: компоненты системы управления
+term_zh: 治理体系组件
+aliases:
+  - components of the governance system
+  - seven components
+definition: "Семь типов взаимодействующих элементов, из которых COBIT собирает
+  систему управления: процессы; организационные структуры; информация; люди,
+  навыки и компетенции; принципы, политики и процедуры; культура, этика и
+  поведение; сервисы, инфраструктура и приложения."
+definition_en: "The seven interacting element types from which COBIT builds a
+  governance system: processes; organizational structures; information; people,
+  skills and competencies; principles, policies and procedures; culture, ethics
+  and behavior; and services, infrastructure and applications."
+definition_zh: COBIT 构建治理体系所用的七类相互作用要素：流程；组织结构；信息；人员、技能与能力；原则、政策与程序；文化、伦理与行为；服务、基础设施与应用。
+avoid: []
+prefer: {}
+broader:
+  - governance-system
+related:
+  - cobit
+  - governance-and-management-objectives
+sources:
+  - https://www.isaca.org/resources/cobit
+topics:
+  - governance
+  - cobit

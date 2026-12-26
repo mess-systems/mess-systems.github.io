@@ -3,7 +3,8 @@
   <p class="meta"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
   <h1>{{ .Title }}</h1>
   {{ $alts := slice }}
-  {{ if ne .Params.term_ru .Title }}{{ $alts = $alts | append .Params.term_ru }}{{ end }}
+  {{ $alt := or .Params.term_alt .Params.term_ru }}
+  {{ if and $alt (ne $alt .Title) }}{{ $alts = $alts | append $alt }}{{ end }}
   {{ range .Params.aliases }}{{ $alts = $alts | append . }}{{ end }}
   {{ with $alts }}<p class="meta">{{ i18n "glossary_aliases" }}: {{ delimit . ", " }}</p>{{ end }}
   {{ .Content }}

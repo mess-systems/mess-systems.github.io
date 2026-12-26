@@ -1,12 +1,37 @@
 -sm layer
+APO
+Ashby's law
+BAI
 CC
+COBIT
+COBIT 2019
+COBIT 5
+COBIT 7
+COBIT core model
+COBIT design factors
+COBIT focus areas
+COBIT principles
+Conant-Ashby theorem
+DSS
+DTEF
+Digital Trust Ecosystem Framework
+Digital Trust Ecosystem Framework \(DTEF\)
+EDM
+EGIT
+EGIT \(corporate governance of I&T\)
+EGIT system
+Enterprise Governance of Information and Technology
 Flash Attention
 FlashAttention
 GDN
 GGUF
 Gated DeltaNet
+I&T management
+IT governance
+IT governance system
 KV cache
 KV-кэш
+MEA
 MLA
 MTP
 MXFP4
@@ -20,31 +45,77 @@ PLE
 RPC
 RPC backend
 RPC-бэкенд
+S1
+S2
+S3
+S3\*
+S3–S4 homeostat
+S4
+S5
 SM version
+System 1
+System 1 \(S1\)
+System 2
+System 2 \(S2\)
+System 3
+System 3 \(S3\)
+System 3-star
+System 3\*
+System 3\* \(S3\*\)
+System 3–System 4 homeostat
+System 4
+System 4 \(S4\)
+System 5
+System 5 \(S5\)
 TTFT
 Tensor Cores
 UD
 Unsloth Dynamic
 Unsloth Dynamic GGUFs
+VSM
+Viable System Model
+algedonic channel
+algedonic signal
+components of the governance system
 compute capability
+corporate governance of I&T
 decode
 dense
 dense model
+design factors
+design factors \(факторы проектирования\)
 draft
 draft model
 drafter
+dynamic governance system
 dynamic quants
+end-to-end governance system
 engram
 expert cache
 expert offloading
 flash-attn
+focus areas
+focus areas \(фокусные области\)
 gated delta rule
 ggml-rpc-server
+goals cascade
+goals cascade \(каскад целей\)
+good regulator theorem
+governance
+governance and management objectives
+governance of IT
+governance of enterprise information and technology
+governance system
+governance system components
 key-value cache
+law of requisite variety
 layer split
 lazy loading
 lazy mode
 lazy-loading
+management
+management cybernetics
+managerial cybernetics
 memory map
 memory-mapped file
 microscaling FP4
@@ -66,34 +137,69 @@ prefill
 prompt processing
 quant
 quantization
+recursion
+recursive structure
+requisite variety
+seven components
+six principles for a governance system
 sm_70
 sparse MoE
 speculative decoding
 split-mode layer
 tensor core
 text generation
+three principles for a governance framework
 time to first token
 token generation
+transduction
+viability
+алгедонический канал
 время до первого токена
 выгрузка экспертов
 выгрузка экспертов в RAM
 генерация токенов
+гомеостат S3-S4
+гомеостат S3–S4
 динамические кванты Unsloth
+жизнеспособность
+закон Эшби
+каскад целей
 квант
 квантизация
 квантование
+компоненты системы управления
 кэш экспертов
 модели с открытыми весами
+модель жизнеспособной системы
+модель жизнеспособной системы \(VSM\)
+необходимое разнообразие
 обработка запроса
 обработка промпта
 открытые веса
 плотная модель
 предсказание нескольких токенов
+принципы COBIT
 разбиение по слоям
+рекурсивность
+рекурсия \(в VSM\)
+система 1 \(S1\)
+система 2 \(S2\)
+система 3 \(S3\)
+система 3\* \(S3\*\)
+система 4 \(S4\)
+система 5 \(S5\)
+система управления \(governance system\)
 смесь экспертов
 спекулятивное декодирование
 тензорные ядра
+теорема Конанта — Эшби
+теорема о хорошем регуляторе
+трансдукция
 узел NUMA
 узел памяти
+управленческая кибернетика
+факторы проектирования
+фокусные области
+цели governance и management
 черновая модель
 черновик

@@ -6,7 +6,8 @@
   <dl class="glossary-list">
     {{ range .Pages.ByTitle }}
     {{ $terms = $terms | append (partial "glossary/defined-term.html" .) }}
-    <dt id="{{ .Params.glossary_id }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if ne .Params.term_ru .Title }} <span class="meta">({{ .Params.term_ru }})</span>{{ end }}</dt>
+    {{ $alt := or .Params.term_alt .Params.term_ru }}
+    <dt id="{{ .Params.glossary_id }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if and $alt (ne $alt .Title) }} <span class="meta">({{ $alt }})</span>{{ end }}</dt>
     <dd>{{ .Content }}</dd>
     {{ end }}
   </dl>

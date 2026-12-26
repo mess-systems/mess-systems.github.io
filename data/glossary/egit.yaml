@@ -1,0 +1,34 @@
+id: egit
+term: EGIT
+term_ru: EGIT (corporate governance of I&T)
+term_zh: EGIT（企业信息与技术治理）
+aliases:
+  - Enterprise Governance of Information and Technology
+  - IT governance
+  - governance of IT
+  - governance of enterprise information and technology
+definition: Составная часть корпоративного управления, сосредоточенная на
+  информации и технологиях (I&T). Совет директоров и высшее руководство
+  выстраивают процессы, структуры и механизмы взаимодействия, чтобы бизнес и ИТ
+  согласованно создавали ценность и контролировали риски.
+definition_en: Enterprise Governance of Information and Technology — an integral
+  part of corporate governance focused on I&T. The board and executive
+  management oversee processes, structures and relational mechanisms so business
+  and IT stay aligned, create value and optimize risk.
+definition_zh: 企业信息与技术治理（Enterprise Governance of Information and
+  Technology），是公司治理的组成部分。董事会与高管层通过流程、组织结构和关系机制，使业务与 IT 保持协同、创造价值并优化风险。
+avoid: []
+prefer: {}
+broader: []
+related:
+  - cobit
+  - governance
+  - governance-system
+  - viable-system-model
+sources:
+  - https://www.isaca.org/resources/cobit
+  - https://scholarspace.manoa.hawaii.edu/bitstream/10125/50501/1/paper0614.pdf
+  - https://en.wikipedia.org/wiki/Corporate_governance_of_information_technology
+topics:
+  - governance
+  - cobit
