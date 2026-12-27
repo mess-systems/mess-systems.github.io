@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="go-links-scheme" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Staff links in mess.systems: the main path goes from the employee through vpn.mess.systems, the only public name, to the tiles portal intranet.collab.corp.svc.mess.systems inside the VPN and on to the service address; a link in an email or document, https://go.svc.mess.systems/help, redirects with 302 to the same service address; catalog/go.yaml is the single list of words with owners and supplies the targets.">
+<title>Staff links in mess.systems: main path through vpn.mess.systems and the tiles portal, and short links go.svc.mess.systems</title>
+<defs>
+<marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E5482D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E6E8EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="760" fill="#111418"/>
+<text x="48" y="62" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" font-weight="600" fill="#E6E8EB" text-anchor="start">Staff links in mess.systems</text>
+<text x="48" y="92" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="400" fill="#9AA4AF" text-anchor="start">Long internal names stay canonical; tiles and short links lead to them</text>
+<text x="48" y="140" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#9AA4AF" text-anchor="start">PUBLIC INTERNET</text>
+<text x="372" y="140" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#9AA4AF" text-anchor="start">INSIDE THE VPN</text>
+<line x1="344" y1="124" x2="344" y2="712" stroke="#9AA4AF" stroke-width="1.25" stroke-dasharray="5 5"/>
+<rect x="48" y="196" width="120" height="80" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="108" y="243" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="500" fill="#E6E8EB" text-anchor="middle">Employee</text>
+<rect x="208" y="196" width="112" height="80" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="264" y="232" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" font-weight="500" fill="#E6E8EB" text-anchor="middle">vpn.</text>
+<text x="264" y="252" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" font-weight="500" fill="#E6E8EB" text-anchor="middle">mess.systems</text>
+<rect x="372" y="186" width="380" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="392" y="216" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="start">Tiles portal</text>
+<text x="392" y="242" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" font-weight="400" fill="#E6E8EB" text-anchor="start">intranet.collab.corp.svc.</text>
+<text x="392" y="262" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" font-weight="400" fill="#E6E8EB" text-anchor="start">mess.systems</text>
+<rect x="832" y="186" width="320" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="852" y="216" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="start">Service, canonical address</text>
+<text x="852" y="242" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" font-weight="400" fill="#E6E8EB" text-anchor="start">service-desk.esm.corp.svc.</text>
+<text x="852" y="262" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" font-weight="400" fill="#E6E8EB" text-anchor="start">mess.systems</text>
+<path d="M168 236 L204 236" fill="none" stroke="#E5482D" stroke-width="2.25" marker-end="url(#ah-red)" stroke-linejoin="miter"/>
+<path d="M320 236 L368 236" fill="none" stroke="#E5482D" stroke-width="2.25" marker-end="url(#ah-red)" stroke-linejoin="miter"/>
+<path d="M752 236 L828 236" fill="none" stroke="#E5482D" stroke-width="2.25" marker-end="url(#ah-red)" stroke-linejoin="miter"/>
+<text x="790" y="222" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="500" fill="#E5482D" text-anchor="middle">tile</text>
+<text x="264" y="296" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#9AA4AF" text-anchor="middle">only public name</text>
+<text x="372" y="166" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="600" fill="#E5482D" text-anchor="start">Main path</text>
+<rect x="372" y="386" width="380" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="392" y="416" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="start">Link in an email or a document</text>
+<text x="392" y="444" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" font-weight="400" fill="#E6E8EB" text-anchor="start">https://go.svc.mess.systems/help</text>
+<text x="392" y="466" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#9AA4AF" text-anchor="start">HTTPS only, resolved only inside the VPN</text>
+<path d="M752 436 L992 436 L992 290" fill="none" stroke="#E6E8EB" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="miter"/>
+<text x="872" y="424" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" font-weight="500" fill="#E6E8EB" text-anchor="middle">302</text>
+<rect x="372" y="566" width="380" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="392" y="596" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" font-weight="500" fill="#E6E8EB" text-anchor="start">catalog/go.yaml</text>
+<text x="392" y="622" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" font-weight="400" fill="#9AA4AF" text-anchor="start">single list of words with owners</text>
+<text x="392" y="644" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" font-weight="400" fill="#9AA4AF" text-anchor="start">help, wiki, mail: each word has an owner</text>
+<text x="392" y="664" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" font-weight="400" fill="#9AA4AF" text-anchor="start">changes reviewed in Git</text>
+<path d="M562 566 L562 490" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah)" stroke-linejoin="miter"/>
+<text x="576" y="532" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#9AA4AF" text-anchor="start">targets</text>
+<rect x="832" y="566" width="320" height="122" rx="8" fill="#111418" stroke="#9AA4AF" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="848" y="592" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600" fill="#E6E8EB" text-anchor="start">Bare go/help: deferred pilot</text>
+<text x="848" y="614" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#9AA4AF" text-anchor="start">outside the standard for now</text>
+<text x="848" y="636" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#E6E8EB" text-anchor="start">1. Browser: address or search?</text>
+<text x="848" y="654" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#E6E8EB" text-anchor="start">2. DNS: which search suffix?</text>
+<text x="848" y="672" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#E6E8EB" text-anchor="start">3. http://go/help: no public certificate</text>
+<line x1="48" y1="724" x2="84" y2="724" stroke="#E5482D" stroke-width="2.25"/>
+<text x="92" y="729" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#9AA4AF" text-anchor="start">Main path: tiles</text>
+<line x1="230" y1="724" x2="266" y2="724" stroke="#E6E8EB" stroke-width="1.5"/>
+<text x="274" y="729" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#9AA4AF" text-anchor="start">Short link for email and documents</text>
+<line x1="520" y1="724" x2="556" y2="724" stroke="#E6E8EB" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="564" y="729" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="400" fill="#9AA4AF" text-anchor="start">Targets come from catalog/go.yaml</text>
+<g transform="translate(1120 700) scale(0.875)"><rect width="32" height="32" rx="7" fill="#E6E8EB"/><path d="M6.9 21V14.3A3.1 3.1 0 0 1 13.1 14.3V21M13.1 14.3A3.1 3.1 0 0 1 19.3 14.3V21" stroke="#111418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.3" cy="20.2" r="2.3" fill="#E5482D"/></g>
+</svg>
