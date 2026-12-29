@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Planned setup: OCC-4B as a local subagent in Mess Harness">
+<title>Planned setup: OCC-4B as a local subagent in Mess Harness</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="700" fill="#FAF9F6"/>
+<text x="44" y="64" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="32" font-weight="600" text-anchor="start" fill="#1F2328">OCC-4B as a local subagent</text>
+<text x="44" y="98" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#1F2328">Planned setup in Mess Harness</text>
+<text x="1156" y="64" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="36" font-weight="700" text-anchor="end" fill="#1F2328">m.</text>
+<rect x="264" y="128" width="892" height="528" rx="10" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="292" y="168" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="start" fill="#1F2328">Company infrastructure</text>
+<rect x="44" y="198" width="176" height="140" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+<text x="132" y="260" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#1F2328">Employee</text>
+<text x="132" y="294" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#1F2328">Question</text>
+<rect x="304" y="198" width="276" height="140" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+<text x="442" y="252" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#1F2328">Main agent</text>
+<text x="442" y="290" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="middle" fill="#1F2328">Mess Harness</text>
+<rect x="844" y="198" width="276" height="140" rx="8" fill="#FAF9F6" stroke="#E5482D" stroke-width="3"/>
+<text x="982" y="244" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#1F2328">OCC-4B subagent</text>
+<text x="982" y="280" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="middle" fill="#1F2328">llama.cpp Q8_0</text>
+<text x="982" y="310" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="middle" fill="#1F2328">Tesla V100 16 GB</text>
+<path d="M220 268 H302" fill="none" stroke="#1F2328" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M580 238 H842" fill="none" stroke="#1F2328" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="711" y="222" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="middle" fill="#1F2328">Delegate task</text>
+<path d="M844 302 H582" fill="none" stroke="#1F2328" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="711" y="332" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="middle" fill="#1F2328">Results + sources</text>
+<rect x="844" y="496" width="276" height="126" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+<text x="982" y="550" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#1F2328">Documents and code</text>
+<text x="982" y="586" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="middle" fill="#1F2328">Local files</text>
+<rect x="304" y="496" width="380" height="126" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+<text x="494" y="550" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#1F2328">OR-Tools</text>
+<text x="494" y="586" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="middle" fill="#1F2328">Optimization solver</text>
+<path d="M900 338 V386 H494 V494" fill="none" stroke="#1F2328" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1060 338 V494" fill="none" stroke="#1F2328" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="697" y="374" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="middle" fill="#1F2328">Write a solver program</text>
+<text x="1040" y="468" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="400" text-anchor="end" fill="#1F2328">Search and read</text>
+</svg>
