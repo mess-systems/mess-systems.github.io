@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-label="Simplified map of the DeepSeek Harness repository">
+<title>DeepSeek Harness repository map</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#59636E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1400" height="760" fill="#FAF9F6"/>
+<text x="48" y="62" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" font-weight="600" fill="#1F2328">DeepSeek Harness repository map</text>
+<text x="48" y="92" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#59636E">Simplified overview: vendored Cordis, plugin packages and launch points</text>
+<rect x="48" y="300" width="250" height="150" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="173.0" y="333.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#59636E" text-anchor="middle">VENDORED</text>
+<text x="173.0" y="357.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1F2328" text-anchor="middle">vendor/cordis</text>
+<text x="173.0" y="381.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">@deepseek-ai/cordis</text>
+<text x="173.0" y="405.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">plus loader, hmr and</text>
+<text x="173.0" y="429.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">other Cordis libraries</text>
+<rect x="400" y="300" width="250" height="150" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="525.0" y="333.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#59636E" text-anchor="middle">CORE PLUGINS</text>
+<text x="525.0" y="357.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1F2328" text-anchor="middle">packages/core</text>
+<text x="525.0" y="381.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">agent-loop, tools,</text>
+<text x="525.0" y="405.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">session, scope</text>
+<text x="525.0" y="429.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">the loop is a plugin too</text>
+<rect x="740" y="140" width="300" height="480" rx="12" fill="none" stroke="#59636E" stroke-width="1.25" stroke-dasharray="6 5"/>
+<text x="760" y="170" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#59636E">OTHER PLUGIN GROUPS</text>
+<rect x="770" y="190" width="240" height="46" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="890.0" y="219.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">llm, session</text>
+<rect x="770" y="250" width="240" height="46" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="890.0" y="279.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">shell, fs, sandbox</text>
+<rect x="770" y="310" width="240" height="46" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="890.0" y="339.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">skill, mcp</text>
+<rect x="770" y="370" width="240" height="46" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="890.0" y="399.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">credentials</text>
+<rect x="770" y="430" width="240" height="46" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="890.0" y="459.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">interaction</text>
+<rect x="770" y="490" width="240" height="46" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="890.0" y="519.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">client (web UI)</text>
+<rect x="770" y="550" width="240" height="46" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="890.0" y="579.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">bundle, boot</text>
+<rect x="1110" y="140" width="242" height="480" rx="12" fill="none" stroke="#59636E" stroke-width="1.25" stroke-dasharray="6 5"/>
+<text x="1130" y="170" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#59636E">APPS</text>
+<rect x="1136" y="200" width="190" height="100" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="1231.0" y="244.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">apps/cli</text>
+<text x="1231.0" y="268.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">dsh command</text>
+<rect x="1136" y="335" width="190" height="100" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="1231.0" y="379.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">apps/web</text>
+<text x="1231.0" y="403.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">web UI</text>
+<rect x="1136" y="470" width="190" height="100" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="1231.0" y="514.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">apps/desktop</text>
+<text x="1231.0" y="538.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">Electron</text>
+<path d="M298 375 L400 375" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<path d="M650 375 L770 375" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="48" y="690" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="15" fill="#59636E" text-anchor="start">Also in the repository: python/ (Python SDK), native/ (native addons)</text>
+<g transform="translate(1324 708) scale(0.875)"><rect width="32" height="32" rx="7" fill="#1F2328"/><path d="M6.9 21V14.3A3.1 3.1 0 0 1 13.1 14.3V21M13.1 14.3A3.1 3.1 0 0 1 19.3 14.3V21" stroke="#FAF9F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.3" cy="20.2" r="2.3" fill="#E5482D"/></g>
+</svg>

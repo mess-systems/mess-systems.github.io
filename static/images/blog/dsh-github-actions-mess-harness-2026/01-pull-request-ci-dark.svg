@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-label="Pull request CI jobs in upstream DeepSeek Harness">
+<title>Pull request CI in upstream DeepSeek Harness</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E6E8EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9AA4AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1400" height="820" fill="#111418"/>
+<text x="48" y="62" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" font-weight="600" fill="#E6E8EB">Pull request CI in upstream DeepSeek Harness</text>
+<text x="48" y="92" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#9AA4AF">Jobs of ci.yml on a pull request, as defined in the workflow file</text>
+<rect x="48" y="360" width="200" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="148.0" y="416.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Pull request</text>
+<rect x="330" y="150" width="280" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="470.0" y="194.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">node 24 / static</text>
+<text x="470.0" y="218.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">check:ci:static</text>
+<path d="M248 410 L290 410 L290 200 L330 200" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="330" y="300" width="280" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="470.0" y="344.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">node 24 / coverage 1-2</text>
+<text x="470.0" y="368.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">two shards</text>
+<path d="M248 410 L290 410 L290 350 L330 350" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="330" y="450" width="280" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="470.0" y="494.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">node 24 / lint</text>
+<text x="470.0" y="518.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">typecheck + lint</text>
+<path d="M248 410 L290 410 L290 500 L330 500" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="330" y="600" width="280" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="470.0" y="644.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">node 24 / build</text>
+<text x="470.0" y="668.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">check:ci:build</text>
+<path d="M248 410 L290 410 L290 650 L330 650" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="720" y="150" width="290" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="865.0" y="194.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">node 24 / snapshots</text>
+<text x="865.0" y="218.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">and artifacts</text>
+<path d="M610 650 L665 650 L665 200 L720 200" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="720" y="300" width="290" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="865.0" y="344.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">node 24 / web snapshots</text>
+<text x="865.0" y="368.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">two shards</text>
+<path d="M610 650 L665 650 L665 350 L720 350" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="720" y="450" width="290" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="865.0" y="494.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">node 24 / benchmarks</text>
+<text x="865.0" y="518.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">two shards</text>
+<path d="M610 650 L665 650 L665 500 L720 500" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="720" y="600" width="290" height="100" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="865.0" y="644.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">node 24 / typecheck</text>
+<text x="865.0" y="668.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">other TypeScript major</text>
+<path d="M610 650 L720 650" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="1110" y="330" width="242" height="160" rx="8" fill="#111418" stroke="#E5482D" stroke-width="2.2"/>
+<text x="1231.0" y="380.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">all checks passed</text>
+<text x="1231.0" y="404.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">fails if a needed job</text>
+<text x="1231.0" y="428.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">failed, was cancelled</text>
+<text x="1231.0" y="452.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">or was skipped</text>
+<path d="M1010 200 L1060 200 L1060 410 L1110 410" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<path d="M1010 350 L1060 350 L1060 410 L1110 410" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<path d="M1010 500 L1060 500 L1060 410 L1110 410" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<path d="M1010 650 L1060 650 L1060 410 L1110 410" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<path d="M470 150 L470 125 L1231 125 L1231 330" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<text x="48" y="790" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#9AA4AF" text-anchor="start">Also required: publisher-isolated (Linux, macOS) and node-compat (Node 24.22.3, Node 26). Coverage report runs after the coverage shards.</text>
+<g transform="translate(1324 768) scale(0.875)"><rect width="32" height="32" rx="7" fill="#E6E8EB"/><path d="M6.9 21V14.3A3.1 3.1 0 0 1 13.1 14.3V21M13.1 14.3A3.1 3.1 0 0 1 19.3 14.3V21" stroke="#111418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.3" cy="20.2" r="2.3" fill="#E5482D"/></g>
+</svg>

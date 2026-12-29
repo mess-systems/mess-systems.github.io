@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-label="Mess Harness CI plan for upstream workflows">
+<title>Mess Harness CI plan</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#59636E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1400" height="800" fill="#FAF9F6"/>
+<text x="48" y="62" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" font-weight="600" fill="#1F2328">Mess Harness CI plan</text>
+<text x="48" y="92" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#59636E">Decision: keep only an adapted ci.yml; remove the other upstream workflows</text>
+<rect x="48" y="320" width="300" height="160" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="198.0" y="382.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1F2328" text-anchor="middle">Upstream workflows</text>
+<text x="198.0" y="406.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">44 files</text>
+<text x="198.0" y="430.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">.github/workflows/</text>
+<path d="M348 370 L470 370 L470 230 L560 230" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<path d="M348 430 L470 430 L470 560 L560 560" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="560" y="140" width="380" height="180" rx="8" fill="#FAF9F6" stroke="#E5482D" stroke-width="2.2"/>
+<text x="750.0" y="200.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1F2328" text-anchor="middle">Adapted ci.yml</text>
+<text x="750.0" y="224.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">standard GitHub-hosted runners</text>
+<text x="750.0" y="248.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">pull requests and pushes to main</text>
+<text x="750.0" y="272.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">no publishing, no bots</text>
+<rect x="560" y="400" width="560" height="320" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="590" y="440" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#59636E" text-anchor="start">REMOVE: 43 WORKFLOWS</text>
+<text x="590" y="486" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#59636E" text-anchor="start">ci-master, ci-windows, ci-python, ci-standby</text>
+<text x="590" y="530" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#59636E" text-anchor="start">e2e, sandbox and other test workflows</text>
+<text x="590" y="574" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#59636E" text-anchor="start">review, approval and issue bots</text>
+<text x="590" y="618" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#59636E" text-anchor="start">Cloudflare previews, plugin compatibility</text>
+<text x="590" y="662" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#59636E" text-anchor="start">npm, PyPI and Desktop releases</text>
+<text x="48" y="770" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="15" fill="#59636E" text-anchor="start">Actions stay disabled until the cleanup pull request is merged.</text>
+<g transform="translate(1324 748) scale(0.875)"><rect width="32" height="32" rx="7" fill="#1F2328"/><path d="M6.9 21V14.3A3.1 3.1 0 0 1 13.1 14.3V21M13.1 14.3A3.1 3.1 0 0 1 19.3 14.3V21" stroke="#FAF9F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.3" cy="20.2" r="2.3" fill="#E5482D"/></g>
+</svg>

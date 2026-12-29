@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-label="Release pipeline in upstream DeepSeek Harness">
+<title>Release pipeline in upstream DeepSeek Harness</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#E6E8EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9AA4AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1400" height="900" fill="#111418"/>
+<text x="48" y="62" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" font-weight="600" fill="#E6E8EB">Release pipeline in upstream DeepSeek Harness</text>
+<text x="48" y="92" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#9AA4AF">Manual release workflows and the separate Desktop publication path</text>
+<rect x="48" y="170" width="250" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="173.0" y="207.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Manual dispatch</text>
+<text x="173.0" y="231.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">on dsh-v* tag</text>
+<text x="173.0" y="255.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">release-publish.yml</text>
+<path d="M298 225 L380 225" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="380" y="170" width="250" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="505.0" y="207.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">CUA helpers</text>
+<text x="505.0" y="231.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">macOS and Windows</text>
+<text x="505.0" y="255.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">build and sign</text>
+<path d="M630 225 L710 225" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="710" y="170" width="290" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="855.0" y="207.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Build, pack, verify</text>
+<text x="855.0" y="231.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">npm packages and</text>
+<text x="855.0" y="255.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">install check</text>
+<path d="M1000 225 L1080 225" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="1080" y="170" width="272" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="1216.0" y="207.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">npm</text>
+<text x="1216.0" y="231.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">npm-publish</text>
+<text x="1216.0" y="255.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">environment</text>
+<path d="M173 280 L173 420 L380 420" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="380" y="365" width="250" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="505.0" y="402.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Python release</text>
+<text x="505.0" y="426.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">python-release.yml</text>
+<text x="505.0" y="450.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">OIDC</text>
+<path d="M630 420 L710 420" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="710" y="365" width="290" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="855.0" y="414.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">PyPI</text>
+<text x="855.0" y="438.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">runtime, then SDK</text>
+<path d="M173 420 L173 600 L380 600" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="380" y="545" width="250" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="505.0" y="594.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Docs</text>
+<text x="505.0" y="618.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">docs-pages.yml</text>
+<path d="M630 600 L710 600" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="710" y="545" width="290" height="110" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="855.0" y="606.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">GitHub Pages</text>
+<text x="185" y="350" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#9AA4AF" text-anchor="start">optional</text>
+<text x="185" y="530" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#9AA4AF" text-anchor="start">optional</text>
+<rect x="48" y="690" width="1304" height="140" rx="12" fill="none" stroke="#9AA4AF" stroke-width="1.25" stroke-dasharray="6 5"/>
+<text x="68" y="720" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#9AA4AF">DESKTOP, SEPARATE MANUAL WORKFLOWS</text>
+<rect x="80" y="735" width="250" height="76" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="205.0" y="767.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Desktop package</text>
+<text x="205.0" y="791.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#9AA4AF" text-anchor="middle">per platform</text>
+<path d="M330 773 L420 773" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="420" y="735" width="270" height="76" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="555.0" y="779.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Verify retained build</text>
+<path d="M690 773 L780 773" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="780" y="735" width="270" height="76" rx="8" fill="#111418" stroke="#E5482D" stroke-width="2.2"/>
+<text x="915.0" y="779.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Approval environment</text>
+<path d="M1050 773 L1130 773" fill="none" stroke="#E6E8EB" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#ah)"/>
+<rect x="1130" y="735" width="200" height="76" rx="8" fill="#111418" stroke="#E6E8EB" stroke-width="1.25"/>
+<text x="1230.0" y="767.0" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#E6E8EB" text-anchor="middle">Update feed</text>
+<text x="1230.0" y="791.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#E6E8EB" text-anchor="middle">stable, develop, nightly</text>
+<g transform="translate(1324 848) scale(0.875)"><rect width="32" height="32" rx="7" fill="#E6E8EB"/><path d="M6.9 21V14.3A3.1 3.1 0 0 1 13.1 14.3V21M13.1 14.3A3.1 3.1 0 0 1 19.3 14.3V21" stroke="#111418" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.3" cy="20.2" r="2.3" fill="#E5482D"/></g>
+</svg>
