@@ -112,6 +112,12 @@ Actions остаются выключенными, пока pull request с эт
 
 В корне форка есть ещё [`.gitlab-ci.yml`](https://github.com/mess-systems/mess-harness/blob/e67dc4c970979aaea31f2ae5b709ebd6f5656538/.gitlab-ci.yml) из upstream. Он запускается только на тегах `python-v*` и собирает Python SDK.
 
+## Проверка модели, дообученной под DSH
+
+*Обновлено 30 декабря 2026.*
+
+CI проверяет код самого harness, а поведение модели внутри него нужно проверять на задачах. Для [адаптера Qwen4-35B-A3B под DSH](https://huggingface.co/harness-hub/Qwen4-35B-A3B-dsh-adapted) от harness-hub это сделали на Terminal-Bench 2.1 и SWE-bench Pro, сравнивая адаптер с базовой моделью в одной и той же версии DSH. Мы планируем пилот, в котором дадим базовой модели и адаптеру одинаковые задачи в DSH. Затем мы хотим взять этот рецепт за образец для адаптера под Mess Harness. Подробнее — в разделе [«Адаптер модели под DeepSeek Harness»](https://mess.systems/ru/blog/mess-harness-corporate-harness-2026/#dsh-adapter) третьей статьи.
+
 ## Будущие сборки Linux
 
 По [`docs/mess-harness/CHANGES.md`](https://github.com/mess-systems/mess-harness/blob/e67dc4c970979aaea31f2ae5b709ebd6f5656538/docs/mess-harness/CHANGES.md) уже есть локальная сборка неподписанного AppImage для Linux x64. Оставшаяся часть — обычные пакеты для дистрибутивов, свой канал обновлений, подпись сборок — ведётся в [issue #1 про Linux Desktop](https://github.com/mess-systems/mess-harness/issues/1). До публикации любого артефакта нужно заменить или отключить автообновление Desktop из upstream, которое ходит на `download.deepseek.com` ([`docs/mess-harness/TELEMETRY-AUDIT.md`](https://github.com/mess-systems/mess-harness/blob/e67dc4c970979aaea31f2ae5b709ebd6f5656538/docs/mess-harness/TELEMETRY-AUDIT.md)).

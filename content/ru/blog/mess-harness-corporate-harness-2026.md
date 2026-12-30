@@ -145,6 +145,39 @@ export const inject = ['tools', 'connection', 'workingDirectory', 'skills', 'age
 
 Отдельно ведётся Linux Desktop ([issue #1](https://github.com/mess-systems/mess-harness/issues/1)). Ещё одно направление — показывать модели [linked-workspace](https://github.com/mess-systems/linked-workspace) прямо внутри harness.
 
+## Адаптер модели под DeepSeek Harness {#dsh-adapter}
+
+*Обновлено 30 декабря 2026.*
+
+Я нашёл на Hugging Face [адаптер Qwen4-35B-A3B-dsh-adapted](https://huggingface.co/harness-hub/Qwen4-35B-A3B-dsh-adapted) от [harness-hub](https://huggingface.co/harness-hub), опубликованный 25 декабря 2026 года под лицензией Apache-2.0. Это LoRA для [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), дообученная работать внутри DeepSeek Harness версии `dsh 0.2.2-rc.1`. У harness-hub есть отдельные адаптеры и для других harness: [OpenCode](https://huggingface.co/harness-hub/Qwen4-35B-A3B-opencode-adapted), [pi](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted), [Codex](https://huggingface.co/harness-hub/Inkling-2-Mini-codex-adapted), [Hermes Agent](https://huggingface.co/harness-hub/Qwen4-35B-A3B-hermes-adapted) и [omp](https://huggingface.co/harness-hub/Qwen4-35B-A3B-omp-adapted).
+
+Адаптер обучали с помощью [AsyncGRPO](https://huggingface.co/docs/trl/main/en/async_grpo_trainer) из TRL на 447 задачах из подмножества `hard` набора [UltraTerminal](https://huggingface.co/datasets/harness-hub/UltraTerminal). Каждая задача выполнялась внутри DSH на трёх уровнях reasoning: `low`, `high` и `xhigh`. Один адаптер обучили сразу для всех трёх уровней. Основная награда — результат проверки задачи, 0 или 1. Если задача решена, модель получала штраф за длину ответа с отдельным масштабом для каждого уровня reasoning и бонус за меньшее число вызовов инструментов. Обучение шло на 4× NVIDIA B300.
+
+По [карточке модели](https://huggingface.co/harness-hub/Qwen4-35B-A3B-dsh-adapted), внутри DSH модель с адаптером тратит на решённую попытку на 33–41% меньше выходных токенов на уровнях `low` и `high` и примерно на 10% меньше на `xhigh`. Вызовов инструментов на решённую попытку стало на 11–24% меньше. Точность без ограничения числа токенов изменилась в пределах от −7,3 до +3,3 процентного пункта:
+
+| Benchmark | Уровень reasoning | Точность: базовая модель → адаптер | Разница, п. п. |
+|---|---|---|---|
+| SWE-bench Pro (hard 51) | `low` | 81,3% → 74,0% | −7,3 |
+| SWE-bench Pro (hard 51) | `high` | 76,0% → 79,3% | +3,3 |
+| SWE-bench Pro (hard 51) | `xhigh` | 77,3% → 80,7% | +3,3 |
+| Terminal-Bench 2.1 | `low` | 71,5% → 69,3% | −2,1 |
+| Terminal-Bench 2.1 | `high` | 73,2% → 69,0% | −4,2 |
+| Terminal-Bench 2.1 | `xhigh` | 73,9% → 67,8% | −6,1 |
+
+В двух случаях 95-процентный доверительный интервал разницы целиком ниже нуля: SWE-bench Pro на `low` и Terminal-Bench 2.1 на `xhigh`. В остальных четырёх интервал включает ноль. На Terminal-Bench 2.1 точность снизилась на всех трёх уровнях. В карточке сравниваются и контрольные точки обучения: поздние точки экономят больше токенов за счёт большей потери точности. Опубликована контрольная точка на шаге 100 из 150.
+
+При ограниченном бюджете адаптер успевает решить больше задач. На сложном подмножестве SWE-bench Pro при 30 тысячах выходных токенов на попытку адаптер решил 29%, 30% и 9% попыток на `low`, `high` и `xhigh`, а базовая модель — 9%, 4% и 1%.
+
+Все замеры сделаны в BF16 на [vLLM](https://github.com/vllm-project/vllm). Для [llama.cpp](https://github.com/ggml-org/llama.cpp) есть [GGUF-версия](https://huggingface.co/harness-hub/Qwen4-35B-A3B-dsh-adapted-GGUF), но её через llama.cpp не проверяли, и в её карточке предупреждают, что квантование может изменить результаты.
+
+Эта работа напомнила мне наш [эксперимент с LLM и OR-Tools](https://mess.systems/ru/blog/llm-or-tools-logistics-2026/). Там в 49 из 54 попыток первого запуска модель deepseek-v4-pro израсходовала весь лимит в 4096 токенов на reasoning и не завершила ответ. При обучении адаптера для DSH эту проблему решают через награду: за решённую задачу модель получает штраф, который растёт с числом выходных токенов, и учится решать задачи короче. Этот адаптер обучали на задачах UltraTerminal, а проверяли на Terminal-Bench 2.1 и SWE-bench Pro.
+
+Мне этот пример интересен как ещё один довод за собственный корпоративный форк DSH или свой harness. Компания поддерживает фиксированный набор инструментов, системных инструкций и правил для сотрудников, и под этот набор можно дообучить модель. Эффект при этом можно измерить в токенах, вызовах инструментов и точности.
+
+Мы хотим провести пилот. Qwen4 у нас уже работает как локальная модель. Мы дадим базовой модели и адаптеру одинаковые задачи в DSH и сравним число токенов и время на решённую задачу, а также точность. Это пока план, своих результатов у нас нет.
+
+Тот же рецепт я хочу взять за образец для Mess Harness. Адаптер harness-hub обучали в `dsh 0.2.2-rc.1`, а наш форк уже на `0.4.0-alpha.1` и добавляет свои инструменты. Для собственного адаптера нужны задачи, которые можно проверить автоматически, запуск этих задач внутри Mess Harness и награда за решённую задачу со штрафом за длинный ответ. Я бы проверял такой адаптер на отдельных задачах в сравнении с базовой моделью, чтобы видеть, сколько точности он теряет ради экономии токенов.
+
 ## Что получается
 
 Компания берёт открытый harness, выключает ненужное одной строкой конфигурации, добавляет свои плагины для секретов и Skills и отдаёт сборку на проверку своей службе безопасности. Mess Harness показывает такой harness для сотрудников, а skills-registry — управление Skills в компании. Код обоих проектов открыт: [mess-systems/mess-harness](https://github.com/mess-systems/mess-harness) и [mess-systems/skills-registry](https://github.com/mess-systems/skills-registry).
