@@ -9,11 +9,11 @@
   </defs>
   <rect width="1400" height="760" fill="#FAF9F6"/>
   <text x="40" y="52" font-size="26" font-weight="600" fill="#1F2328">mess.systems | Work coordination</text>
-  <text x="40" y="80" font-size="16" fill="#1F2328">One board, a coordinator, four worker slots, two independent reviews, one owner inbox</text>
+  <text x="40" y="80" font-size="16" fill="#1F2328">One board, a coordinator, four workers, two independent reviews, one owner inbox</text>
 
   <!-- Owner -->
   <rect x="470" y="110" width="460" height="96" rx="6" fill="#FAF9F6" stroke="#E5482D" stroke-width="2.5"/>
-  <text x="700" y="146" font-size="20" font-weight="600" text-anchor="middle" fill="#1F2328">Pavel · owner</text>
+  <text x="700" y="146" font-size="20" font-weight="600" text-anchor="middle" fill="#1F2328">Owner</text>
   <text x="700" y="174" font-size="15" text-anchor="middle" fill="#1F2328">Needs me: Decision, Blocked, Review</text>
   <text x="700" y="194" font-size="15" text-anchor="middle" fill="#1F2328">accepts work, approves exact versions</text>
 
@@ -34,22 +34,22 @@
 
   <!-- Slots -->
   <rect x="580" y="236" width="300" height="250" rx="6" fill="none" stroke="#1F2328" stroke-width="1" stroke-dasharray="6 5"/>
-  <text x="596" y="226" font-size="15" fill="#1F2328">Worker slots · claim through the registry</text>
+  <text x="596" y="226" font-size="15" fill="#1F2328">Workers · claim through the registry</text>
 
   <rect x="596" y="250" width="268" height="52" rx="5" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
-  <text x="610" y="272" font-size="15" font-weight="600" fill="#1F2328">A · Codex</text>
+  <text x="610" y="272" font-size="15" font-weight="600" fill="#1F2328">Codex · Portal</text>
   <text x="610" y="292" font-size="14" fill="#1F2328">Portal epics</text>
 
   <rect x="596" y="308" width="268" height="52" rx="5" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
-  <text x="610" y="330" font-size="15" font-weight="600" fill="#1F2328">B · Codex</text>
+  <text x="610" y="330" font-size="15" font-weight="600" fill="#1F2328">Codex · app-factory</text>
   <text x="610" y="350" font-size="14" fill="#1F2328">app-factory epics</text>
 
   <rect x="596" y="366" width="268" height="52" rx="5" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
-  <text x="610" y="388" font-size="15" font-weight="600" fill="#1F2328">C · Mistral Vibe</text>
+  <text x="610" y="388" font-size="15" font-weight="600" fill="#1F2328">Mistral Vibe</text>
   <text x="610" y="408" font-size="14" fill="#1F2328">linked-workspace</text>
 
   <rect x="596" y="424" width="268" height="52" rx="5" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
-  <text x="610" y="446" font-size="15" font-weight="600" fill="#1F2328">D · Qwen Code</text>
+  <text x="610" y="446" font-size="15" font-weight="600" fill="#1F2328">Qwen Code</text>
   <text x="610" y="466" font-size="14" fill="#1F2328">small fixes and tests</text>
 
   <line x1="510" y1="340" x2="576" y2="340" stroke="#1F2328" stroke-width="1.8" marker-end="url(#arr)"/>
