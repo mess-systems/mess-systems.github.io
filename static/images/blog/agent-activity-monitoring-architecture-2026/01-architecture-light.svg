@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="agent-activity-monitoring" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-label="Approximate architecture for monitoring coding-agent activity">
+<title>Agent activity monitoring: approximate architecture</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1F2328" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1400" height="880" fill="#FAF9F6"/>
+<text x="48" y="62" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="30" font-weight="600" fill="#1F2328">Agent activity monitoring: approximate architecture</text>
+<text x="48" y="92" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" fill="#59636E">What coding agents did and how, collected from hooks, rules and the operating system into one self-hosted store</text>
+
+<!-- developer machine -->
+<rect x="40" y="140" width="640" height="580" rx="12" fill="none" stroke="#59636E" stroke-width="1.25" stroke-dasharray="6 5"/>
+<text x="60" y="170" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#59636E">DEVELOPER MACHINE OR SANDBOX</text>
+
+<!-- agents -->
+<rect x="64" y="330" width="200" height="200" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="164" y="372" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="18" font-weight="600" fill="#1F2328" text-anchor="middle">Coding agents</text>
+<text x="164" y="404" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">Mess Harness</text>
+<text x="164" y="428" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328" text-anchor="middle">Claude Code, Codex,</text>
+<text x="164" y="448" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328" text-anchor="middle">OpenCode, Cursor</text>
+<text x="164" y="484" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">act with the</text>
+<text x="164" y="502" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" fill="#59636E" text-anchor="middle">employee's rights</text>
+
+<!-- layer boxes -->
+<rect x="360" y="196" width="290" height="110" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="380" y="226" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#59636E">1 · TRACES</text>
+<text x="380" y="252" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1F2328">Hooks and tracing</text>
+<text x="380" y="276" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328">Langfuse plugins, harness tracing</text>
+
+<rect x="360" y="376" width="290" height="110" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="380" y="406" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#59636E">2 · RULES</text>
+<text x="380" y="432" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1F2328">Rule checks</text>
+<text x="380" y="456" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328">Numbat or Agentmetry</text>
+
+<rect x="360" y="556" width="290" height="110" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="380" y="586" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#59636E">3 · SYSTEM, LINUX</text>
+<text x="380" y="612" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1F2328">AgentSight, eBPF</text>
+<text x="380" y="636" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328">processes, files, network</text>
+
+<!-- agents to layers: bus at x=312 -->
+<line x1="264" y1="430" x2="312" y2="430" stroke="#1F2328" stroke-width="1.5"/>
+<line x1="312" y1="251" x2="312" y2="611" stroke="#1F2328" stroke-width="1.5"/>
+<line x1="312" y1="251" x2="356" y2="251" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="312" y1="431" x2="356" y2="431" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="312" y1="611" x2="356" y2="611" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- converter -->
+<rect x="730" y="376" width="170" height="110" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="815" y="424" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1F2328" text-anchor="middle">Converter</text>
+<text x="815" y="450" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#1F2328" text-anchor="middle">NDJSON → OTLP</text>
+
+<!-- langfuse store: the one red accent -->
+<rect x="960" y="196" width="400" height="300" rx="10" fill="#FAF9F6" stroke="#E5482D" stroke-width="2.5"/>
+<text x="984" y="228" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#E5482D">4 · STORE, SELF-HOSTED</text>
+<text x="984" y="262" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="22" font-weight="600" fill="#1F2328">Langfuse</text>
+<text x="984" y="290" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328">traces, rule findings, system events</text>
+<line x1="984" y1="312" x2="1336" y2="312" stroke="#D0D7DE" stroke-width="1"/>
+<text x="984" y="342" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1F2328">Decision model evaluator</text>
+<text x="984" y="368" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328">local Strands Decider instead of Gleaner</text>
+<text x="984" y="392" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328">questions about whole traces</text>
+<text x="984" y="440" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#59636E">OTLP in: /api/public/otel</text>
+
+<!-- layer to store arrows -->
+<line x1="650" y1="251" x2="956" y2="251" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="803" y="238" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#59636E" text-anchor="middle">OTLP</text>
+
+<line x1="650" y1="431" x2="726" y2="431" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="688" y="418" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#59636E" text-anchor="middle">NDJSON</text>
+<line x1="900" y1="431" x2="956" y2="431" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="928" y="418" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#59636E" text-anchor="middle">OTLP</text>
+
+<line x1="650" y1="611" x2="930" y2="611" stroke="#1F2328" stroke-width="1.5"/>
+<line x1="930" y1="611" x2="930" y2="480" stroke="#1F2328" stroke-width="1.5"/>
+<line x1="930" y1="480" x2="956" y2="480" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="790" y="598" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#59636E" text-anchor="middle">OTLP</text>
+
+<!-- review -->
+<rect x="960" y="556" width="400" height="110" rx="8" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.25"/>
+<text x="984" y="586" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#59636E">5 · REVIEW</text>
+<text x="984" y="612" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="17" font-weight="600" fill="#1F2328">After-the-fact review</text>
+<text x="984" y="636" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14" fill="#1F2328">Langfuse traces; agentsview on the machine</text>
+<line x1="1160" y1="496" x2="1160" y2="552" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<!-- optional -->
+<rect x="40" y="752" width="1320" height="96" rx="10" fill="none" stroke="#59636E" stroke-width="1.25" stroke-dasharray="6 5"/>
+<text x="60" y="782" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#59636E">OPTIONAL PREVENTION, SEPARATE FROM MONITORING</text>
+<text x="60" y="816" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="15" fill="#1F2328">Pipelock: network proxy that checks agent traffic for secret leaks and blocked destinations</text>
+<text x="740" y="816" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="15" fill="#1F2328">HOL Guard: checks actions on hooks before they run</text>
+</svg>
