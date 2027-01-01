@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="'IBM Plex Sans', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F2328"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#E5482D"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="760" fill="#FAF9F6"/>
+  <text x="40" y="52" font-size="26" font-weight="600" fill="#1F2328">mess.systems | Work coordination</text>
+  <text x="40" y="80" font-size="16" fill="#1F2328">One board, a coordinator, four workers, two independent reviews, one owner inbox</text>
+
+  <!-- Owner -->
+  <rect x="470" y="110" width="460" height="96" rx="6" fill="#FAF9F6" stroke="#E5482D" stroke-width="2.5"/>
+  <text x="700" y="146" font-size="20" font-weight="600" text-anchor="middle" fill="#1F2328">Owner</text>
+  <text x="700" y="174" font-size="15" text-anchor="middle" fill="#1F2328">Needs me: Decision, Blocked, Review</text>
+  <text x="700" y="194" font-size="15" text-anchor="middle" fill="#1F2328">accepts work, approves exact versions</text>
+
+  <!-- Coordinator -->
+  <rect x="40" y="280" width="250" height="120" rx="6" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="165" y="318" font-size="19" font-weight="600" text-anchor="middle" fill="#1F2328">Coordinator</text>
+  <text x="165" y="346" font-size="15" text-anchor="middle" fill="#1F2328">Codex, no product slot</text>
+  <text x="165" y="368" font-size="15" text-anchor="middle" fill="#1F2328">protocol, queue, records</text>
+  <text x="165" y="388" font-size="15" text-anchor="middle" fill="#1F2328">owner decisions</text>
+
+  <!-- Ready -->
+  <rect x="360" y="290" width="150" height="100" rx="6" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="435" y="334" font-size="19" font-weight="600" text-anchor="middle" fill="#1F2328">Ready</text>
+  <text x="435" y="362" font-size="15" text-anchor="middle" fill="#1F2328">cards with</text>
+  <text x="435" y="382" font-size="15" text-anchor="middle" fill="#1F2328">criteria</text>
+
+  <line x1="290" y1="340" x2="356" y2="340" stroke="#1F2328" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Slots -->
+  <rect x="580" y="236" width="300" height="250" rx="6" fill="none" stroke="#1F2328" stroke-width="1" stroke-dasharray="6 5"/>
+  <text x="596" y="226" font-size="15" fill="#1F2328">Workers · claim through the registry</text>
+
+  <rect x="596" y="250" width="268" height="52" rx="5" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="610" y="272" font-size="15" font-weight="600" fill="#1F2328">Codex · Portal</text>
+  <text x="610" y="292" font-size="14" fill="#1F2328">Portal epics</text>
+
+  <rect x="596" y="308" width="268" height="52" rx="5" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="610" y="330" font-size="15" font-weight="600" fill="#1F2328">Codex · app-factory</text>
+  <text x="610" y="350" font-size="14" fill="#1F2328">app-factory epics</text>
+
+  <rect x="596" y="366" width="268" height="52" rx="5" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="610" y="388" font-size="15" font-weight="600" fill="#1F2328">Mistral Vibe</text>
+  <text x="610" y="408" font-size="14" fill="#1F2328">linked-workspace</text>
+
+  <rect x="596" y="424" width="268" height="52" rx="5" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="610" y="446" font-size="15" font-weight="600" fill="#1F2328">Qwen Code</text>
+  <text x="610" y="466" font-size="14" fill="#1F2328">small fixes and tests</text>
+
+  <line x1="510" y1="340" x2="576" y2="340" stroke="#1F2328" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Reviews -->
+  <rect x="950" y="270" width="200" height="140" rx="6" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="1050" y="304" font-size="18" font-weight="600" text-anchor="middle" fill="#1F2328">Epic reviews</text>
+  <text x="1050" y="334" font-size="15" text-anchor="middle" fill="#1F2328">Perplexity CLI</text>
+  <text x="1050" y="356" font-size="15" text-anchor="middle" fill="#1F2328">Grok mess.systems</text>
+  <text x="1050" y="386" font-size="14" text-anchor="middle" fill="#1F2328">same commit, both pass</text>
+
+  <line x1="880" y1="340" x2="946" y2="340" stroke="#1F2328" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="913" y="330" font-size="13" text-anchor="middle" fill="#1F2328">epics</text>
+
+  <!-- Review column -->
+  <rect x="1210" y="290" width="150" height="100" rx="6" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="1285" y="334" font-size="19" font-weight="600" text-anchor="middle" fill="#1F2328">Review</text>
+  <text x="1285" y="362" font-size="15" text-anchor="middle" fill="#1F2328">owner</text>
+  <text x="1285" y="382" font-size="15" text-anchor="middle" fill="#1F2328">acceptance</text>
+
+  <line x1="1150" y1="340" x2="1206" y2="340" stroke="#1F2328" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Review up to owner -->
+  <line x1="1285" y1="290" x2="1285" y2="158" stroke="#E5482D" stroke-width="2" />
+  <line x1="1285" y1="158" x2="934" y2="158" stroke="#E5482D" stroke-width="2" marker-end="url(#arrR)"/>
+
+  <!-- small work bypass: from slots bottom to review bottom -->
+  <polyline points="730,486 730,530 1285,530 1285,394" fill="none" stroke="#1F2328" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="1000" y="522" font-size="14" text-anchor="middle" fill="#1F2328">small tasks and assessments: Result only</text>
+
+  <!-- Content lane -->
+  <rect x="360" y="600" width="790" height="110" rx="6" fill="#FAF9F6" stroke="#1F2328" stroke-width="1.5"/>
+  <text x="380" y="632" font-size="18" font-weight="600" fill="#1F2328">Content lane · outside product slots</text>
+  <text x="380" y="662" font-size="15" fill="#1F2328">blueprints, requirements, standards, posts · Grok mess.systems edits</text>
+  <text x="380" y="688" font-size="15" fill="#1F2328">blog: review PR first → owner approves that exact head → merge = publication</text>
+
+  <polyline points="360,655 326,655 326,158 466,158" fill="none" stroke="#1F2328" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="336" y="575" font-size="14" fill="#1F2328">exact-version</text>
+  <text x="336" y="593" font-size="14" fill="#1F2328">approval</text>
+</svg>
