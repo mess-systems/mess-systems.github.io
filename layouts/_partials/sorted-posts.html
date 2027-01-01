@@ -1,0 +1,19 @@
+{{- /* Newest publication day first, then publication time, title and URL. Ignore manual weights. */ -}}
+{{- $rows := slice -}}
+{{- range . -}}
+  {{- $rows = $rows | append (dict
+    "page" .
+    "day" (.Date.Format "2006-01-02")
+    "instant" (.Date.UTC.Format "2006-01-02T15:04:05.000000000")
+    "title" .Title
+    "url" .RelPermalink) -}}
+{{- end -}}
+{{- $rows = sort $rows "url" "asc" -}}
+{{- $rows = sort $rows "title" "asc" -}}
+{{- $rows = sort $rows "instant" "desc" -}}
+{{- $rows = sort $rows "day" "desc" -}}
+{{- $result := slice -}}
+{{- range $rows -}}
+  {{- $result = $result | append .page -}}
+{{- end -}}
+{{- return $result -}}

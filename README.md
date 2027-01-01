@@ -12,6 +12,7 @@ Install [Hugo extended](https://gohugo.io/installation/) 0.167.0 or later, then:
 hugo server            # http://localhost:1313, published content only
 hugo server -D         # include drafts
 hugo --minify          # production build into public/
+python3 scripts/check_post_order.py public
 ```
 
 ## How content is organized
@@ -28,6 +29,8 @@ hugo --minify          # production build into public/
 | `layouts/` | Templates: `baseof.html`, `home.html`, `page.html`, `section.html`, partials and shortcodes |
 | `assets/css/main.css` | The only stylesheet; light and dark themes follow `prefers-color-scheme` |
 | `static/CNAME` | Custom domain for GitHub Pages |
+
+Blog lists and RSS feeds in every language show the newest publication date first. Posts from the same day are ordered by publication time, then by title and URL. The existing `weight` values in post front matter do not affect this order.
 
 ## Translations
 
