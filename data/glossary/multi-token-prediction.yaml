@@ -1,12 +1,15 @@
 id: multi-token-prediction
 term: multi-token prediction
 term_ru: предсказание нескольких токенов
+term_zh: "多 Token 预测（MTP）"
 aliases: [MTP]
 definition: >-
   Приём обучения, при котором модель на каждой позиции предсказывает сразу несколько
   следующих токенов с помощью дополнительных выходных голов поверх общей основы. При
   инференсе головы MTP можно использовать как черновик для speculative decoding: в
   llama.cpp это режим `--spec-type draft-mtp`.
+definition_en: "A training technique in which the model predicts several next tokens at once at each position using extra output heads on top of a shared backbone. At inference the MTP heads can serve as the draft for speculative decoding, which in llama.cpp is the `--spec-type draft-mtp` mode."
+definition_zh: "一种训练技巧，模型在每个位置通过共享主干之上的额外输出头，同时预测接下来的多个 Token。推理时 MTP 头可以充当推测解码的草稿来源，在 llama.cpp 中对应 `--spec-type draft-mtp` 模式。"
 avoid: []
 prefer: {}
 broader: []

@@ -1,12 +1,15 @@
 id: moe-cache
 term: MoE cache
 term_ru: кэш экспертов
+term_zh: "专家缓存（MoE）"
 aliases: [expert cache, moe-cache-mib]
 definition: >-
   Кэш в памяти видеокарты для экспертов MoE-модели, которые выгружены в оперативную
   память процессора. Часто используемые эксперты остаются в этом кэше, и их не нужно
   каждый раз передавать с процессора. В llama.cpp размер кэша в МиБ задаёт параметр
   `--moe-cache-mib`, значение 0 отключает кэш.
+definition_en: "A cache in GPU memory for experts of a Mixture of Experts model that have been offloaded to CPU RAM. Frequently used experts stay in this cache and do not need to be transferred from the CPU every time. In llama.cpp the cache size in MiB is set with the parameter `--moe-cache-mib`, and a value of 0 disables the cache."
+definition_zh: "显存中的一块缓存，用于存放已卸载到 CPU 内存的混合专家模型的专家。常用的专家留在这个缓存里，不必每次都从 CPU 传输。在 llama.cpp 中，缓存大小以 MiB 为单位，由参数 `--moe-cache-mib` 设置，取值 0 表示关闭缓存。"
 avoid: []
 prefer: {}
 broader: []

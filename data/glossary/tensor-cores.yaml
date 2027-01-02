@@ -1,12 +1,15 @@
 id: tensor-cores
 term: Tensor Cores
 term_ru: тензорные ядра
+term_zh: "张量核心"
 aliases: [tensor core]
 definition: >-
   Специализированные блоки в видеокартах NVIDIA, которые ускоряют умножение матриц,
   основную операцию в нейросетях. Впервые они появились в архитектуре Volta, к которой
   относится Tesla V100, и работали там с FP16. Поддержку форматов FP4 тензорные ядра
   получили начиная с Blackwell.
+definition_en: "Specialized units in NVIDIA GPUs that accelerate matrix multiplication, the main operation in neural networks. They first appeared in the Volta architecture, which includes the Tesla V100, where they worked with FP16. Tensor cores gained support for FP4 formats starting with Blackwell."
+definition_zh: "NVIDIA 显卡中的专用计算单元，用于加速矩阵乘法这一神经网络的核心运算。它们最早出现在 Volta 架构中，Tesla V100 属于该架构，当时以 FP16 工作。从 Blackwell 开始，张量核心支持 FP4 格式。"
 avoid: []
 prefer: {}
 broader: []

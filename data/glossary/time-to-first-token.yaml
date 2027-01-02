@@ -1,11 +1,14 @@
 id: time-to-first-token
 term: time to first token
 term_ru: время до первого токена
+term_zh: "首 Token 延迟（TTFT）"
 aliases: [TTFT]
 definition: >-
   Время от отправки запроса модели до получения первого токена ответа. Обычно включает
   ожидание запроса в очереди, prefill и сетевую задержку. Длинный запрос увеличивает
   TTFT, потому что до начала генерации модель обрабатывает весь вход и заполняет KV-кэш.
+definition_en: "The time from sending a request to the model to receiving the first token of the answer. It usually includes waiting in the request queue, prefill, and network latency. A long prompt increases TTFT because the model processes the entire input and fills the KV cache before generation starts."
+definition_zh: "从向模型发送请求到收到回答的第一个 Token 所经过的时间。通常包括请求排队等待、预填充和网络延迟。长提示词会增加 TTFT，因为模型在开始生成之前要处理全部输入并填充键值缓存。"
 avoid: []
 prefer: {}
 broader: []

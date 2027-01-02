@@ -1,11 +1,14 @@
 id: mmap
 term: mmap
 term_ru: mmap
+term_zh: "内存映射（mmap）"
 aliases: [memory-mapped file, memory map]
 definition: >-
   Системный вызов, который создаёт отображение файла в виртуальное адресное пространство
   процесса, так что с содержимым файла можно работать как с обычной памятью. В llama.cpp
   режим загрузки модели через mmap задаётся параметром `--load-mode mmap`.
+definition_en: "A system call that maps a file into a process's virtual address space so the file's contents can be used like ordinary memory. In llama.cpp, loading the model via mmap is set with the parameter `--load-mode mmap`."
+definition_zh: "一个系统调用，把文件映射到进程的虚拟地址空间，使文件内容可以像普通内存一样访问。在 llama.cpp 中，通过参数 `--load-mode mmap` 选择以 mmap 方式加载模型。"
 avoid: []
 prefer: {}
 broader: []

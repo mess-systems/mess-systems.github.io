@@ -1,12 +1,15 @@
 id: prefill
 term: prefill
 term_ru: prefill
+term_zh: "预填充"
 aliases: [prompt processing, обработка запроса, обработка промпта]
 definition: >-
   Первая фаза генерации ответа языковой моделью: модель обрабатывает входной запрос
   (промпт) целиком, все его токены параллельно, и заполняет KV-кэш. После prefill
   начинается decode, генерация ответа по одному токену. В llama-bench скорость этой
   фазы обозначается pp и измеряется в токенах в секунду.
+definition_en: "The first phase of answer generation, in which a language model processes the entire input prompt with its tokens handled in parallel and fills the KV cache. Decode follows, generating the answer one token at a time. In llama-bench the speed of this phase is labeled pp and measured in tokens per second."
+definition_zh: "语言模型生成回答的第一阶段，模型并行处理输入提示词的全部 Token，并填充键值缓存。预填充之后进入解码，逐个 Token 生成回答。在 llama-bench 中该阶段的速度记为 pp，单位为 Token/秒。"
 avoid: []
 prefer: {}
 broader: []

@@ -1,6 +1,7 @@
 id: draft-model
 term: draft model
 term_ru: черновая модель
+term_zh: "草稿模型"
 aliases: [drafter, draft, черновик]
 definition: >-
   Вспомогательный механизм в speculative decoding, который быстро предлагает
@@ -8,6 +9,8 @@ definition: >-
   Черновиком может быть отдельная маленькая модель, дополнительные головы основной
   модели, например MTP, или поиск по n-граммам в уже написанном тексте. Чем чаще
   основная модель принимает предложенные токены, тем больше ускорение.
+definition_en: "A helper mechanism in speculative decoding that quickly proposes several next tokens, which the main model then verifies in a single batch. The draft can come from a separate small model, from extra heads on the main model such as MTP, or from an n-gram lookup over text already written. The more often the main model accepts the proposed tokens, the greater the speedup."
+definition_zh: "推测解码中的辅助机制，快速提出若干后续 Token，再由主模型一次性成批验证。草稿可以来自一个独立的小模型、主模型的额外预测头（例如 MTP），或在已生成文本中做 n-gram 查找。主模型接受所提 Token 的比例越高，加速越明显。"
 avoid: []
 prefer: {}
 broader: [speculative-decoding]

@@ -1,6 +1,7 @@
 id: layer-split
 term: layer split
 term_ru: разбиение по слоям
+term_zh: "按层切分"
 aliases: [pipeline parallelism, split-mode layer, "-sm layer"]
 definition: >-
   Способ разместить модель на нескольких видеокартах: каждая карта получает свой
@@ -9,6 +10,8 @@ definition: >-
   parallelism: данные между картами передаются мало, карты считают по очереди. Это
   режим по умолчанию для нескольких видеокарт в llama.cpp, он задаётся параметром
   `-sm layer`.
+definition_en: "A way to place a model on several GPUs in which each card gets a contiguous range of model layers, and each layer's KV cache is stored on the card that owns that layer. The llama.cpp documentation calls this mode pipeline parallelism, since little data passes between cards and the cards compute in turn. This is the default multi-GPU mode in llama.cpp, set with the parameter `-sm layer`."
+definition_zh: "把模型分布到多张显卡上的一种方式，每张卡分到一段连续的模型层，某一层的键值缓存存放在拥有该层的卡上。llama.cpp 文档把这种模式称为流水线并行（pipeline parallelism），卡间传输的数据很少，各卡依次计算。这是 llama.cpp 多显卡的默认模式，由参数 `-sm layer` 设置。"
 avoid: []
 prefer: {}
 broader: []

@@ -1,6 +1,7 @@
 id: gated-deltanet
 term: Gated DeltaNet
 term_ru: Gated DeltaNet
+term_zh: "Gated DeltaNet"
 aliases: [GDN, gated delta rule]
 definition: >-
   Архитектура слоя линейного внимания (linear attention), которая сочетает
@@ -8,6 +9,8 @@ definition: >-
   обновления этой памяти. Такой слой хранит состояние фиксированного размера, поэтому
   его память не растёт с длиной контекста, как KV-кэш обычного внимания. В Qwen4-35B-A3B
   слои Gated DeltaNet чередуются со слоями Qwen Sparse Attention.
+definition_en: "A linear attention layer architecture that combines gating for quickly erasing the layer's memory with the delta rule for targeted updates to that memory. Such a layer keeps a fixed-size state, so its memory does not grow with context length the way the KV cache of ordinary attention does. In Qwen4-35B-A3B, Gated DeltaNet layers alternate with Qwen Sparse Attention layers."
+definition_zh: "一种线性注意力层架构，把用于快速清除层记忆的门控机制与用于定点更新该记忆的 delta 规则结合起来。这种层只保存固定大小的状态，其内存不像普通注意力的键值缓存那样随上下文长度增长。在 Qwen4-35B-A3B 中，Gated DeltaNet 层与 Qwen Sparse Attention 层交替排列。"
 avoid: []
 prefer: {}
 broader: []

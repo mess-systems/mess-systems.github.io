@@ -1,6 +1,7 @@
 id: compute-capability
 term: compute capability
 term_ru: compute capability
+term_zh: "计算能力"
 aliases: [CC, sm_70, SM version]
 definition: >-
   Номер версии NVIDIA GPU в виде X.Y, который показывает, какие возможности CUDA
@@ -8,6 +9,8 @@ definition: >-
   capability компилятор CUDA выбирает, под какую архитектуру собирать код: например,
   sm_70 означает compute capability 7.0, архитектуру Volta, к которой относится V100,
   а sm_89 архитектуру Ada.
+definition_en: "A hardware capability number for an NVIDIA GPU, written as X.Y, that indicates which CUDA features the GPU supports and defines some of its hardware parameters. The CUDA compiler uses this number to choose the target architecture for compiled code. For example, sm_70 targets compute capability 7.0, the Volta architecture that the V100 belongs to, while sm_89 targets the Ada architecture."
+definition_zh: "NVIDIA GPU 的硬件能力编号，格式为 X.Y，表示该 GPU 支持哪些 CUDA 功能，并规定其部分硬件参数。CUDA 编译器根据计算能力选择编译代码的目标架构，例如 sm_70 对应计算能力 7.0，即 V100 所属的 Volta 架构，sm_89 则对应 Ada 架构。"
 avoid: []
 prefer: {}
 broader: []

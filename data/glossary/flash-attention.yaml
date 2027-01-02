@@ -1,6 +1,7 @@
 id: flash-attention
 term: FlashAttention
 term_ru: FlashAttention
+term_zh: "FlashAttention"
 aliases: [Flash Attention, flash-attn]
 definition: >-
   Алгоритм точного вычисления внимания (attention) в трансформере, который учитывает
@@ -8,6 +9,8 @@ definition: >-
   и сокращает число чтений и записей между HBM и быстрой памятью на кристалле, поэтому
   работает быстрее и тратит меньше памяти на длинных последовательностях. В llama.cpp
   использование Flash Attention задаёт параметр `-fa`.
+definition_en: "An algorithm for exact attention computation in transformers that accounts for transfers between levels of GPU memory. It splits the computation into blocks (tiling) and reduces the number of reads and writes between HBM and fast on-chip memory, so it is typically faster and uses less memory on long sequences. In llama.cpp, the `-fa` flag controls Flash Attention, with on, off and automatic modes."
+definition_zh: "一种在 Transformer 中精确计算注意力的算法，考虑了显卡各级存储之间的数据搬运。它把计算分成块（tiling），减少 HBM 与片上高速存储之间的读写次数，因此在长序列上通常更快且占用更少内存。在 llama.cpp 中，`-fa` 参数控制 Flash Attention，提供 on、off 和自动模式。"
 avoid: []
 prefer: {}
 broader: []

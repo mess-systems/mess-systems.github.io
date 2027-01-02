@@ -1,12 +1,15 @@
 id: gguf
 term: GGUF
 term_ru: GGUF
+term_zh: "GGUF"
 aliases: []
 definition: >-
   Бинарный формат файлов для хранения моделей для инференса в GGML и программах на его
   основе, например llama.cpp. Формат рассчитан на быструю загрузку и хранит в одном файле
   тензоры и стандартный набор метаданных, всё нужное для загрузки модели. Модели из
   PyTorch и других фреймворков конвертируют в GGUF.
+definition_en: "A binary file format for storing models for inference in GGML and programs based on it, such as llama.cpp. The format is designed for fast loading and stores tensors together with a standard set of metadata, usually in a single file that contains everything needed to load the model, though a model can also be split across multiple files. Models from PyTorch and other frameworks are converted to GGUF."
+definition_zh: "一种二进制文件格式，用于存储供 GGML 及基于它的程序（例如 llama.cpp）做推理的模型。该格式面向快速加载，把张量和一套标准元数据存放在一起，通常单个文件即包含加载模型所需的全部信息，也支持将模型拆分到多个文件。PyTorch 等框架的模型会被转换为 GGUF。"
 avoid: []
 prefer: {}
 broader: []

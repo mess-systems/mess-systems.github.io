@@ -1,12 +1,15 @@
 id: speculative-decoding
 term: speculative decoding
 term_ru: спекулятивное декодирование
+term_zh: "推测解码"
 aliases: []
 definition: >-
   Способ ускорить генерацию текста: быстрый черновой механизм предлагает несколько
   следующих токенов, а основная модель проверяет их одним пакетом. Выходы основной модели
   при этом остаются такими же. Черновиком может быть маленькая модель, головы MTP самой
   модели или поиск по n-граммам.
+definition_en: "A way to speed up text generation in which a fast draft mechanism proposes several next tokens and the main model verifies them in one batch. Verification preserves the main model's output distribution. The draft can come from a small model, the model's own MTP heads, or an n-gram lookup."
+definition_zh: "一种加速文本生成的方法，快速的草稿机制先提出接下来的几个 Token，主模型在一个批次中统一验证，验证后主模型的输出分布保持不变。草稿可以来自小的草稿模型、模型自身的 MTP 头或 n-gram 查找。"
 avoid: []
 prefer: {}
 broader: []
