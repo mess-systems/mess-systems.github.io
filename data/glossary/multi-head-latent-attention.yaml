@@ -1,10 +1,13 @@
 id: multi-head-latent-attention
 term: Multi-head Latent Attention
 term_ru: Multi-head Latent Attention
+term_zh: "多头潜在注意力（MLA）"
 aliases: [MLA]
 definition: >-
   Механизм внимания, представленный в модели DeepSeek-V2, который сжимает KV-кэш в
   латентный вектор и за счёт этого уменьшает память под кэш при инференсе.
+definition_en: "An attention mechanism introduced in DeepSeek-V2 that compresses the keys and values of each token into a latent vector, reducing the memory used by the KV cache during inference."
+definition_zh: "DeepSeek-V2 提出的多头潜在注意力机制，将每个 Token 的键和值压缩为一个潜在向量，从而减少推理时键值缓存占用的内存。"
 avoid: []
 prefer: {}
 broader: []

@@ -1,12 +1,15 @@
 id: dense-model
 term: dense model
 term_ru: плотная модель
+term_zh: "稠密模型"
 aliases: [dense]
 definition: >-
   Модель, в которой на каждом токене работают все параметры, в отличие от MoE, где
   маршрутизатор выбирает для каждого токена только часть экспертов. При одинаковом
   общем числе параметров плотная модель на инференсе медленнее MoE, потому что MoE
   использует на токен лишь часть своих параметров.
+definition_en: "A model in which all parameters are active for every token, unlike a Mixture of Experts model where a router selects only a subset of experts for each token. With the same total parameter count, a dense model is typically slower at inference than a Mixture of Experts model, because the latter uses only part of its parameters per token."
+definition_zh: "每个 Token 都会用到全部参数的模型，与混合专家模型不同，后者的路由器为每个 Token 只选择部分专家。在总参数量相同的情况下，稠密模型的推理通常比混合专家模型慢，因为混合专家模型每个 Token 只使用部分参数。"
 avoid: []
 prefer: {}
 broader: []

@@ -1,6 +1,7 @@
 id: numa
 term: NUMA
 term_ru: NUMA
+term_zh: "非统一内存访问（NUMA）"
 aliases: [non-uniform memory access, узел NUMA, узел памяти]
 definition: >-
   Устройство памяти в многопроцессорной системе, при котором время доступа к памяти
@@ -9,6 +10,8 @@ definition: >-
   своей локальной памятью образуют узлы NUMA. На сервере с двумя узлами скорость
   инференса может зависеть от того, на каком узле лежат выгруженные веса и на каких
   ядрах работают потоки. В llama.cpp для таких систем есть параметр `--numa`.
+definition_en: "A memory architecture in multiprocessor systems where access time depends on where the memory sits relative to the processor. A processor reaches its own local memory faster than memory attached to another processor, and processors together with their local memory form NUMA nodes. On a server with two nodes, inference speed may depend on which node holds the offloaded weights and which cores run the threads. llama.cpp provides the `--numa` option for such systems."
+definition_zh: "多处理器系统中的一种内存架构，访存时间取决于内存相对处理器的位置，处理器访问自己的本地内存比访问其他处理器的内存更快。处理器及其本地内存构成 NUMA 节点。在双节点服务器上，推理速度可能取决于卸载的权重放在哪个节点、线程运行在哪些核心上。llama.cpp 为此类系统提供了 `--numa` 参数。"
 avoid: []
 prefer: {}
 broader: []

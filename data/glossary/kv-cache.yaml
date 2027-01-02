@@ -1,11 +1,14 @@
 id: kv-cache
 term: KV cache
 term_ru: KV-кэш
+term_zh: "键值缓存（KV）"
 aliases: [key-value cache]
 definition: >-
   Кэш векторов ключей и значений (key-value) из слоёв внимания для уже обработанных
   токенов. Авторегрессионная модель генерирует по одному токену, и без кэша она
   пересчитывала бы эти векторы на каждом шаге. Кэш хранит их и переиспользует.
+definition_en: "A cache of the key and value vectors from attention layers for tokens that have already been processed. An autoregressive model generates one token at a time, and without the cache it would recompute these vectors at every step. The cache stores them and reuses them."
+definition_zh: "缓存注意力层中已处理 Token 的键向量和值向量。自回归模型每次生成一个 Token，若没有缓存，每一步都要重新计算这些向量。键值缓存把它们存下来并重复使用。"
 avoid: []
 prefer: {}
 broader: []

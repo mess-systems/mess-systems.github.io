@@ -1,12 +1,15 @@
 id: quantization
 term: quantization
 term_ru: квантизация
+term_zh: "量化"
 aliases: [квантование, quant, квант]
 definition: >-
   Способ уменьшить память и вычисления при инференсе: веса, а иногда и активации модели
   хранятся в типах данных с меньшим числом бит, например в 8-битных целых вместо 32-битных
   чисел с плавающей точкой. Квантом обычно называют конкретный вариант такой модели,
   например Q4_K_M или Q8_0 в формате GGUF.
+definition_en: "A way to reduce memory use and computation at inference by storing model weights, and sometimes activations, in data types with fewer bits, for example 8-bit integers instead of 32-bit floating-point numbers. A quant is a specific quantized variant of a model, for example Q4_K_M or Q8_0 in the GGUF format."
+definition_zh: "一种降低推理内存占用和计算量的方法，模型权重（有时还包括激活值）用位数更少的数据类型存储，例如用 8 位整数代替 32 位浮点数。一个 quant 通常指模型的一个具体量化版本，例如 GGUF 格式中的 Q4_K_M 或 Q8_0。"
 avoid: []
 prefer: {}
 broader: []

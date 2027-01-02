@@ -1,12 +1,15 @@
 id: nvfp4
 term: NVFP4
 term_ru: NVFP4
+term_zh: "NVFP4"
 aliases: []
 definition: >-
   4-битный формат чисел с плавающей точкой (E2M1: знак, 2 бита экспоненты, 1 бит
   мантиссы), представленный NVIDIA вместе с архитектурой Blackwell. Значения хранятся
   блоками по 16, у каждого блока общий масштаб FP8 (E4M3), а у тензора есть ещё общий
   масштаб FP32. Аппаратно NVFP4 поддерживают тензорные ядра Blackwell.
+definition_en: "A 4-bit floating-point number format (E2M1, with a sign bit, 2 exponent bits and 1 mantissa bit) introduced by NVIDIA with the Blackwell architecture. Values are stored in blocks of 16 that each share an FP8 (E4M3) scale, and the tensor has an additional FP32 scale. Blackwell tensor cores support NVFP4 in hardware."
+definition_zh: "NVIDIA 随 Blackwell 架构推出的 4 位浮点数格式（E2M1，含符号位、2 位指数和 1 位尾数）。数值按每块 16 个分块存储，每块共享一个 FP8（E4M3）缩放因子，整个张量另有一个 FP32 总缩放因子。Blackwell 的张量核心在硬件上支持 NVFP4。"
 avoid: []
 prefer: {}
 broader: [quantization]

@@ -1,6 +1,7 @@
 id: per-layer-embeddings
 term: per-layer embeddings
 term_ru: per-layer embeddings
+term_zh: "逐层嵌入"
 aliases: [PLE, engram, n-gram embedding, n-gram embeddings]
 definition: >-
   Дополнительная таблица эмбеддингов, строки которой выбираются по токену или по
@@ -9,6 +10,8 @@ definition: >-
   записана как N-gram Embedding, а в руководстве Unsloth называется engram. Таблицу
   можно держать вне видеопамяти, в RAM или на SSD, и читать её строки по требованию
   через lazy loading. В llama.cpp тензор этой таблицы называется per_layer_token_embd.
+definition_en: "An extra embedding table whose rows are selected by token or by token n-gram and added to the representation inside the model. In Qwen4-35B-A3B this n-gram embeddings table holds 20 billion parameters, the model card lists it as N-gram Embedding, and the Unsloth guide calls it engram. The table can be kept outside VRAM, in RAM or on SSD, with rows read on demand via lazy loading. In llama.cpp the tensor of this table is named per_layer_token_embd."
+definition_zh: "逐层嵌入是一张额外的嵌入表，按单个 Token 或 Token 的 n-gram 选取其中的行，并把这些行加到模型内部的表示上。在 Qwen4-35B-A3B 中，这样的 n-gram embeddings 表占 200 亿参数，模型卡中记为 N-gram Embedding，Unsloth 指南中称为 engram。该表可以不放在显存中，而是放在 RAM 或 SSD 上，通过延迟加载（lazy loading）按需读取其中的行。在 llama.cpp 中，这张表的张量名为 per_layer_token_embd。"
 avoid: []
 prefer: {}
 broader: []

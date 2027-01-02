@@ -1,6 +1,7 @@
 id: expert-offloading
 term: expert offloading
 term_ru: выгрузка экспертов
+term_zh: "专家卸载"
 aliases: [offload, offloading, выгрузка экспертов в RAM, n-cpu-moe, ncmoe]
 definition: >-
   Размещение весов экспертов MoE-модели в оперативной памяти процессора, когда модель
@@ -9,6 +10,8 @@ definition: >-
   модель работает, но обычно медленнее, чем целиком на видеокарте. В llama.cpp веса
   экспертов первых N слоёв переносит в память процессора параметр
   `-ncmoe` (`--n-cpu-moe`), а все эксперты сразу параметр `-cmoe` (`--cpu-moe`).
+definition_en: "Keeping the expert weights of a Mixture of Experts model in CPU RAM when the whole model does not fit in GPU memory. The experts selected by the router are computed on the CPU or transferred to the GPU as needed, so the model still runs but is typically slower than running entirely on the GPU. In llama.cpp the parameter `-ncmoe` (`--n-cpu-moe`) moves the expert weights of the first N layers to CPU memory, and `-cmoe` (`--cpu-moe`) moves all experts at once."
+definition_zh: "当混合专家模型无法完整放入显存时，把专家权重放在 CPU 内存中。路由器选中的专家在 CPU 上计算，或按需传到显卡，因此模型仍能运行，但通常比完全放在显卡上慢。在 llama.cpp 中，参数 `-ncmoe`（`--n-cpu-moe`）把前 N 层的专家权重移到 CPU 内存，参数 `-cmoe`（`--cpu-moe`）则一次移出全部专家。"
 avoid: []
 prefer: {}
 broader: []

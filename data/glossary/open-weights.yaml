@@ -1,11 +1,14 @@
 id: open-weights
 term: open weights
 term_ru: открытые веса
+term_zh: "开放权重"
 aliases: [open-weights models, модели с открытыми весами]
 definition: >-
   Модель, разработчики которой опубликовали итоговые параметры обученной модели, так
   что её можно скачать и запустить у себя. Открытые веса дают возможность запустить
   модель локально, но сами по себе не означают, что открыты данные и код обучения.
+definition_en: "A model whose developers have published the final trained parameters so that anyone can download it and run it on their own hardware. Open weights enable local deployment but do not by themselves mean the training data and training code are open."
+definition_zh: "开发者公开了训练完成的最终参数的模型，可以下载并在自己的硬件上运行。开放权重使本地部署成为可能，但本身并不意味着训练数据和训练代码也是开放的。"
 avoid: []
 prefer: {}
 broader: []

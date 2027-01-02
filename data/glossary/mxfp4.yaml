@@ -1,11 +1,14 @@
 id: mxfp4
 term: MXFP4
 term_ru: MXFP4
+term_zh: "MXFP4"
 aliases: [microscaling FP4]
 definition: >-
   4-битный формат из семейства Microscaling (MX): узкие числа, у которых общий
   масштаб задаётся на блок элементов. У MXFP4 блок состоит из 32 значений, поэтому
   масштабирование грубее, чем у NVFP4 с блоками по 16.
+definition_en: "A 4-bit floating-point format from the Microscaling (MX) family in which each block of elements shares a scale factor. An MXFP4 block contains 32 values, so its scaling is coarser than in NVFP4, whose blocks hold 16."
+definition_zh: "Microscaling（MX）家族中的 4 位浮点格式，每个元素块共享一个缩放因子。MXFP4 的块包含 32 个值，因此缩放粒度比块大小为 16 的 NVFP4 更粗。"
 avoid: []
 prefer: {}
 broader: [quantization]

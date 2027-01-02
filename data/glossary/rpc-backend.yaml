@@ -1,6 +1,7 @@
 id: rpc-backend
 term: RPC backend
 term_ru: RPC-бэкенд
+term_zh: "RPC 后端"
 aliases: [RPC, ggml-rpc-server]
 definition: >-
   Механизм llama.cpp, который позволяет использовать вычислительные устройства на
@@ -8,6 +9,8 @@ definition: >-
   RPC-бэкенд связывается с ним по TCP и передаёт ему вычисления, так что видеокарты
   разных машин работают над одной моделью. Проект llama.cpp называет RPC-бэкенд
   proof of concept и предупреждает, что его нельзя запускать в открытой сети.
+definition_en: "A llama.cpp mechanism that lets you use compute devices on another computer over the network. The remote machine runs `ggml-rpc-server`, and the RPC backend connects to it over TCP and sends computation to it, so GPUs on different machines work on a single model. The llama.cpp project calls the RPC backend a proof of concept and warns that it must not be run on an open network."
+definition_zh: "llama.cpp 的一种机制，允许通过网络使用另一台计算机上的计算设备。远程机器上运行 `ggml-rpc-server`，RPC 后端通过 TCP 与之通信并把计算传过去，让不同机器上的显卡协同运行同一个模型。llama.cpp 项目称 RPC 后端为概念验证（proof of concept），并警告不能将其部署在开放网络中。"
 avoid: []
 prefer: {}
 broader: []

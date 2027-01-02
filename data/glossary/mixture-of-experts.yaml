@@ -1,12 +1,15 @@
 id: mixture-of-experts
 term: Mixture of Experts
 term_ru: смесь экспертов
+term_zh: "混合专家模型（MoE）"
 aliases: [MoE, sparse MoE]
 definition: >-
   Архитектура нейросети, в которой слой состоит из нескольких сетей-экспертов и
   маршрутизатора (router). Маршрутизатор решает, к каким экспертам отправить каждый
   токен, поэтому на один токен работает только часть параметров модели. В языковых
   моделях такие слои обычно стоят на месте плотных слоёв FFN.
+definition_en: "A neural network architecture in which a layer consists of several expert networks and a router. The router decides which experts each token is sent to, so only part of the model's parameters is active per token. In language models such layers usually take the place of the dense FFN layers."
+definition_zh: "一种神经网络架构，其中一层由多个专家网络和一个路由器（router）组成。路由器决定把每个 Token 发给哪些专家，因此每个 Token 只用到模型的部分参数。在语言模型中，这类层通常取代稠密的 FFN 层。"
 avoid: []
 prefer: {}
 broader: []

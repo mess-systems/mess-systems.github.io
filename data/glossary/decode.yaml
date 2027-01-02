@@ -1,12 +1,15 @@
 id: decode
 term: decode
 term_ru: decode
+term_zh: "解码"
 aliases: [token generation, text generation, генерация токенов]
 definition: >-
   Фаза генерации ответа языковой моделью после prefill: модель выдаёт ответ по одному
   токену, и каждый следующий токен зависит от предыдущих. В llama-bench скорость этой
   фазы обозначается tg и измеряется в токенах в секунду. В заметках о V100 «скорость
   генерации» означает скорость decode.
+definition_en: "The phase after prefill in which a language model generates its answer one token at a time, with each next token depending on the previous ones. In llama-bench the speed of this phase is labeled tg and measured in tokens per second. In the V100 notes, generation speed means decode speed."
+definition_zh: "语言模型在预填充之后生成回答的阶段，模型每次输出一个 Token，每个后续 Token 都依赖前面的 Token。在 llama-bench 中，该阶段的速度记为 tg，单位是每秒 Token 数。V100 笔记中所说的生成速度指的就是解码速度。"
 avoid: []
 prefer: {}
 broader: []
