@@ -1,4 +1,12 @@
-{{- if in .Destination "v100-measurement-setup" -}}
+{{- if strings.HasSuffix .Destination ".mp4" -}}
+<figure class="diagram">
+  <video controls muted playsinline preload="metadata" width="1280" height="626" style="display:block;width:100%;height:auto" aria-label="{{ .Text }}">
+    <source src="{{ .Destination | relURL }}" type="video/mp4">
+    <a href="{{ .Destination | relURL }}">{{ .Text }}</a>
+  </video>
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else if in .Destination "v100-measurement-setup" -}}
 <figure class="diagram">
   <picture class="diagram-light">
     <source media="(max-width: 48rem)" srcset="{{ "/blog/v100-measurement-setup-brand-phone.svg" | relURL }}">
